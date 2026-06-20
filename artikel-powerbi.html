@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power BI in operations: van spreadsheet naar stuurinformatie &mdash; Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0A2647;--cobalt:#1565C0;--ice:#90CAF9;--mist:#E3F2FD;--cyan:#0097A7;--white:#FFFFFF;--off:#F6F8FB;--ink:#111927;--slate:#546070;--rule:#DDE3EC}
+html{scroll-behavior:smooth}
+body{font-family:"Outfit",sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300}
+.topbar-right a:hover{color:var(--ice)}
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:"Fraunces",serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}
+.site-desc{font-family:"Fraunces",serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-family:"Outfit",sans-serif;font-size:11px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}
+.breadcrumb span{color:var(--rule)}
+.page{max-width:860px;margin:0 auto;padding:0 5vw 80px}
+.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.article-hero-wrap{margin:0 -5vw;overflow:hidden;max-height:420px;position:relative}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,38,71,0) 40%,rgba(10,38,71,.55))}
+.article-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cobalt);margin-top:32px;margin-bottom:14px}
+.article-kicker::before{content:"";width:20px;height:2px;background:var(--cobalt)}
+h1.article-title{font-family:"Fraunces",serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:18px}
+.article-intro{font-family:"Fraunces",serif;font-size:18px;font-weight:300;font-style:italic;color:var(--slate);line-height:1.75;margin-bottom:28px;border-left:3px solid var(--cobalt);padding-left:20px}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate);padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:40px}
+.article-meta .tag{background:var(--mist);color:var(--cobalt);padding:4px 14px;border-radius:2px;font-size:11px;font-weight:600}
+.article-body h2{font-family:"Fraunces",serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);margin:52px 0 16px;line-height:1.2}
+.article-body h3{font-family:"Outfit",sans-serif;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin:36px 0 12px}
+.article-body p{font-size:16px;font-weight:300;color:#2D3748;line-height:1.85;margin-bottom:18px}
+.article-body strong{font-weight:600;color:var(--ink)}
+.article-body em{font-style:italic;color:var(--slate)}
+.inline-photo{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:4px;display:block;margin:36px 0}
+.pullquote{border-left:4px solid var(--cyan);padding:20px 28px;background:var(--off);border-radius:0 4px 4px 0;margin:36px 0}
+.pullquote p{font-family:"Fraunces",serif;font-size:19px;font-weight:600;color:var(--navy);line-height:1.45;font-style:italic;margin:0}
+.pullquote cite{display:block;margin-top:10px;font-family:"Outfit",sans-serif;font-size:11px;color:var(--slate);font-style:normal}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.card{border:1px solid var(--rule);border-radius:4px;padding:22px;background:var(--white);border-top:3px solid var(--cobalt)}
+.card.cyan{border-top-color:var(--cyan)}
+.card.navy{border-top-color:var(--navy);background:var(--navy)}
+.card h4{font-family:"Outfit",sans-serif;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card.navy h4{color:var(--ice)}
+.card p{font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;margin:0}
+.card.navy p{color:rgba(255,255,255,.65)}
+.card ul{list-style:none;padding:0;margin:0}
+.card ul li{font-size:13px;font-weight:300;color:var(--slate);padding:5px 0 5px 14px;position:relative;line-height:1.4;border-bottom:1px solid var(--rule)}
+.card ul li:last-child{border-bottom:none}
+.card ul li::before{content:"\u2192";position:absolute;left:0;color:var(--cobalt);font-size:10px;top:6px}
+.card.navy ul li{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}
+.card.navy ul li::before{color:var(--cyan)}
+.phases{display:flex;flex-direction:column;margin:28px 0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.phase{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:none}
+.phase-label{background:var(--navy);padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+.phase-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.phase-period{font-family:"Fraunces",serif;font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.phase-body{padding:18px 22px}
+.phase-body h4{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.phase-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.phase-body ul li{font-size:13px;font-weight:300;color:var(--slate);padding-left:14px;position:relative;line-height:1.5}
+.phase-body ul li::before{content:"\u00b7";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+.matrix-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px}
+.matrix-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-family:"Outfit",sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.matrix-table td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5;font-weight:300;color:var(--slate)}
+.matrix-table tr:nth-child(even) td{background:var(--off)}
+.matrix-table td:first-child{font-weight:500;color:var(--navy)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin:28px 0}
+.kpi-cell{background:var(--white);padding:18px 14px;text-align:center}
+.kpi-num{font-family:"Fraunces",serif;font-size:28px;font-weight:700;color:var(--cobalt);line-height:1}
+.kpi-lbl{font-size:11px;font-weight:300;color:var(--slate);margin-top:4px;line-height:1.3}
+.sources{margin-top:48px;padding-top:28px;border-top:2px solid var(--navy)}
+.sources h3{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.sources ol{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:12px;font-weight:300;color:var(--slate);line-height:1.6}
+.article-footer{margin-top:56px;padding-top:28px;border-top:2px solid var(--navy);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atag{font-size:11px;font-weight:500;background:var(--mist);color:var(--cobalt);padding:5px 14px;border-radius:2px}
+.author-card{display:flex;align-items:center;gap:14px;background:var(--off);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;min-width:280px}
+.author-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.author-name{font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;color:var(--navy)}
+.author-role{font-size:11px;font-weight:300;color:var(--slate);margin-top:2px}
+.next-article{margin-top:48px;background:var(--navy);border-radius:4px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.na-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.na-title{font-family:"Fraunces",serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.na-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--cobalt);text-decoration:none;padding:10px 20px;border-radius:3px;white-space:nowrap}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr}.next-article{flex-direction:column}.article-footer{flex-direction:column}}
+
+
+.dash-mockup{background:var(--navy);border-radius:8px;padding:24px;margin:36px 0}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.dash-title{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;color:var(--ice);letter-spacing:1px;text-transform:uppercase}
+.dash-date{font-size:10px;color:rgba(255,255,255,.35);font-weight:300}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.dash-kpi{background:rgba(255,255,255,.06);border-radius:4px;padding:14px 12px;border-top:2px solid}
+.dash-kpi.blue{border-top-color:#2196F3}
+.dash-kpi.green{border-top-color:#4CAF50}
+.dash-kpi.amber{border-top-color:#FFA726}
+.dash-kpi.red{border-top-color:#EF5350}
+.dash-kpi-val{font-family:"Fraunces",serif;font-size:24px;font-weight:700;color:#fff;line-height:1}
+.dash-kpi-lbl{font-size:10px;font-weight:300;color:rgba(255,255,255,.45);margin-top:4px;line-height:1.3}
+.dash-kpi-delta{font-size:10px;font-weight:600;margin-top:6px}
+.dash-kpi-delta.up{color:#4CAF50}
+.dash-kpi-delta.down{color:#EF5350}
+.dash-kpi-delta.ok{color:#FFA726}
+.dash-charts{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.dash-chart{background:rgba(255,255,255,.06);border-radius:4px;padding:14px}
+.dash-chart-title{font-size:10px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bar-label{font-size:10px;color:rgba(255,255,255,.5);width:80px;flex-shrink:0}
+.bar-track{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px}
+.bar-val{font-size:10px;color:rgba(255,255,255,.5);width:36px;text-align:right;flex-shrink:0}
+.donut-row{display:flex;flex-direction:column;gap:8px}
+.donut-item{display:flex;align-items:center;justify-content:space-between}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-right:8px}
+.donut-label{font-size:10px;color:rgba(255,255,255,.5);flex:1}
+.donut-val{font-size:10px;font-weight:600;color:rgba(255,255,255,.7)}
+.layers{display:flex;flex-direction:column;margin:28px 0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.layer{display:grid;grid-template-columns:160px 1fr;border-bottom:1px solid var(--rule)}
+.layer:last-child{border-bottom:none}
+.layer-label{padding:18px;display:flex;flex-direction:column;justify-content:center}
+.layer-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.layer-name{font-family:"Fraunces",serif;font-size:14px;font-weight:600;line-height:1.3}
+.layer-body{padding:18px 22px;border-left:1px solid var(--rule)}
+.layer-body h4{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.layer-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.layer-body ul li{font-size:13px;font-weight:300;color:var(--slate);padding-left:14px;position:relative;line-height:1.5}
+.layer-body ul li strong{font-weight:600;color:var(--navy)}
+.layer-body ul li::before{content:"\00b7";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+@media(max-width:640px){.dash-kpis{grid-template-columns:1fr 1fr}.dash-charts{grid-template-columns:1fr}.layer{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+  <!-- LANGUAGE TOGGLE -->
+  <style>
+  .lang-toggle{position:fixed;top:16px;right:16px;z-index:9999;display:flex;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .lang-btn{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:none;cursor:pointer;transition:background .15s}
+  .lang-btn.nl{background:var(--navy);color:#fff}
+  .lang-btn.en{background:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+  .lang-btn.nl.active{background:var(--cobalt);color:#fff}
+  .lang-btn.en.active{background:var(--cyan);color:#fff}
+  [data-lang="nl"]{display:block}
+  [data-lang="en"]{display:none}
+  span[data-lang="nl"],span[data-lang="en"]{display:inline}
+  span[data-lang="en"]{display:none}
+  body.en-active [data-lang="nl"]{display:none!important}
+  body.en-active [data-lang="en"]{display:block!important}
+  body.en-active span[data-lang="nl"]{display:none!important}
+  body.en-active span[data-lang="en"]{display:inline!important}
+  </style>
+  <div class="lang-toggle">
+    <button class="lang-btn nl active" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn en" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+  <script>
+  function setLang(l){
+    document.body.classList.toggle('en-active', l==='en');
+    document.getElementById('btn-nl').classList.toggle('active', l==='nl');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    try { localStorage.setItem('mv-lang', l); } catch(e){}
+    sessionStorage.setItem('mv-lang', l);
+  }
+  (function(){
+    var s;
+    try { s=localStorage.getItem('mv-lang'); } catch(e){}
+    if(!s) s=sessionStorage.getItem('mv-lang');
+    if(s==='en') setLang('en');
+  })();
+  </script>
+
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer &mdash; Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw">
+  <div class="masthead-inner">
+    <div>
+      <a href="index.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen &mdash; niet andersom</div>
+    </div>
+    <a href="index.html" class="back-link">&larr; Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <a href="#">Supply Chain</a><span>/</span>
+    <span>Power BI in operations</span>
+  </div>
+</header>
+<div class="article-hero-wrap" style="max-width:100%">
+  <img class="article-hero" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=88&auto=format&fit=crop" alt="Power BI dashboard operations" loading="eager">
+  <div class="hero-overlay"></div>
+</div>
+<div class="page">
+  <div class="article-kicker"><span data-lang="nl">Supply Chain &middot; Performance Management &middot; Power BI</span><span data-lang="en">Supply Chain · Performance Management · Power BI</span></div>
+  <h1 class="article-title"><span data-lang="nl">Power BI in operations: van spreadsheet naar echte stuurinformatie</span><span data-lang="en">Power BI in operations: from spreadsheet to real management information</span></h1>
+  <p class="article-intro"><span data-lang="nl">De meeste operationele rapportages zijn te laat, te breed en worden door niemand gebruikt om beslissingen te nemen. Power BI lost dat niet automatisch op &mdash; maar mits goed ingezet, maakt het de sprong van data naar dagelijks gedrag. Dit is hoe ik het inzette in warehouse operations, supply chain en customs compliance.</span><span data-lang="en">Most operational reports are too late, too broad and used by nobody to make decisions. Power BI does not fix that automatically — but when used well, it bridges the gap between data and daily behaviour. This is how I applied it in warehouse operations, supply chain reporting and customs compliance.</span></p>
+  <div class="article-meta">
+    <span class="tag">Supply Chain</span>
+    <span class="tag">Performance Management</span>
+    <span class="tag">Power BI</span>
+    <span>Maurice Vossen</span>
+    <span style="color:var(--rule)">&#183;</span>
+    <span>13 min lezen &middot; Mei 2025</span>
+  </div>
+  <div class="article-body">
+  <div data-lang="en" style="background:#E3F2FD;border-left:4px solid #1565C0;padding:20px 24px;border-radius:0 4px 4px 0;margin:28px 0;">
+    <p style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:300;color:#1a1a1a;line-height:1.7;margin:0;">This article is written in Dutch. It covers three practical applications: warehouse shopfloor management, direct ERP/WMS connection, and a customs compliance dashboard.</p>
+  </div>
+    <p>Ik heb in mijn loopbaan meer spreadsheets gezien dan ik kan tellen. Wekelijkse rapportages van 40 tabbladen, maandelijkse presentaties die drie dagen kosten om samen te stellen, en managers die besluiten nemen op basis van data die al twee weken oud zijn op het moment dat ze op tafel komen. Dat is geen informatievoorziening &mdash; dat is geruststellend papierwerk.</p>
+    <p>Power BI veranderde dat in de omgevingen waar ik het inzette. Niet omdat het een mooi tool is &mdash; maar omdat het de <strong>vertraging tussen werkelijkheid en beslissing</strong> wegneemt. In operationele omgevingen is die vertraging vaak het verschil tussen bijsturen en te laat zijn.</p>
+
+    <h2>Waarom traditionele rapportages falen</h2>
+    <div class="cards-grid">
+      <div class="card"><h4>Te laat</h4><p>Een weekrapport dat vrijdag verschijnt over de vorige week beschrijft een werkelijkheid die al veranderd is. Problemen die maandag zijn ontstaan, worden pas vrijdag zichtbaar &mdash; te laat voor bijsturing.</p></div>
+      <div class="card cyan"><h4>Te breed</h4><p>&#201;&#233;n rapport voor directie, management en werkvloer tegelijk. Dertig KPI&apos;s op &#233;&#233;n pagina. Niemand weet waar te beginnen &mdash; dus niemand doet er iets mee.</p></div>
+      <div class="card"><h4>Handmatig</h4><p>Data uit ERP ge&#235;xporteerd naar Excel, handmatig bewerkt, in een presentatie gezet. Elke stap introduceert fouten en kost tijd die beter besteed kan worden aan het oplossen van de problemen.</p></div>
+      <div class="card cyan"><h4>Geen eigenaarschap</h4><p>Het rapport wordt gemaakt door staf &mdash; niet door het team dat de data begrijpt en de besluiten neemt. De afstand tussen data en actie is structureel te groot.</p></div>
+    </div>
+
+    <div class="pullquote">
+      <p>&ldquo;Een dashboard dat niemand gebruikt is geen rapportage &mdash; het is een alibi. De vraag is niet hoe mooi de visualisatie is, maar of mensen er betere beslissingen door nemen.&rdquo;</p>
+      <cite>Vossen, M. (2025). Eigen praktijkervaring met Power BI in warehouse, supply chain en compliance omgevingen.</cite>
+    </div>
+
+    <h2>Toepassing 1: Warehouse operations &mdash; real-time shopfloor</h2>
+    <p>Bij een internationale warehouseoperatie implementeerde ik een Power BI-dashboard dat live op grote schermen in het magazijn werd getoond. Geen login vereist &mdash; gewoon kijken. Het dashboard toonde per shift, per afdeling en per uur:</p>
+
+    <div class="dash-mockup">
+      <div class="dash-header">
+        <span class="dash-title">Warehouse Operations &mdash; Shift Dashboard</span>
+        <span class="dash-date">Live &middot; Bijgewerkt elke 5 min</span>
+      </div>
+      <div class="dash-kpis">
+        <div class="dash-kpi blue">
+          <div class="dash-kpi-val">94,2%</div>
+          <div class="dash-kpi-lbl">OEE &mdash; Overall Equipment Effectiveness</div>
+          <div class="dash-kpi-delta ok">&#9650; +1,4% vs. vorige shift</div>
+        </div>
+        <div class="dash-kpi green">
+          <div class="dash-kpi-val">99,1%</div>
+          <div class="dash-kpi-lbl">First-Time-Right &mdash; picknauwkeurigheid</div>
+          <div class="dash-kpi-delta up">&#9650; Op target</div>
+        </div>
+        <div class="dash-kpi amber">
+          <div class="dash-kpi-val">3.842</div>
+          <div class="dash-kpi-lbl">Picks / uur &mdash; target 4.100</div>
+          <div class="dash-kpi-delta down">&#9660; &minus;6,3% onder target</div>
+        </div>
+        <div class="dash-kpi green">
+          <div class="dash-kpi-val">12,4u</div>
+          <div class="dash-kpi-lbl">Gemiddelde doorlooptijd &mdash; target &#8804;14u</div>
+          <div class="dash-kpi-delta up">&#9650; Binnen norm</div>
+        </div>
+      </div>
+      <div class="dash-charts">
+        <div class="dash-chart">
+          <div class="dash-chart-title">Picks per zone &mdash; actueel vs. target</div>
+          <div class="bar-row"><span class="bar-label">Zone A &mdash; Droog</span><div class="bar-track"><div class="bar-fill" style="width:92%;background:#2196F3"></div></div><span class="bar-val">92%</span></div>
+          <div class="bar-row"><span class="bar-label">Zone B &mdash; Koel</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:#FFA726"></div></div><span class="bar-val">78%</span></div>
+          <div class="bar-row"><span class="bar-label">Zone C &mdash; Bulk</span><div class="bar-track"><div class="bar-fill" style="width:97%;background:#4CAF50"></div></div><span class="bar-val">97%</span></div>
+          <div class="bar-row"><span class="bar-label">Zone D &mdash; Retour</span><div class="bar-track"><div class="bar-fill" style="width:61%;background:#EF5350"></div></div><span class="bar-val">61%</span></div>
+        </div>
+        <div class="dash-chart">
+          <div class="dash-chart-title">Foutcategorie&#235;n</div>
+          <div class="donut-row">
+            <div class="donut-item"><span class="donut-dot" style="background:#EF5350"></span><span class="donut-label">Verkeerd product</span><span class="donut-val">41%</span></div>
+            <div class="donut-item"><span class="donut-dot" style="background:#FFA726"></span><span class="donut-label">Verkeerde locatie</span><span class="donut-val">28%</span></div>
+            <div class="donut-item"><span class="donut-dot" style="background:#2196F3"></span><span class="donut-label">Telling incorrect</span><span class="donut-val">19%</span></div>
+            <div class="donut-item"><span class="donut-dot" style="background:#4CAF50"></span><span class="donut-label">Label / scan</span><span class="donut-val">12%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p>Teams begonnen spontaan te concurreren op OEE. Zone D stond consequent rood: het team vroeg om hulp, en het probleem was binnen twee weken structureel opgelost. Dat had anders maanden geduurd &mdash; als het in een weekrapport &#252;berhaupt was opgepikt.</p>
+
+    <img class="inline-photo" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1100&q=85&auto=format&fit=crop" alt="Operationeel dashboard" loading="lazy">
+
+    <h2>Toepassing 2: Supply chain &mdash; directe ERP- en WMS-koppeling</h2>
+    <p>Bij een supply chain-organisatie met meerdere Europese locaties was het maandelijkse rapportageproces een bottleneck op zichzelf: drie mensen, vijf werkdagen, tientallen Excel-bestanden. Ik verving dat door een directe Power BI-koppeling op het ERP-systeem en het WMS.</p>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-label" style="background:var(--navy)">
+          <div class="layer-num" style="color:var(--ice)">Laag 1</div>
+          <div class="layer-name" style="color:#fff">Databron</div>
+        </div>
+        <div class="layer-body">
+          <h4>ERP &amp; WMS directe koppeling</h4>
+          <ul>
+            <li>Directe live-verbinding via Power BI DirectQuery op ERP- en WMS-tabellen &mdash; geen tussenliggende exports</li>
+            <li>&#201;&#233;n enkele bron van waarheid voor de hele organisatie</li>
+            <li>Automatische refresh elke nacht; kritieke KPI&apos;s elke 15 minuten</li>
+            <li>Historische data 3 jaar terug beschikbaar voor trendanalyse</li>
+          </ul>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-label" style="background:#1565C0">
+          <div class="layer-num" style="color:var(--ice)">Laag 2</div>
+          <div class="layer-name" style="color:#fff">Datamodel</div>
+        </div>
+        <div class="layer-body">
+          <h4>Gestandaardiseerde definities</h4>
+          <ul>
+            <li>&#201;&#233;n gedeelde definitie per KPI &mdash; geen discussie meer over &ldquo;welk getal klopt&rdquo;</li>
+            <li>Measures voor OEE, doorlooptijd, Fill Rate, OTIF en voorraadrotatie</li>
+            <li>Filters per site, productgroep, periode en verantwoordelijke</li>
+            <li>Afwijkingslogica ingebouwd: groen / amber / rood per drempelwaarde</li>
+          </ul>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-label" style="background:var(--cyan)">
+          <div class="layer-num" style="color:#fff">Laag 3</div>
+          <div class="layer-name" style="color:#fff">Rapportlagen</div>
+        </div>
+        <div class="layer-body">
+          <h4>&#201;&#233;n dataset, drie doelgroepen</h4>
+          <ul>
+            <li><strong>Werkvloer:</strong> grote schermen, eenvoudige KPI&apos;s, realtime, geen login</li>
+            <li><strong>Management:</strong> dagelijkse samenvatting per e-mail + interactief rapport</li>
+            <li><strong>Directie:</strong> maandelijkse trend-view met commentaarveld per KPI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p>De maandelijkse rapportagecyclus ging van vijf werkdagen naar nul &mdash; het rapport genereerde zichzelf. De vrijgekomen capaciteit werd ingezet voor analyse en verbetering in plaats van data-productie.</p>
+
+    <h2>Toepassing 3: Customs Compliance &mdash; declaratienauwkeurigheid</h2>
+    <p>In mijn IIBLC Champion Lean Project was Power BI een cruciale enabler voor het Level 4 maturity-niveau. <sup style="font-size:10px;color:var(--cobalt)">[Vossen, 2025]</sup> Het dashboard maakte de link zichtbaar tussen een fout in de eerste lijn en de financi&#235;le impact op organisatieniveau.</p>
+
+    <table class="matrix-table">
+      <thead><tr><th>KPI</th><th>Definitie</th><th>Target</th><th>Dashboard-laag</th></tr></thead>
+      <tbody>
+        <tr><td>First-Time-Right declaraties</td><td>% aangiftes zonder correctie of hold</td><td>&#8805; 99,5%</td><td>Operationeel &mdash; dagelijks</td></tr>
+        <tr><td>Declaratiedoorlooptijd</td><td>Uren van verzending tot vrijgave</td><td>&#8804; 4 uur</td><td>Operationeel &mdash; per zending</td></tr>
+        <tr><td>HS-nauwkeurigheid</td><td>% HS-codes correct bij steekproef</td><td>&#8805; 98%</td><td>Tactisch &mdash; maandelijks</td></tr>
+        <tr><td>Duty cost % spend</td><td>Totale invoerrechten als % inkoopwaarde</td><td>Trend &#8595;</td><td>Strategisch &mdash; kwartaal</td></tr>
+        <tr><td>AEO-gereedheid</td><td>Completeness score per AEO-criterium</td><td>&#8805; 90%</td><td>Strategisch &mdash; maandelijks</td></tr>
+      </tbody>
+    </table>
+
+    <h2>De vier implementatieprincipes</h2>
+    <div class="cards-grid">
+      <div class="card navy"><h4>1. Begin bij de vraag</h4><p>Niet: &ldquo;wat kunnen we meten?&rdquo; maar: &ldquo;welke beslissing willen we ondersteunen?&rdquo; Elke KPI moet een antwoord zijn op een concrete operationele vraag.</p></div>
+      <div class="card navy"><h4>2. &#201;&#233;n bron van waarheid</h4><p>Zolang twee mensen tot twee verschillende antwoorden kunnen komen op dezelfde vraag, is er geen stuurinformatie. Power BI heeft waarde als iedereen met hetzelfde model werkt.</p></div>
+      <div class="card navy"><h4>3. Ontwerp per doelgroep</h4><p>Een werkvloer-dashboard is geen ingezoomd directie-rapport. De vragen zijn anders, de beslisfrequentie is anders. &#201;&#233;n dataset kan drie dashboards voeden &mdash; elk met eigen ontwerp.</p></div>
+      <div class="card navy"><h4>4. Actie inbouwen</h4><p>Bouw drempelwaarden in die automatisch rood kleuren. Voeg drill-through toe zodat rood leidt naar de oorzaak. Koppel aan een actielijst die eigenaarschap belegt.</p></div>
+    </div>
+
+    <div class="pullquote">
+      <p>&ldquo;De beste Power BI implementatie die ik heb begeleid, kostte drie weken. De slechtste kostte drie maanden. Het verschil zat niet in technologie &mdash; het zat in de vraag waarmee we begonnen.&rdquo;</p>
+      <cite>Vossen, M. (2025). Eigen ervaring met Power BI-implementaties in warehouse, supply chain en compliance omgevingen.</cite>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-cell"><div class="kpi-num">&minus;5dgn</div><div class="kpi-lbl">Maandelijkse rapportagecyclus ge&#235;limineerd</div></div>
+      <div class="kpi-cell"><div class="kpi-num">&#8805;99%</div><div class="kpi-lbl">Customs FTR na dashboard-implementatie</div></div>
+      <div class="kpi-cell"><div class="kpi-num">+35%</div><div class="kpi-lbl">Medewerkerbetrokkenheid via transparante KPI&apos;s</div></div>
+      <div class="kpi-cell"><div class="kpi-num">1</div><div class="kpi-lbl">Bron van waarheid voor alle lagen</div></div>
+    </div>
+
+    <p>Power BI is geen vervanging voor goed management &mdash; het is een versterker. En net als elk instrument geldt: <strong>begin bij de mensen, dan bij de processen, dan pas bij de technologie.</strong> <sup style="font-size:10px;color:var(--cobalt)">[Vossen, 2022; Hoberg et al., 2020]</sup> Power BI is technologie. En technologie volgt mensen &mdash; niet andersom.</p>
+  </div>
+  <div class="sources">
+    <h3>Bronnen</h3>
+    <ol>
+      <li>Vossen, M. (2022). MSc Thesis, Open Universiteit Nederland.</li>
+      <li>Vossen, M. (2025). <em>Global Right-First-Time Customs Compliance.</em> IIBLC Champion Lean Project.</li>
+      <li>Hoberg, K., Thornton, L., &amp; Wieland, A. (2020). How to deal with the human factor in SCM? <em>IJPDLM, 50</em>(2), 151&ndash;158.</li>
+      <li>Schulze, H. (2019). <em>Ensuring sustainability in supply chains.</em> Doctoral thesis, London South Bank University.</li>
+      <li>Liker, J.K. (2004). <em>The Toyota Way.</em> McGraw-Hill.</li>
+      <li>Deming, W.E. (1986). <em>Out of the Crisis.</em> MIT Press.</li>
+      <li>Microsoft (2024). <em>Power BI Documentation.</em> docs.microsoft.com.</li>
+    </ol>
+  </div>
+  <div class="article-footer">
+    <div class="article-tags"><span class="atag">Power BI</span><span class="atag">Supply Chain</span><span class="atag">Warehouse</span><span class="atag">Customs</span><span class="atag">KPI</span><span class="atag">Dashboard</span></div>
+    <div class="author-card">
+      <div class="author-av">MV</div>
+      <div>
+        <div class="author-name">Maurice Vossen MSc</div>
+        <div class="author-role">Lean Black Belt &middot; Operations &amp; Supply Chain Executive</div>
+      </div>
+    </div>
+  </div>
+  <div class="next-article">
+    <div>
+      <div class="na-label">Volgend artikel</div>
+      <div class="na-title">KPI&apos;s die w&#233;l werken: minder meten, beter sturen</div>
+    </div>
+    <a href="artikel-kpi.html" class="na-link">Lees verder &rarr;</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gesprek beginnen &mdash; Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0A2647;--cobalt:#1565C0;--ice:#90CAF9;--mist:#E3F2FD;--cyan:#0097A7;--white:#FFFFFF;--off:#F6F8FB;--ink:#111927;--slate:#546070;--rule:#DDE3EC}
+html{scroll-behavior:smooth}
+body{font-family:"Outfit",sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300}
+.topbar-right a:hover{color:var(--ice)}
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:"Fraunces",serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}
+.site-desc{font-family:"Fraunces",serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-size:11px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}
+.breadcrumb span{color:var(--rule)}
+.page{max-width:860px;margin:0 auto;padding:60px 5vw 80px}
+
+/* HERO */
+.contact-hero{display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:start;margin-bottom:60px;padding-bottom:60px;border-bottom:1px solid var(--rule)}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cobalt);margin-bottom:18px}
+.hero-kicker::before{content:"";width:20px;height:2px;background:var(--cobalt)}
+h1.contact-title{font-family:"Fraunces",serif;font-size:clamp(30px,5vw,50px);font-weight:700;color:var(--navy);line-height:1.08;margin-bottom:20px}
+h1.contact-title em{font-style:italic;font-weight:300;color:var(--cobalt)}
+.contact-lead{font-family:"Fraunces",serif;font-size:17px;font-weight:300;font-style:italic;color:var(--slate);line-height:1.75;margin-bottom:24px}
+.contact-body{font-size:15px;font-weight:300;color:#2D3748;line-height:1.8}
+
+/* CARD */
+.contact-card{background:var(--navy);border-radius:6px;padding:36px 30px;position:sticky;top:24px}
+.cc-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:18px}
+.cc-name{font-family:"Fraunces",serif;font-size:20px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:4px}
+.cc-role{font-size:11px;font-weight:300;color:rgba(255,255,255,.45);margin-bottom:24px;line-height:1.5}
+.cc-divider{height:1px;background:rgba(255,255,255,.1);margin-bottom:22px}
+.cc-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.cc-icon{width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.cc-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:2px}
+.cc-value{font-size:13px;color:rgba(255,255,255,.75)}
+.cc-value a{color:var(--ice);text-decoration:none}
+.cc-value a:hover{color:#fff}
+.cc-cta{display:block;margin-top:24px;background:var(--cobalt);color:#fff;font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;text-decoration:none;text-align:center;padding:13px 20px;border-radius:4px;transition:background .2s}
+.cc-cta:hover{background:var(--cyan)}
+.cc-li{display:block;margin-top:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.12);font-family:"Outfit",sans-serif;font-size:13px;font-weight:500;text-decoration:none;text-align:center;padding:11px 20px;border-radius:4px;transition:all .2s}
+.cc-li:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* TOPICS */
+.section-label{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:20px}
+.topics-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:52px}
+.topic-card{border:1px solid var(--rule);border-radius:4px;padding:18px 20px;border-left:3px solid var(--cobalt);transition:box-shadow .2s}
+.topic-card:hover{box-shadow:0 4px 16px rgba(21,101,192,.1)}
+.topic-card.cyan{border-left-color:var(--cyan)}
+.topic-icon{font-size:20px;margin-bottom:8px}
+.topic-name{font-family:"Outfit",sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.topic-desc{font-size:12px;font-weight:300;color:var(--slate);line-height:1.55}
+
+/* WERKWIJZE */
+.werkwijze{background:var(--off);border-radius:6px;border:1px solid var(--rule);padding:36px 40px;margin-bottom:52px}
+.ww-title{font-family:"Fraunces",serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.ww-intro{font-size:14px;font-weight:300;color:var(--slate);line-height:1.7;margin-bottom:28px}
+.ww-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ww-step{text-align:center}
+.ww-num{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-family:"Fraunces",serif;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.ww-step-title{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.ww-step-desc{font-size:12px;font-weight:300;color:var(--slate);line-height:1.5}
+
+/* LOCATIE */
+.locatie{display:flex;align-items:center;gap:20px;border:1px solid var(--rule);border-radius:4px;padding:20px 24px;margin-bottom:52px}
+.loc-pin{font-size:26px;width:50px;height:50px;background:var(--mist);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.loc-name{font-family:"Outfit",sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.loc-desc{font-size:12px;font-weight:300;color:var(--slate);line-height:1.5}
+
+/* CLOSING */
+.closing-quote{border-top:2px solid var(--navy);padding-top:36px;text-align:center}
+.closing-quote p{font-family:"Fraunces",serif;font-size:clamp(17px,2.5vw,23px);font-weight:600;color:var(--navy);font-style:italic;line-height:1.5;margin-bottom:12px}
+.closing-quote cite{font-size:12px;font-weight:300;color:var(--slate);font-style:normal}
+
+@media(max-width:720px){
+  .contact-hero{grid-template-columns:1fr;gap:36px}
+  .contact-card{position:static}
+  .topics-grid{grid-template-columns:1fr}
+  .ww-steps{grid-template-columns:1fr}
+  .locatie{flex-direction:column;text-align:center}
+  .werkwijze{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+
+  <!-- LANGUAGE TOGGLE -->
+  <style>
+  .lang-toggle{position:fixed;top:16px;right:16px;z-index:9999;display:flex;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .lang-btn{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:none;cursor:pointer;transition:background .15s}
+  .lang-btn.nl{background:var(--navy);color:#fff}
+  .lang-btn.en{background:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+  .lang-btn.nl.active{background:var(--cobalt);color:#fff}
+  .lang-btn.en.active{background:var(--cyan);color:#fff}
+  [data-lang="nl"]{display:block}
+  [data-lang="en"]{display:none}
+  span[data-lang="nl"],span[data-lang="en"]{display:inline}
+  span[data-lang="en"]{display:none}
+  body.en-active [data-lang="nl"]{display:none!important}
+  body.en-active [data-lang="en"]{display:block!important}
+  body.en-active span[data-lang="nl"]{display:none!important}
+  body.en-active span[data-lang="en"]{display:inline!important}
+  </style>
+  <div class="lang-toggle">
+    <button class="lang-btn nl active" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn en" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+  <script>
+  function setLang(l){
+    document.body.classList.toggle('en-active', l==='en');
+    document.getElementById('btn-nl').classList.toggle('active', l==='nl');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    try { localStorage.setItem('mv-lang', l); } catch(e){}
+    sessionStorage.setItem('mv-lang', l);
+  }
+  (function(){
+    var s;
+    try { s=localStorage.getItem('mv-lang'); } catch(e){}
+    if(!s) s=sessionStorage.getItem('mv-lang');
+    if(s==='en') setLang('en');
+  })();
+  </script>
+
+
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer &mdash; Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw">
+  <div class="masthead-inner">
+    <div>
+      <a href="index.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen &mdash; niet andersom</div>
+    </div>
+    <a href="index.html" class="back-link">&larr; Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <span>Gesprek beginnen</span>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="contact-hero">
+    <div>
+      <div class="hero-kicker"><span data-lang="nl">Gesprek beginnen</span><span data-lang="en">Start a conversation</span></div>
+      <h1 class="contact-title"><span data-lang="nl">Een goed gesprek<br>begint met<br><em>de juiste vraag</em></span><span data-lang="en">A good conversation<br>starts with<br><em>the right question</em></span></h1>
+      <p class="contact-lead"><span data-lang="nl">Niet met een pitch, niet met een propositie &mdash; maar met een eerlijk verhaal over wat er speelt. Ik luister eerst. Dan kijk ik of ik iets nuttigs kan bijdragen.</span><span data-lang="en">Not with a pitch, not with a proposition &mdash; but with an honest story about what is going on. I listen first. Then I consider whether I can contribute something useful.</span></p>
+      <p class="contact-body">Of het nu gaat om een vastgelopen Lean-traject, een customs vraagstuk dat te lang blijft liggen, of een supply chain die meer structuur nodig heeft: ik werk het liefst samen met mensen die een echt probleem willen oplossen &mdash; niet zoeken naar een kant-en-klaar antwoord.</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="cc-avatar">MV</div>
+      <div class="cc-name">Maurice Vossen MSc</div>
+      <div class="cc-role">Senior Operations &amp; Supply Chain Executive<br>Lean Black Belt &middot; IIBLC</div>
+      <div class="cc-divider"></div>
+
+      <div class="cc-item">
+        <div class="cc-icon">&#9993;</div>
+        <div>
+          <div class="cc-label">E-mail</div>
+          <div class="cc-value"><a href="mailto:m.vossen@home.nl">m.vossen@home.nl</a></div>
+        </div>
+      </div>
+      <div class="cc-item">
+        <div class="cc-icon">&#128222;</div>
+        <div>
+          <div class="cc-label">Telefoon</div>
+          <div class="cc-value"><a href="tel:+31631146193">+31 6 311 46 193</a></div>
+        </div>
+      </div>
+      <div class="cc-item">
+        <div class="cc-icon">&#127759;</div>
+        <div>
+          <div class="cc-label">Locatie</div>
+          <div class="cc-value">Maastricht, Nederland<br><span style="font-size:11px;color:rgba(255,255,255,.35)">Actief in NL / BE / DE</span></div>
+        </div>
+      </div>
+
+      <a href="mailto:m.vossen@home.nl?subject=Gesprek%20beginnen&body=Beste%20Maurice%2C" class="cc-cta">
+        Stuur een e-mail &rarr;
+      </a>
+      <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank" class="cc-li">
+        Verbinden via LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <!-- TOPICS -->
+  <div class="section-label">Waar ik graag over praat</div>
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">&#9881;&#65039;</div>
+      <div class="topic-name">Lean &amp; Operational Excellence</div>
+      <div class="topic-desc">Vastgelopen trajecten, cultuurverandering, implementatie van de Toyota Way &mdash; van shopfloor tot boardroom.</div>
+    </div>
+    <div class="topic-card cyan">
+      <div class="topic-icon">&#128666;</div>
+      <div class="topic-name">Customs &amp; Trade Compliance</div>
+      <div class="topic-desc">HS-classificatie, AEO-certificering, Three Lines governance &mdash; van ad-hoc naar first-time-right.</div>
+    </div>
+    <div class="topic-card cyan">
+      <div class="topic-icon">&#128202;</div>
+      <div class="topic-name">Supply Chain &amp; Performance</div>
+      <div class="topic-desc">TMS, WMS, Transporeon, Power BI &mdash; technologie die werkt omdat de processen en mensen er klaar voor zijn.</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">&#128101;</div>
+      <div class="topic-name">Team &amp; Leiderschap</div>
+      <div class="topic-desc">Multidisciplinaire teams, medewerkerbetrokkenheid, leidinggeven in gereguleerde omgevingen.</div>
+    </div>
+  </div>
+
+  <!-- WERKWIJZE -->
+  <div class="werkwijze">
+    <div class="ww-title">Hoe een samenwerking er doorgaans uitziet</div>
+    <p class="ww-intro">Ik werk op interim- of projectbasis, maar ook als klankbord of voor een eenmalig advies. Geen vaste formats, geen standaardpropositie. Elke situatie is anders &mdash; en dat is precies waar ik begin.</p>
+    <div class="ww-steps">
+      <div class="ww-step">
+        <div class="ww-num">1</div>
+        <div class="ww-step-title">Kennismaken</div>
+        <div class="ww-step-desc">Een gesprek van 30&ndash;45 minuten &mdash; geen pitch, geen voorbereiding nodig. Gewoon vertellen wat er speelt.</div>
+      </div>
+      <div class="ww-step">
+        <div class="ww-num">2</div>
+        <div class="ww-step-title">Verkennen</div>
+        <div class="ww-step-desc">Ik stel vragen, kijk naar de situatie en geef eerlijk aan of en hoe ik kan bijdragen.</div>
+      </div>
+      <div class="ww-step">
+        <div class="ww-num">3</div>
+        <div class="ww-step-title">Samenwerken</div>
+        <div class="ww-step-desc">Op maat &mdash; interim, project, advies of coaching. Altijd gericht op een blijvend resultaat.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATIE -->
+  <div class="locatie">
+    <div class="loc-pin">&#128205;</div>
+    <div>
+      <div class="loc-name">Gebaseerd in Maastricht &mdash; actief in Nederland, Belgi&euml; en Duitsland</div>
+      <div class="loc-desc">Operationele omgevingen, industrieel en logistiek &mdash; ik ga graag naar de werkplek. Genchi genbutsu: zelf kijken is altijd het begin.</div>
+    </div>
+  </div>
+
+  <!-- CLOSING QUOTE -->
+  <div class="closing-quote">
+    <p>&ldquo;Een goed gesprek begint niet met een agenda &mdash; het begint met de bereidheid om te luisteren naar wat er werkelijk speelt.&rdquo;</p>
+    <cite>Maurice Vossen &mdash; Maastricht, 2025</cite>
+  </div>
+
+</div>
+</body>
+</html>

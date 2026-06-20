@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Lines Model: compliance inbedden zonder bureaucratie — Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0A2647;--cobalt:#1565C0;--ice:#90CAF9;--frost:#BBDEFB;--mist:#E3F2FD;--cyan:#0097A7;--white:#FFFFFF;--off:#F6F8FB;--ink:#111927;--slate:#546070;--rule:#DDE3EC}
+html{scroll-behavior:smooth}body{font-family:"Outfit",sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300;transition:color .2s}
+.topbar-right a:hover{color:var(--ice)}
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:"Fraunces",serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);letter-spacing:0;line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}.site-desc{font-family:"Fraunces",serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-family:"Outfit",sans-serif;font-size:11px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}.breadcrumb span{color:var(--rule)}
+.page{max-width:860px;margin:0 auto;padding:0 5vw 80px}
+.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.article-hero-wrap{margin:0 -5vw;overflow:hidden;max-height:420px;position:relative}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,38,71,0) 40%,rgba(10,38,71,.55))}
+.article-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cobalt);margin-top:32px;margin-bottom:14px}
+.article-kicker::before{content:"";width:20px;height:2px;background:var(--cobalt)}
+h1.article-title{font-family:"Fraunces",serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--navy);letter-spacing:.2px;line-height:1.1;margin-bottom:18px}
+.article-intro{font-family:"Fraunces",serif;font-size:18px;font-weight:300;font-style:italic;color:var(--slate);line-height:1.75;margin-bottom:28px;border-left:3px solid var(--cobalt);padding-left:20px}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate);padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:40px}
+.article-meta .tag{background:var(--mist);color:var(--cobalt);padding:4px 14px;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.5px}
+.article-body h2{font-family:"Fraunces",serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);margin:52px 0 16px;line-height:1.2}
+.article-body h3{font-family:"Outfit",sans-serif;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin:36px 0 12px}
+.article-body p{font-size:16px;font-weight:300;color:#2D3748;line-height:1.85;margin-bottom:18px}
+.article-body strong{font-weight:600;color:var(--ink)}.article-body em{font-style:italic;color:var(--slate)}
+.inline-photo{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:4px;display:block;margin:36px 0}
+.pullquote{border-left:4px solid var(--cyan);padding:20px 28px;background:var(--off);border-radius:0 4px 4px 0;margin:36px 0}
+.pullquote p{font-family:"Fraunces",serif;font-size:19px;font-weight:600;color:var(--navy);line-height:1.45;font-style:italic;margin:0}
+.pullquote cite{display:block;margin-top:10px;font-family:"Outfit",sans-serif;font-size:11px;font-weight:400;color:var(--slate);font-style:normal}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.card{border:1px solid var(--rule);border-radius:4px;padding:22px;background:var(--white);border-top:3px solid var(--cobalt)}
+.card.cyan{border-top-color:var(--cyan)}.card.navy{border-top-color:var(--navy);background:var(--navy)}
+.card h4{font-family:"Outfit",sans-serif;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card.navy h4{color:var(--ice)}.card p{font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;margin:0}
+.card.navy p{color:rgba(255,255,255,.65)}.card ul{list-style:none;padding:0;margin:0}
+.card ul li{font-size:13px;font-weight:300;color:var(--slate);padding:5px 0 5px 14px;position:relative;line-height:1.4;border-bottom:1px solid var(--rule)}
+.card ul li:last-child{border-bottom:none}.card ul li::before{content:"→";position:absolute;left:0;color:var(--cobalt);font-size:10px;top:6px}
+.card.navy ul li{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}.card.navy ul li::before{color:var(--cyan)}
+.phases{display:flex;flex-direction:column;margin:28px 0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.phase{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:none}.phase-label{background:var(--navy);padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+.phase-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.phase-period{font-family:"Fraunces",serif;font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.phase-body{padding:18px 22px}.phase-body h4{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.phase-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.phase-body ul li{font-size:13px;font-weight:300;color:var(--slate);padding-left:14px;position:relative;line-height:1.5}
+.phase-body ul li::before{content:"·";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+.matrix-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px}
+.matrix-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-family:"Outfit",sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.matrix-table td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5;font-weight:300;color:var(--slate)}
+.matrix-table tr:nth-child(even) td{background:var(--off)}.matrix-table td:first-child{font-weight:500;color:var(--navy)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin:28px 0}
+.kpi-cell{background:var(--white);padding:18px 14px;text-align:center}
+.kpi-num{font-family:"Fraunces",serif;font-size:28px;font-weight:700;color:var(--cobalt);line-height:1}
+.kpi-lbl{font-size:11px;font-weight:300;color:var(--slate);margin-top:4px;line-height:1.3}
+.article-footer{margin-top:56px;padding-top:28px;border-top:2px solid var(--navy);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atag{font-size:11px;font-weight:500;background:var(--mist);color:var(--cobalt);padding:5px 14px;border-radius:2px}
+.author-card{display:flex;align-items:center;gap:14px;background:var(--off);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;min-width:280px}
+.author-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.author-name{font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;color:var(--navy)}
+.author-role{font-size:11px;font-weight:300;color:var(--slate);margin-top:2px}
+.next-article{margin-top:48px;background:var(--navy);border-radius:4px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.na-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.na-title{font-family:"Fraunces",serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.na-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--cobalt);text-decoration:none;padding:10px 20px;border-radius:3px;white-space:nowrap}
+.sources{margin-top:48px;padding-top:28px;border-top:2px solid var(--navy)}
+.sources h3{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.sources ol{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:12px;font-weight:300;color:var(--slate);line-height:1.6}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr}.next-article{flex-direction:column}.article-footer{flex-direction:column}}</style>
+</head>
+<body>
+
+  <!-- LANGUAGE TOGGLE -->
+  <style>
+  .lang-toggle{position:fixed;top:16px;right:16px;z-index:9999;display:flex;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .lang-btn{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:none;cursor:pointer;transition:background .15s}
+  .lang-btn.nl{background:var(--navy);color:#fff}
+  .lang-btn.en{background:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+  .lang-btn.nl.active{background:var(--cobalt);color:#fff}
+  .lang-btn.en.active{background:var(--cyan);color:#fff}
+  [data-lang="nl"]{display:block}
+  [data-lang="en"]{display:none}
+  span[data-lang="nl"],span[data-lang="en"]{display:inline}
+  span[data-lang="en"]{display:none}
+  body.en-active [data-lang="nl"]{display:none!important}
+  body.en-active [data-lang="en"]{display:block!important}
+  body.en-active span[data-lang="nl"]{display:none!important}
+  body.en-active span[data-lang="en"]{display:inline!important}
+  </style>
+  <div class="lang-toggle">
+    <button class="lang-btn nl active" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn en" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+  <script>
+  function setLang(l){
+    document.body.classList.toggle('en-active', l==='en');
+    document.getElementById('btn-nl').classList.toggle('active', l==='nl');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    try { localStorage.setItem('mv-lang', l); } catch(e){}
+    sessionStorage.setItem('mv-lang', l);
+  }
+  (function(){
+    var s;
+    try { s=localStorage.getItem('mv-lang'); } catch(e){}
+    if(!s) s=sessionStorage.getItem('mv-lang');
+    if(s==='en') setLang('en');
+  })();
+  </script>
+
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer — Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw">
+  <div class="masthead-inner">
+    <div>
+      <a href="maurice-vossen-website.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen — niet andersom</div>
+    </div>
+    <a href="maurice-vossen-website.html" class="back-link">← Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="maurice-vossen-website.html">Home</a><span>/</span>
+    <a href="#">Customs Compliance</a><span>/</span><span>Three Lines Model</span>
+  </div>
+</header>
+<div class="article-hero-wrap" style="max-width:100%">
+  <img class="article-hero" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&q=88&auto=format&fit=crop" alt="Compliance documentatie en governance" loading="eager">
+  <div class="hero-overlay"></div>
+</div>
+<div class="page">
+  <div class="article-kicker"><span data-lang="nl">Customs Compliance · Governance · Risicomanagement</span><span data-lang="en">Customs Compliance · Governance · Risk Management</span></div>
+  <h1 class="article-title"><span data-lang="nl">Three Lines Model: compliance inbedden zonder bureaucratie</span><span data-lang="en">The Three Lines Model: embedding compliance without bureaucracy</span></h1>
+  <p class="article-intro"><span data-lang="nl">Het Three Lines Model is het meest beproefde framework voor compliance governance. Maar het wordt vaak verkeerd toegepast. Compliance werkt niet als controle achteraf — het werkt wanneer het ingebouwd is in de dagelijkse uitvoering, begrepen door de mensen die het uitvoeren.</span><span data-lang="en">The Three Lines Model is the most proven framework for compliance governance — but it is frequently misapplied. Compliance does not work as after-the-fact control. It works when it is built into daily execution, understood by the people who carry it out, and supported by management that takes it seriously.</span></p>
+  <div class="article-meta">
+    <span class="tag">Customs Compliance</span><span class="tag">Governance</span>
+    <span>Maurice Vossen</span><span style="color:var(--rule)">·</span>
+    <span>9 min lezen · November 2024</span>
+  </div>
+  <div class="article-body">
+  <div data-lang="en" style="background:#E3F2FD;border-left:4px solid #1565C0;padding:20px 24px;border-radius:0 4px 4px 0;margin:28px 0;">
+    <p style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:300;color:#1a1a1a;line-height:1.7;margin:0;">This article is written in Dutch. It covers the three-layer model, why it fails in most organisations, and how to make it work in a customs environment.</p>
+  </div>
+    <p>In mijn IIBLC Champion Lean Project over Customs Compliance bouwde ik een governance-model op het Three Lines-principe. Niet als bureaucratische constructie, maar als werkend systeem dat compliance omzet van een afterthought naar een integraal onderdeel van de dagelijkse operatie.</p>
+
+    <h2>Het model in drie lagen</h2>
+    <div class="phases">
+      <div class="phase"><div class="phase-label"><div class="phase-num">Eerste lijn</div><div class="phase-period">Dagelijkse operatie</div></div><div class="phase-body"><h4>Built-in compliance — niet achteraf controleren</h4><ul><li>Compliance-checks ingebouwd bij orderaanmaak en verzendingsvrijgave</li><li>Medewerkers getraind op hun eigen compliance-verantwoordelijkheid</li><li>Gestandaardiseerde werkwijze voor elke douane-gerelateerde handeling</li><li>Directe escalatie mogelijk bij twijfel — zonder angst</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Tweede lijn</div><div class="phase-period">Compliance & Governance</div></div><div class="phase-body"><h4>Centrale standaarden en monitoring</h4><ul><li>Centrale compliance-functie die standaarden bewaakt</li><li>Dashboards voor real-time monitoring declaratienauwkeurigheid</li><li>Expertondersteuning bij complexe classificatievraagstukken</li><li>Periodieke interne audits en rapportage aan management</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Derde lijn</div><div class="phase-period">Interne audit</div></div><div class="phase-body"><h4>Audit-ready processen</h4><ul><li>Alle compliance-beslissingen traceerbaar en gedocumenteerd</li><li>Gestructureerde interne audit-routine voor douane-processen</li><li>Voorbereiding op externe douane-audits en AEO-certificering</li><li>Jaarlijkse risicobeoordeling</li></ul></div></div>
+    </div>
+
+    <div class="pullquote">
+      <p>"Compliance zonder begrip is een papieren tijger. Bij de eerste audit omvalt hij — en dan is er niemand die begrijpt waarom."</p>
+      <cite>Vossen, M. (2025). <em>Global Right-First-Time Customs Compliance.</em> IIBLC Champion Lean Project.</cite>
+    </div>
+
+    <h2>Waarom het Three Lines Model vaak mislukt</h2>
+    <div class="cards-grid">
+      <div class="card"><h4>Alleen papier, geen gedrag</h4><p>Het model wordt beschreven in een beleidsdocument, maar de mensen in de eerste lijn weten er niets van. Training en eigenaarschap ontbreken.</p></div>
+      <div class="card cyan"><h4>Tweede lijn als politie</h4><p>De compliance-functie wordt gezien als controlerend. Medewerkers verbergen problemen in plaats van ze te melden — het model werkt dan averechts.</p></div>
+      <div class="card"><h4>Derde lijn als formaliteit</h4><p>Interne audits als checklist-oefening zonder leerproces. Bevindingen leiden zelden tot structurele verbetering.</p></div>
+      <div class="card cyan"><h4>Geen managementcommitment</h4><p>Als management compliance niet serieus neemt in prioritering en resource-allocatie, weet de organisatie dat ook. De eerste lijn handelt dienovereenkomstig.</p></div>
+    </div>
+
+    <img class="inline-photo" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1100&q=85&auto=format&fit=crop" alt="EU supply chain compliance governance" loading="lazy">
+
+    <div class="kpi-strip">
+      <div class="kpi-cell"><div class="kpi-num">3</div><div class="kpi-lbl">Organisatieniveaus</div></div>
+      <div class="kpi-cell"><div class="kpi-num">≥99%</div><div class="kpi-lbl">FTR declaraties</div></div>
+      <div class="kpi-cell"><div class="kpi-num">AEO</div><div class="kpi-lbl">Certificeringsdoel</div></div>
+      <div class="kpi-cell"><div class="kpi-num">24mnd</div><div class="kpi-lbl">Implementatietijd</div></div>
+    </div>
+  </div>
+  <div class="sources">
+    <h3>Bronnen</h3>
+    <ol>
+      <li>Vossen, M. (2025). <em>Global Right-First-Time Customs Compliance.</em> IIBLC Champion Lean Project.</li>
+      <li>IIA (2020). <em>The Three Lines Model.</em> Institute of Internal Auditors.</li>
+      <li>Europese Commissie (2022). <em>Union Customs Code.</em> Verordening (EU) Nr. 952/2013.</li>
+      <li>Vossen, M. (2022). MSc Thesis, Open Universiteit Nederland.</li>
+    </ol>
+  </div>
+  <div class="article-footer">
+    <div class="article-tags"><span class="atag">Compliance</span><span class="atag">Three Lines</span><span class="atag">Governance</span><span class="atag">Audit</span><span class="atag">Risico</span></div>
+    <div class="author-card">
+      <div class="author-av">MV</div>
+      <div>
+        <div class="author-name">Maurice Vossen MSc</div>
+        <div class="author-role">Lean Black Belt · Operations &amp; Supply Chain Executive</div>
+      </div>
+    </div>
+  </div>
+  <div class="next-article">
+    <div>
+      <div class="na-label">Volgend artikel</div>
+      <div class="na-title">HS-classificatie: de stille kostenpost die niemand ziet</div>
+    </div>
+    <a href="artikel-hs-classificatie.html" class="na-link">Lees verder →</a>
+  </div>
+</div>
+</body>
+</html>

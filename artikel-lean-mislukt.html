@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waarom 80% van Lean trajecten mislukt — en wat er wél werkt — Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0A2647;--cobalt:#1565C0;--ice:#90CAF9;--frost:#BBDEFB;--mist:#E3F2FD;--cyan:#0097A7;--white:#FFFFFF;--off:#F6F8FB;--ink:#111927;--slate:#546070;--rule:#DDE3EC}
+html{scroll-behavior:smooth}body{font-family:"Outfit",sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300;transition:color .2s}
+.topbar-right a:hover{color:var(--ice)}
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:"Fraunces",serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);letter-spacing:0;line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}.site-desc{font-family:"Fraunces",serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-family:"Outfit",sans-serif;font-size:11px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}.breadcrumb span{color:var(--rule)}
+.page{max-width:860px;margin:0 auto;padding:0 5vw 80px}
+.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.article-hero-wrap{margin:0 -5vw;overflow:hidden;max-height:420px;position:relative}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,38,71,0) 40%,rgba(10,38,71,.55))}
+.article-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cobalt);margin-top:32px;margin-bottom:14px}
+.article-kicker::before{content:"";width:20px;height:2px;background:var(--cobalt)}
+h1.article-title{font-family:"Fraunces",serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--navy);letter-spacing:.2px;line-height:1.1;margin-bottom:18px}
+.article-intro{font-family:"Fraunces",serif;font-size:18px;font-weight:300;font-style:italic;color:var(--slate);line-height:1.75;margin-bottom:28px;border-left:3px solid var(--cobalt);padding-left:20px}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate);padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:40px}
+.article-meta .tag{background:var(--mist);color:var(--cobalt);padding:4px 14px;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.5px}
+.article-body h2{font-family:"Fraunces",serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);margin:52px 0 16px;line-height:1.2}
+.article-body h3{font-family:"Outfit",sans-serif;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin:36px 0 12px}
+.article-body p{font-size:16px;font-weight:300;color:#2D3748;line-height:1.85;margin-bottom:18px}
+.article-body strong{font-weight:600;color:var(--ink)}.article-body em{font-style:italic;color:var(--slate)}
+.inline-photo{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:4px;display:block;margin:36px 0}
+.pullquote{border-left:4px solid var(--cyan);padding:20px 28px;background:var(--off);border-radius:0 4px 4px 0;margin:36px 0}
+.pullquote p{font-family:"Fraunces",serif;font-size:19px;font-weight:600;color:var(--navy);line-height:1.45;font-style:italic;margin:0}
+.pullquote cite{display:block;margin-top:10px;font-family:"Outfit",sans-serif;font-size:11px;font-weight:400;color:var(--slate);font-style:normal}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.card{border:1px solid var(--rule);border-radius:4px;padding:22px;background:var(--white);border-top:3px solid var(--cobalt)}
+.card.cyan{border-top-color:var(--cyan)}.card.navy{border-top-color:var(--navy);background:var(--navy)}
+.card h4{font-family:"Outfit",sans-serif;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card.navy h4{color:var(--ice)}.card p{font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;margin:0}
+.card.navy p{color:rgba(255,255,255,.65)}.card ul{list-style:none;padding:0;margin:0}
+.card ul li{font-size:13px;font-weight:300;color:var(--slate);padding:5px 0 5px 14px;position:relative;line-height:1.4;border-bottom:1px solid var(--rule)}
+.card ul li:last-child{border-bottom:none}.card ul li::before{content:"→";position:absolute;left:0;color:var(--cobalt);font-size:10px;top:6px}
+.card.navy ul li{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}.card.navy ul li::before{color:var(--cyan)}
+.phases{display:flex;flex-direction:column;margin:28px 0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.phase{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:none}.phase-label{background:var(--navy);padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+.phase-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.phase-period{font-family:"Fraunces",serif;font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.phase-body{padding:18px 22px}.phase-body h4{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.phase-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.phase-body ul li{font-size:13px;font-weight:300;color:var(--slate);padding-left:14px;position:relative;line-height:1.5}
+.phase-body ul li::before{content:"·";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+.matrix-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px}
+.matrix-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-family:"Outfit",sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.matrix-table td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5;font-weight:300;color:var(--slate)}
+.matrix-table tr:nth-child(even) td{background:var(--off)}.matrix-table td:first-child{font-weight:500;color:var(--navy)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin:28px 0}
+.kpi-cell{background:var(--white);padding:18px 14px;text-align:center}
+.kpi-num{font-family:"Fraunces",serif;font-size:28px;font-weight:700;color:var(--cobalt);line-height:1}
+.kpi-lbl{font-size:11px;font-weight:300;color:var(--slate);margin-top:4px;line-height:1.3}
+.article-footer{margin-top:56px;padding-top:28px;border-top:2px solid var(--navy);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atag{font-size:11px;font-weight:500;background:var(--mist);color:var(--cobalt);padding:5px 14px;border-radius:2px}
+.author-card{display:flex;align-items:center;gap:14px;background:var(--off);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;min-width:280px}
+.author-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.author-name{font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;color:var(--navy)}
+.author-role{font-size:11px;font-weight:300;color:var(--slate);margin-top:2px}
+.next-article{margin-top:48px;background:var(--navy);border-radius:4px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.na-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.na-title{font-family:"Fraunces",serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.na-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--cobalt);text-decoration:none;padding:10px 20px;border-radius:3px;white-space:nowrap}
+.sources{margin-top:48px;padding-top:28px;border-top:2px solid var(--navy)}
+.sources h3{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.sources ol{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:12px;font-weight:300;color:var(--slate);line-height:1.6}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr}.next-article{flex-direction:column}.article-footer{flex-direction:column}}</style>
+</head>
+<body>
+
+  <!-- LANGUAGE TOGGLE -->
+  <style>
+  .lang-toggle{position:fixed;top:16px;right:16px;z-index:9999;display:flex;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .lang-btn{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:none;cursor:pointer;transition:background .15s}
+  .lang-btn.nl{background:var(--navy);color:#fff}
+  .lang-btn.en{background:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+  .lang-btn.nl.active{background:var(--cobalt);color:#fff}
+  .lang-btn.en.active{background:var(--cyan);color:#fff}
+  [data-lang="nl"]{display:block}
+  [data-lang="en"]{display:none}
+  span[data-lang="nl"],span[data-lang="en"]{display:inline}
+  span[data-lang="en"]{display:none}
+  body.en-active [data-lang="nl"]{display:none!important}
+  body.en-active [data-lang="en"]{display:block!important}
+  body.en-active span[data-lang="nl"]{display:none!important}
+  body.en-active span[data-lang="en"]{display:inline!important}
+  </style>
+  <div class="lang-toggle">
+    <button class="lang-btn nl active" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn en" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+  <script>
+  function setLang(l){
+    document.body.classList.toggle('en-active', l==='en');
+    document.getElementById('btn-nl').classList.toggle('active', l==='nl');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    try { localStorage.setItem('mv-lang', l); } catch(e){}
+    sessionStorage.setItem('mv-lang', l);
+  }
+  (function(){
+    var s;
+    try { s=localStorage.getItem('mv-lang'); } catch(e){}
+    if(!s) s=sessionStorage.getItem('mv-lang');
+    if(s==='en') setLang('en');
+  })();
+  </script>
+
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer — Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw">
+  <div class="masthead-inner">
+    <div>
+      <a href="maurice-vossen-website.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen — niet andersom</div>
+    </div>
+    <a href="maurice-vossen-website.html" class="back-link">← Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="maurice-vossen-website.html">Home</a><span>/</span>
+    <a href="#">Lean Management</a><span>/</span><span>Waarom Lean mislukt</span>
+  </div>
+</header>
+<div class="article-hero-wrap" style="max-width:100%">
+  <img class="article-hero" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=88&auto=format&fit=crop" alt="Lean management sessie" loading="eager">
+  <div class="hero-overlay"></div>
+</div>
+<div class="page">
+  <div class="article-kicker"><span data-lang="nl">Lean Management · Cultuur & Gedrag</span><span data-lang="en">Lean Management · Culture & Behaviour</span></div>
+  <h1 class="article-title"><span data-lang="nl">Waarom 80% van Lean trajecten mislukt — en wat er wél werkt</span><span data-lang="en">Why 80% of Lean programmes fail — and what actually works</span></h1>
+  <p class="article-intro"><span data-lang="nl">Na twintig jaar Lean-trajecten in industriële omgevingen zie ik hetzelfde patroon: de tools zijn prima, de mensen ook — maar de aanpak klopt niet. Lean faalt niet door slechte methodieken. Het faalt doordat mensen worden gevraagd processen te volgen die ze zelf nooit mochten ontwerpen.</span><span data-lang="en">After twenty years of Lean programmes in industrial environments, I see the same pattern every time: the tools are fine, the people are fine — but the approach is wrong. Lean does not fail because of bad methodology. It fails because people are asked to follow processes they were never allowed to design themselves.</span></p>
+  <div class="article-meta">
+    <span class="tag">Lean Management</span><span class="tag">Cultuurverandering</span>
+    <span>Maurice Vossen</span><span style="color:var(--rule)">·</span>
+    <span>8 min lezen · April 2025</span>
+  </div>
+  <div class="article-body">
+  <div data-lang="en" style="background:#E3F2FD;border-left:4px solid #1565C0;padding:20px 24px;border-radius:0 4px 4px 0;margin:28px 0;">
+    <p style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:300;color:#1a1a1a;line-height:1.7;margin:0;">This article is written in Dutch. An English version will be available soon. The key takeaway: Lean fails not because of bad tools, but because organisations start with systems instead of people. Ownership, leadership presence and self-designed standard work are the three factors that make the difference.</p>
+  </div>
+    <p>Lean is de meest bewezen verbetermethode die industriële operaties kennen. En tegelijkertijd heeft het de hoogste failure rate van alle managementprogramma's. Onderzoekers schatten dat 60 tot 70 procent van alle Lean-initiatieven niet levert wat ze beloofden. In mijn eigen praktijk is dat eerder tachtig procent.</p>
+    <p>Dat is geen aanklacht tegen Lean. Het is een aanklacht tegen <strong>hoe Lean wordt geïmplementeerd.</strong></p>
+
+    <h2>De drie meest gemaakte fouten</h2>
+    <div class="cards-grid">
+      <div class="card"><h4>Fout 1: Tools vóór mensen</h4><p>De meeste organisaties beginnen met 5S, kanban, VSM. Logisch — die zijn tastbaar en planbaar. Maar zonder draagvlak bij de mensen die ermee werken, worden ze binnen drie maanden niet meer gebruikt.</p></div>
+      <div class="card cyan"><h4>Fout 2: Top-down opgelegd</h4><p>Lean wordt uitgerold als een programma dat "van hogerhand" komt. Medewerkers ervaren het als extra administratie, niet als verbetering van hun eigen werk. Eigenaarschap ontbreekt — en zonder eigenaarschap geen duurzame verbetering.</p></div>
+      <div class="card"><h4>Fout 3: Project, geen cultuur</h4><p>Lean wordt behandeld als een project met begin en einde. Na de kick-off en de certificering verdwijnt het in de la. Lean is geen project — het is een manier van denken die dagelijks geoefend wordt.</p></div>
+      <div class="card cyan"><h4>Fout 4: Management haakt af</h4><p>Leidinggevenden steunen het programma in woord, maar niet in daad. Ze lopen geen Gemba Walks en redden "operationele brand" zodra het spannend wordt. Medewerkers zien het en stoppen ook.</p></div>
+    </div>
+
+    <h2>Wat wél werkt: mensen eerst, dan tools</h2>
+    <p>Mijn MSc-onderzoek aan de Open Universiteit bevestigde wat ik in de praktijk al wist: <strong>competenties worden gevormd door ervaringen, niet door training alleen.</strong> <sup style="font-size:10px;color:var(--cobalt)">[Vossen, 2022; Ploum et al., 2018]</sup></p>
+    <div class="pullquote">
+      <p>"Lean faalt niet door slechte tools — het faalt doordat mensen worden gevraagd processen te volgen die ze zelf nooit hebben mogen ontwerpen."</p>
+      <cite>Vossen, M. (2025). Eigen praktijkervaring, onderbouwd door Vossen (2022) MSc Thesis.</cite>
+    </div>
+    <div class="phases">
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 1</div><div class="phase-period">Leiderschap</div></div><div class="phase-body"><h4>Commitment zichtbaar maken</h4><ul><li>Leidinggevenden lopen wekelijkse Gemba Walks — niet om te controleren maar om te leren</li><li>Problemen worden beloond als ze gemeld worden, niet bestraft</li><li>Management stelt vragen, geeft geen antwoorden</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 2</div><div class="phase-period">Eigenaarschap</div></div><div class="phase-body"><h4>Mensen ontwerpen hun eigen processen</h4><ul><li>Teams schrijven zelf hun standaard werk — niet een centrale staf</li><li>Verbeterideeën komen van de werkvloer, niet van consultants</li><li>Successen worden gedeeld en gevierd op teamniveau</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 3</div><div class="phase-period">Tools als middel</div></div><div class="phase-body"><h4>Dan pas de methodieken</h4><ul><li>5S uitgevoerd door het team zelf, met hun eigen regels</li><li>Kaizen-events als regelmatige routine, niet als eenmalig project</li><li>VSM om gezamenlijk verspilling te zien</li></ul></div></div>
+    </div>
+
+    <img class="inline-photo" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1100&q=85&auto=format&fit=crop" alt="Kaizen sessie op de werkvloer" loading="lazy">
+
+    <h2>Het NS-voorbeeld: van 36 naar 12 uur doorlooptijd</h2>
+    <p>Bij de Nederlandse Spoorwegen reduceerde ik de onderhoudsdoorlooptijd van 36 naar 12 uur. Geen groot budget — geen extern adviesbureau. Alleen gestructureerde planning en een team dat zelf begreep waarom de nieuwe aanpak beter was dan de oude. We begonnen niet met een tool. We begonnen met de vraag: <em>wat maakt jullie werk moeilijk?</em></p>
+    <div class="kpi-strip">
+      <div class="kpi-cell"><div class="kpi-num">36u</div><div class="kpi-lbl">Doorlooptijd voor</div></div>
+      <div class="kpi-cell"><div class="kpi-num">12u</div><div class="kpi-lbl">Doorlooptijd na</div></div>
+      <div class="kpi-cell"><div class="kpi-num">−67%</div><div class="kpi-lbl">Reductie</div></div>
+      <div class="kpi-cell"><div class="kpi-num">0</div><div class="kpi-lbl">Externe consultants</div></div>
+    </div>
+    <p>De organisaties die blijvend succes boeken met Lean zijn niet de organisaties met de meeste gecertificeerde Black Belts. Het zijn de organisaties waar leidinggevenden dagelijks op de werkvloer zijn, waar problemen verbeterkansen zijn, en waar medewerkers trots zijn op processen die ze zelf hebben ontworpen.</p>
+  </div>
+  <div class="sources">
+    <h3>Bronnen</h3>
+    <ol>
+      <li>Liker, J.K. (2004). <em>The Toyota Way.</em> McGraw-Hill.</li>
+      <li>Ploum, L. et al. (2018). Toward a validated competence framework. <em>Organization &amp; Environment, 31</em>(2), 113–132.</li>
+      <li>Vossen, M. (2022). MSc Thesis, Open Universiteit Nederland.</li>
+      <li>Womack, J.P. &amp; Jones, D.T. (1996). <em>Lean Thinking.</em> Simon &amp; Schuster.</li>
+      <li>Imai, M. (1986). <em>Kaizen.</em> McGraw-Hill.</li>
+    </ol>
+  </div>
+  <div class="article-footer">
+    <div class="article-tags"><span class="atag">Lean</span><span class="atag">Kaizen</span><span class="atag">Cultuur</span><span class="atag">Eigenaarschap</span><span class="atag">Toyota Way</span></div>
+    <div class="author-card">
+      <div class="author-av">MV</div>
+      <div>
+        <div class="author-name">Maurice Vossen MSc</div>
+        <div class="author-role">Lean Black Belt · Operations &amp; Supply Chain Executive</div>
+      </div>
+    </div>
+  </div>
+  <div class="next-article">
+    <div>
+      <div class="na-label">Volgend artikel</div>
+      <div class="na-title">KPI's die wél werken: minder meten, beter sturen</div>
+    </div>
+    <a href="artikel-kpi.html" class="na-link">Lees verder →</a>
+  </div>
+</div>
+</body>
+</html>

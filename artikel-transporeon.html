@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transporeon Time Slot Management implementeren &mdash; Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0A2647;--cobalt:#1565C0;--ice:#90CAF9;--mist:#E3F2FD;--cyan:#0097A7;--white:#FFFFFF;--off:#F6F8FB;--ink:#111927;--slate:#546070;--rule:#DDE3EC}
+html{scroll-behavior:smooth}
+body{font-family:"Outfit",sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300}
+.topbar-right a:hover{color:var(--ice)}
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:"Fraunces",serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}
+.site-desc{font-family:"Fraunces",serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-family:"Outfit",sans-serif;font-size:11px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}
+.breadcrumb span{color:var(--rule)}
+.page{max-width:860px;margin:0 auto;padding:0 5vw 80px}
+.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.article-hero-wrap{margin:0 -5vw;overflow:hidden;max-height:420px;position:relative}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,38,71,0) 40%,rgba(10,38,71,.55))}
+.article-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cobalt);margin-top:32px;margin-bottom:14px}
+.article-kicker::before{content:"";width:20px;height:2px;background:var(--cobalt)}
+h1.article-title{font-family:"Fraunces",serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:18px}
+.article-intro{font-family:"Fraunces",serif;font-size:18px;font-weight:300;font-style:italic;color:var(--slate);line-height:1.75;margin-bottom:28px;border-left:3px solid var(--cobalt);padding-left:20px}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate);padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:40px}
+.article-meta .tag{background:var(--mist);color:var(--cobalt);padding:4px 14px;border-radius:2px;font-size:11px;font-weight:600}
+.article-body h2{font-family:"Fraunces",serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);margin:52px 0 16px;line-height:1.2}
+.article-body h3{font-family:"Outfit",sans-serif;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin:36px 0 12px}
+.article-body p{font-size:16px;font-weight:300;color:#2D3748;line-height:1.85;margin-bottom:18px}
+.article-body strong{font-weight:600;color:var(--ink)}
+.article-body em{font-style:italic;color:var(--slate)}
+.inline-photo{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:4px;display:block;margin:36px 0}
+.pullquote{border-left:4px solid var(--cyan);padding:20px 28px;background:var(--off);border-radius:0 4px 4px 0;margin:36px 0}
+.pullquote p{font-family:"Fraunces",serif;font-size:19px;font-weight:600;color:var(--navy);line-height:1.45;font-style:italic;margin:0}
+.pullquote cite{display:block;margin-top:10px;font-family:"Outfit",sans-serif;font-size:11px;color:var(--slate);font-style:normal}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.card{border:1px solid var(--rule);border-radius:4px;padding:22px;background:var(--white);border-top:3px solid var(--cobalt)}
+.card.cyan{border-top-color:var(--cyan)}
+.card.navy{border-top-color:var(--navy);background:var(--navy)}
+.card h4{font-family:"Outfit",sans-serif;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card.navy h4{color:var(--ice)}
+.card p{font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;margin:0}
+.card.navy p{color:rgba(255,255,255,.65)}
+.card ul{list-style:none;padding:0;margin:0}
+.card ul li{font-size:13px;font-weight:300;color:var(--slate);padding:5px 0 5px 14px;position:relative;line-height:1.4;border-bottom:1px solid var(--rule)}
+.card ul li:last-child{border-bottom:none}
+.card ul li::before{content:"\u2192";position:absolute;left:0;color:var(--cobalt);font-size:10px;top:6px}
+.card.navy ul li{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}
+.card.navy ul li::before{color:var(--cyan)}
+.phases{display:flex;flex-direction:column;margin:28px 0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.phase{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:none}
+.phase-label{background:var(--navy);padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+.phase-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.phase-period{font-family:"Fraunces",serif;font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.phase-body{padding:18px 22px}
+.phase-body h4{font-family:"Outfit",sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.phase-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.phase-body ul li{font-size:13px;font-weight:300;color:var(--slate);padding-left:14px;position:relative;line-height:1.5}
+.phase-body ul li::before{content:"\u00b7";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+.matrix-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px}
+.matrix-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-family:"Outfit",sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.matrix-table td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5;font-weight:300;color:var(--slate)}
+.matrix-table tr:nth-child(even) td{background:var(--off)}
+.matrix-table td:first-child{font-weight:500;color:var(--navy)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin:28px 0}
+.kpi-cell{background:var(--white);padding:18px 14px;text-align:center}
+.kpi-num{font-family:"Fraunces",serif;font-size:28px;font-weight:700;color:var(--cobalt);line-height:1}
+.kpi-lbl{font-size:11px;font-weight:300;color:var(--slate);margin-top:4px;line-height:1.3}
+.sources{margin-top:48px;padding-top:28px;border-top:2px solid var(--navy)}
+.sources h3{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.sources ol{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:12px;font-weight:300;color:var(--slate);line-height:1.6}
+.article-footer{margin-top:56px;padding-top:28px;border-top:2px solid var(--navy);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atag{font-size:11px;font-weight:500;background:var(--mist);color:var(--cobalt);padding:5px 14px;border-radius:2px}
+.author-card{display:flex;align-items:center;gap:14px;background:var(--off);border:1px solid var(--rule);border-radius:4px;padding:16px 20px;min-width:280px}
+.author-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.author-name{font-family:"Outfit",sans-serif;font-size:13px;font-weight:600;color:var(--navy)}
+.author-role{font-size:11px;font-weight:300;color:var(--slate);margin-top:2px}
+.next-article{margin-top:48px;background:var(--navy);border-radius:4px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.na-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.na-title{font-family:"Fraunces",serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.na-link{font-family:"Outfit",sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--cobalt);text-decoration:none;padding:10px 20px;border-radius:3px;white-space:nowrap}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr}.next-article{flex-direction:column}.article-footer{flex-direction:column}}
+
+
+.slot-box{background:var(--off);border:1px solid var(--rule);border-radius:4px;padding:20px;margin:28px 0}
+.slot-box-title{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;color:var(--cobalt);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.slot-header-row{display:grid;grid-template-columns:80px repeat(5,1fr);gap:4px;margin-bottom:6px}
+.slot-header-cell{font-size:10px;font-weight:700;color:var(--slate);text-align:center;padding:4px}
+.slot-row{display:grid;grid-template-columns:80px repeat(5,1fr);gap:4px;margin-bottom:4px}
+.slot-time{font-size:10px;color:var(--slate);font-weight:300;padding:8px 4px;text-align:right;display:flex;align-items:center;justify-content:flex-end}
+.slot-cell{border-radius:3px;padding:7px 5px;font-size:9px;font-weight:600;text-align:center;line-height:1.3}
+.slot-free{background:var(--mist);color:var(--cobalt)}
+.slot-busy{background:#FFF3E0;color:#E65100}
+.slot-full{background:#FFEBEE;color:#C62828}
+.slot-booked{background:#E8F5E9;color:#2E7D32}
+.slot-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.slot-leg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--slate)}
+.slot-leg-dot{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+.flow-row{display:flex;align-items:stretch;margin:28px 0;overflow-x:auto;gap:0}
+.flow-step{flex:1;min-width:110px;background:var(--white);border:1px solid var(--rule);border-right:none;padding:16px 12px;position:relative}
+.flow-step:last-child{border-right:1px solid var(--rule)}
+.flow-step:not(:last-child)::after{content:"\203A";position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--cobalt);z-index:1;background:var(--white);padding:0 2px;line-height:1}
+.flow-num{font-size:10px;font-weight:700;color:var(--cobalt);letter-spacing:1px;margin-bottom:5px}
+.flow-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;line-height:1.2}
+.flow-desc{font-size:10px;font-weight:300;color:var(--slate);line-height:1.4}
+@media(max-width:640px){.flow-row{flex-direction:column}.flow-step{border-right:1px solid var(--rule);border-bottom:none}.flow-step:not(:last-child)::after{display:none}.slot-header-row{grid-template-columns:60px repeat(3,1fr)}.slot-row{grid-template-columns:60px repeat(3,1fr)}}
+
+</style>
+</head>
+<body>
+
+  <!-- LANGUAGE TOGGLE -->
+  <style>
+  .lang-toggle{position:fixed;top:16px;right:16px;z-index:9999;display:flex;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .lang-btn{font-family:"Outfit",sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border:none;cursor:pointer;transition:background .15s}
+  .lang-btn.nl{background:var(--navy);color:#fff}
+  .lang-btn.en{background:rgba(255,255,255,.12);color:rgba(255,255,255,.5)}
+  .lang-btn.nl.active{background:var(--cobalt);color:#fff}
+  .lang-btn.en.active{background:var(--cyan);color:#fff}
+  [data-lang="nl"]{display:block}
+  [data-lang="en"]{display:none}
+  span[data-lang="nl"],span[data-lang="en"]{display:inline}
+  span[data-lang="en"]{display:none}
+  body.en-active [data-lang="nl"]{display:none!important}
+  body.en-active [data-lang="en"]{display:block!important}
+  body.en-active span[data-lang="nl"]{display:none!important}
+  body.en-active span[data-lang="en"]{display:inline!important}
+  </style>
+  <div class="lang-toggle">
+    <button class="lang-btn nl active" onclick="setLang('nl')" id="btn-nl">NL</button>
+    <button class="lang-btn en" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+  <script>
+  function setLang(l){
+    document.body.classList.toggle('en-active', l==='en');
+    document.getElementById('btn-nl').classList.toggle('active', l==='nl');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    try { localStorage.setItem('mv-lang', l); } catch(e){}
+    sessionStorage.setItem('mv-lang', l);
+  }
+  (function(){
+    var s;
+    try { s=localStorage.getItem('mv-lang'); } catch(e){}
+    if(!s) s=sessionStorage.getItem('mv-lang');
+    if(s==='en') setLang('en');
+  })();
+  </script>
+
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer &mdash; Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw">
+  <div class="masthead-inner">
+    <div>
+      <a href="index.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen &mdash; niet andersom</div>
+    </div>
+    <a href="index.html" class="back-link">&larr; Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <a href="#">Supply Chain</a><span>/</span>
+    <span>Transporeon Time Slot Management</span>
+  </div>
+</header>
+<div class="article-hero-wrap" style="max-width:100%">
+  <img class="article-hero" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1400&q=88&auto=format&fit=crop" alt="Vrachtwagens bij laaddock warehouse" loading="eager">
+  <div class="hero-overlay"></div>
+</div>
+<div class="page">
+  <div class="article-kicker"><span data-lang="nl">Supply Chain &middot; Transport &middot; Time Slot Management &middot; Transporeon</span><span data-lang="en">Supply Chain · Transport · Time Slot Management · Transporeon</span></div>
+  <h1 class="article-title"><span data-lang="nl">Transporeon Time Slot Management: hoe je een laaddock van chaos naar flow brengt</span><span data-lang="en">Transporeon Time Slot Management: taking a loading dock from chaos to flow</span></h1>
+  <p class="article-intro"><span data-lang="nl">Chauffeurs die twee uur wachten op het terrein. Warehouse-medewerkers die niet weten wanneer de volgende truck aankomt. Planners die elke ochtend brand blussen. Dat was de realiteit v&#243;&#243;r de implementatie van Transporeon Time Slot Management. Dit artikel beschrijft hoe ik het procesmatig, technisch en menselijk aanpakte &mdash; en wat er werkelijk het verschil maakte.</span><span data-lang="en">Drivers waiting two hours on the yard. Warehouse staff not knowing when the next truck arrives. Planners firefighting every morning. That was the reality before implementing Transporeon Time Slot Management. This article describes the four implementation phases, the configuration details that make or break the system, and the stakeholder dynamics nobody expects.</span></p>
+  <div class="article-meta">
+    <span class="tag">Supply Chain</span>
+    <span class="tag">Transport Management</span>
+    <span class="tag">Transporeon</span>
+    <span>Maurice Vossen</span>
+    <span style="color:var(--rule)">&#183;</span>
+    <span>14 min lezen &middot; Mei 2025</span>
+  </div>
+  <div class="article-body">
+  <div data-lang="en" style="background:#E3F2FD;border-left:4px solid #1565C0;padding:20px 24px;border-radius:0 4px 4px 0;margin:28px 0;">
+    <p style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:300;color:#1a1a1a;line-height:1.7;margin:0;">This article is written in Dutch. It covers carrier onboarding, slot configuration, WMS integration, KPI measurement, and the key lesson: structure is a gift to your carriers.</p>
+  </div>
+    <p>Een laaddock zonder tijdslotmanagement functioneert als een kruispunt zonder verkeerslichten. Iedereen wacht op iedereen. En de kosten &mdash; in tijd, brandstof, relaties met carriers en warehouse-capaciteit &mdash; worden zelden expliciet gemaakt, waardoor de urgentie voor verandering te lang uitblijft.</p>
+    <p>Transporeon is het meest gebruikte platform voor Time Slot Management in de Europese logistiek. Maar het platform op zichzelf lost niets op. Het is de <strong>combinatie van gestandaardiseerde processen, goed getrainde mensen en de juiste systeemconfiguratie</strong> die het verschil maakt.</p>
+
+    <h2>De situatie v&#243;&#243;r implementatie</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Carrier-zijde</h4>
+        <ul>
+          <li>Chauffeurs meldden zich aan zonder afgesproken tijdstip</li>
+          <li>Telefonische boekingen via planning &mdash; tijdrovend en foutgevoelig</li>
+          <li>Gemiddelde wachttijd op terrein: 90&ndash;120 minuten</li>
+          <li>Kleine carriers zonder vaste contactpersoon vielen buiten elk systeem</li>
+        </ul>
+      </div>
+      <div class="card cyan">
+        <h4>Warehouse-zijde</h4>
+        <ul>
+          <li>Geen voorspelbare aankomsttijden &rarr; onmogelijk om capaciteit te plannen</li>
+          <li>Onverwachte pieken en dalen in dock-bezetting</li>
+          <li>Overuren bij late aankomsten einde dag</li>
+          <li>Customer service onbekend met verwachte inbound aankomsten</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      <p>&ldquo;Het was geen capaciteitsprobleem. We hadden genoeg docks, genoeg mensen en genoeg trucks. Het was een co&#246;rdinatiemislukking &mdash; en die is altijd oplosbaar, mits je de juiste volgorde aanhoudt.&rdquo;</p>
+      <cite>Vossen, M. (2025). Eigen ervaring met Transporeon Time Slot Management implementatie.</cite>
+    </div>
+
+    <h2>Hoe het platform werkt: een voorbeeld</h2>
+    <p>Carriers boeken zelf hun laad- en lostijdslots via een webportaal of API. Het warehouse configureert beschikbare capaciteit per dock, per tijdvenster en per zendingstype. De planning is real-time zichtbaar voor alle betrokken partijen.</p>
+
+    <div class="slot-box">
+      <div class="slot-box-title">Dock-planning &mdash; Dinsdag &middot; Voorbeeld Transporeon portaal</div>
+      <div class="slot-header-row">
+        <div></div>
+        <div class="slot-header-cell">Dock 1<br><span style="font-weight:300">Inbound</span></div>
+        <div class="slot-header-cell">Dock 2<br><span style="font-weight:300">Inbound</span></div>
+        <div class="slot-header-cell">Dock 3<br><span style="font-weight:300">Outbound</span></div>
+        <div class="slot-header-cell">Dock 4<br><span style="font-weight:300">Outbound</span></div>
+        <div class="slot-header-cell">Dock 5<br><span style="font-weight:300">Retour</span></div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-time">07:00</div>
+        <div class="slot-cell slot-booked">DHL Express<br>8 pallets</div>
+        <div class="slot-cell slot-free">Vrij</div>
+        <div class="slot-cell slot-booked">Kuehne+N<br>14 pallets</div>
+        <div class="slot-cell slot-busy">In verwerking</div>
+        <div class="slot-cell slot-free">Vrij</div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-time">08:00</div>
+        <div class="slot-cell slot-busy">DB Schenker<br>verwerking</div>
+        <div class="slot-cell slot-booked">XPO Logistics<br>22 pallets</div>
+        <div class="slot-cell slot-free">Vrij</div>
+        <div class="slot-cell slot-booked">DSV Road<br>8 pallets</div>
+        <div class="slot-cell slot-busy">Retour lot</div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-time">09:00</div>
+        <div class="slot-cell slot-free">Vrij</div>
+        <div class="slot-cell slot-full">VOL</div>
+        <div class="slot-cell slot-booked">Ceva Log.<br>6 pallets</div>
+        <div class="slot-cell slot-free">Vrij</div>
+        <div class="slot-cell slot-free">Vrij</div>
+      </div>
+      <div class="slot-row">
+        <div class="slot-time">10:00</div>
+        <div class="slot-cell slot-booked">Rhenus<br>18 pallets</div>
+        <div class="slot-cell slot-free">Vrij</div>
+        <div class="slot-cell slot-busy">Late arrival</div>
+        <div class="slot-cell slot-booked">GLS<br>3 pallets</div>
+        <div class="slot-cell slot-free">Vrij</div>
+      </div>
+      <div class="slot-legend">
+        <div class="slot-leg"><div class="slot-leg-dot" style="background:#E8F5E9;border:1px solid #2E7D32"></div>Gereserveerd</div>
+        <div class="slot-leg"><div class="slot-leg-dot" style="background:#FFF3E0;border:1px solid #E65100"></div>In verwerking</div>
+        <div class="slot-leg"><div class="slot-leg-dot" style="background:var(--mist);border:1px solid var(--cobalt)"></div>Vrij te boeken</div>
+        <div class="slot-leg"><div class="slot-leg-dot" style="background:#FFEBEE;border:1px solid #C62828"></div>Vol</div>
+      </div>
+    </div>
+
+    <h2>De processtroom: van order tot dock</h2>
+    <div class="flow-row">
+      <div class="flow-step"><div class="flow-num">01</div><div class="flow-title">Order bevestigd</div><div class="flow-desc">ERP genereert verzend&shy;instructie met referentienummer</div></div>
+      <div class="flow-step"><div class="flow-num">02</div><div class="flow-title">Slot-uitnodiging</div><div class="flow-desc">Carrier ontvangt automatisch e-mail met link naar Transporeon portaal</div></div>
+      <div class="flow-step"><div class="flow-num">03</div><div class="flow-title">Slot geboekt</div><div class="flow-desc">Carrier kiest tijdvak; bevestiging direct zichtbaar voor warehouse</div></div>
+      <div class="flow-step"><div class="flow-num">04</div><div class="flow-title">Herinnering</div><div class="flow-desc">24u en 2u voor aankomst: automatische reminder aan carrier en chauffeur</div></div>
+      <div class="flow-step"><div class="flow-num">05</div><div class="flow-title">Check-in</div><div class="flow-desc">Chauffeur meldt via QR bij ingang; dock-toewijzing volgt direct</div></div>
+      <div class="flow-step"><div class="flow-num">06</div><div class="flow-title">Verwerking</div><div class="flow-desc">WMS getriggerd; warehouse-team staat klaar op het juiste dock</div></div>
+    </div>
+
+    <h2>De implementatie in vier fasen</h2>
+    <img class="inline-photo" src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=1100&q=85&auto=format&fit=crop" alt="Warehouse dock management logistiek" loading="lazy">
+
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-label"><div class="phase-num">Fase 1</div><div class="phase-period">Weken 1&ndash;4<br>Processen standaardiseren</div></div>
+        <div class="phase-body"><h4>Eerst orde, dan systeem</h4><ul>
+          <li>Inventarisatie alle inbound en outbound stromen: carriers, frequentie, volumes, werkelijke doorlooptijden</li>
+          <li>Dock-capaciteit objectief meten: werkelijke verwerkingstijd per pallet en per zendingstype</li>
+          <li>Slotduur vastleggen per categorie op basis van gemeten data &mdash; niet op aannames</li>
+          <li>Buffers inbouwen voor late arrivals</li>
+          <li>Carriers segmenteren: vast contract / spot / retour &mdash; elk met eigen slotregels</li>
+        </ul></div>
+      </div>
+      <div class="phase">
+        <div class="phase-label"><div class="phase-num">Fase 2</div><div class="phase-period">Weken 4&ndash;8<br>Carriers onboarden</div></div>
+        <div class="phase-body"><h4>Mensen v&#243;&#243;r het systeem live gaat</h4><ul>
+          <li>Alle contractcarriers persoonlijk benaderd &mdash; niet via bulk-e-mail &mdash; met uitleg wat het hen oplevert</li>
+          <li>Onboarding-sessies per carriergroep: hoe boek je een slot, wat als je te laat bent</li>
+          <li>Key-user aangesteld bij de vijf grootste carriers als direct aanspreekpunt</li>
+          <li>Spot-carriers en kleine vervoerders: vereenvoudigd instapproces via gastlogin</li>
+          <li>Schriftelijke SLA vastgelegd: wederzijdse verwachtingen expliciet gemaakt</li>
+        </ul></div>
+      </div>
+      <div class="phase">
+        <div class="phase-label"><div class="phase-num">Fase 3</div><div class="phase-period">Weken 8&ndash;12<br>Pilot go-live</div></div>
+        <div class="phase-body"><h4>Gefaseerd &mdash; niet alles tegelijk</h4><ul>
+          <li>Start met drie grootste vaste carriers op inbound &mdash; laag risico, hoge volume, snelle feedback</li>
+          <li>Warehouse-team getraind: hoe werkt het scherm, hoe reageer je op late arrivals</li>
+          <li>Gate-medewerkers getraind op check-in procedure en QR-afhandeling</li>
+          <li>Dagelijks overleg eerste vier weken: wat gaat goed, wat niet &mdash; direct bijgestuurd</li>
+          <li>Parallel-run: handmatige boekingen als fallback voor niet-gekoppelde carriers</li>
+        </ul></div>
+      </div>
+      <div class="phase">
+        <div class="phase-label"><div class="phase-num">Fase 4</div><div class="phase-period">Maanden 3&ndash;6<br>Volledige uitrol</div></div>
+        <div class="phase-body"><h4>Opschalen en optimaliseren</h4><ul>
+          <li>Alle carriers gemigreerd &mdash; geen handmatige boekingen meer</li>
+          <li>Outbound en retourstromen toegevoegd aan het platform</li>
+          <li>KPI-dashboard in Power BI: slot-naleving, wachttijd, no-show rate per carrier</li>
+          <li>Maandelijks carrier-performance review op basis van Transporeon-data</li>
+          <li>Slotconfiguratie periodiek herzien op basis van volumeontwikkeling</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <h2>Configuratie: de details die het systeem maken of breken</h2>
+    <table class="matrix-table">
+      <thead><tr><th>Element</th><th>Aanbeveling</th><th>Valkuil bij verkeerde instelling</th></tr></thead>
+      <tbody>
+        <tr><td>Slotduur per type</td><td>Gebaseerd op gemeten data, niet gevoel. Meten &#8805; 2 weken voor go-live.</td><td>Te kort &rarr; constante overschrijding. Te lang &rarr; capaciteitsverlies.</td></tr>
+        <tr><td>Boekingsvenster</td><td>Minimaal 24u van tevoren; voor grote volumes 72u aanbevolen.</td><td>Te kort &rarr; geen voorbereidingstijd. Te lang &rarr; veel no-shows.</td></tr>
+        <tr><td>No-show beleid</td><td>1e keer: waarschuwing. 2e keer: handmatige herboeking vereist.</td><td>Geen beleid &rarr; carriers nemen no-shows niet serieus.</td></tr>
+        <tr><td>Late arrival buffer</td><td>15 min tolerantie; daarna automatisch naar eerstvolgende vrije slot.</td><td>Geen buffer &rarr; &#233;&#233;n late truck blokkeert de hele dag.</td></tr>
+        <tr><td>WMS-integratie</td><td>Directe API-koppeling zodat slotbevestiging automatisch picklist triggert.</td><td>Geen koppeling &rarr; handmatige overdracht introduceert fouten.</td></tr>
+      </tbody>
+    </table>
+
+    <img class="inline-photo" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=1100&q=85&auto=format&fit=crop" alt="Transport management carrier samenwerking" loading="lazy">
+
+    <div class="pullquote">
+      <p>&ldquo;Het mooiste moment was niet de go-live &mdash; dat was de dag drie maanden later waarop een chauffeur mij vertelde dat hij nu altijd voor ons depot kiest, omdat hij hier nooit meer dan twintig minuten wacht.&rdquo;</p>
+      <cite>Vossen, M. (2025). Eigen ervaring met Transporeon implementatie bij een EU warehouse-operatie.</cite>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-cell"><div class="kpi-num">&minus;65%</div><div class="kpi-lbl">Gemiddelde wachttijd carriers op terrein</div></div>
+      <div class="kpi-cell"><div class="kpi-num">&#8805;92%</div><div class="kpi-lbl">Slot-naleving na volledige uitrol</div></div>
+      <div class="kpi-cell"><div class="kpi-num">+40%</div><div class="kpi-lbl">Planningscapaciteit warehouse-team</div></div>
+      <div class="kpi-cell"><div class="kpi-num">0</div><div class="kpi-lbl">Handmatige boekingen na maand 6</div></div>
+    </div>
+
+    <p>Tijdslotmanagement wordt soms gepresenteerd als een systeem dat het warehouse controle teruggeeft. Dat klopt. Maar de formulering die bij carriers aanslaat, is een andere: <strong>wij geven u zekerheid terug over uw eigen planning.</strong> Een chauffeur die weet dat hij om 09:00 aan de beurt is, kan zijn dag plannen. Zijn dispatch kan de volgende rit inplannen. En uw warehouse staat klaar &mdash; zonder raden, zonder overwerk.</p>
+    <p>Processen volgen mensen. Ook in het laaddock.</p>
+  </div>
+  <div class="sources">
+    <h3>Bronnen</h3>
+    <ol>
+      <li>Vossen, M. (2025). Eigen ervaring met Transporeon Time Slot Management implementatie bij een EU supply chain-organisatie.</li>
+      <li>Transporeon (2024). <em>Time Slot Management &mdash; Platform Documentation.</em> transporeon.com.</li>
+      <li>Liker, J.K. (2004). <em>The Toyota Way.</em> McGraw-Hill.</li>
+      <li>Hoberg, K., Thornton, L., &amp; Wieland, A. (2020). How to deal with the human factor in SCM? <em>IJPDLM, 50</em>(2), 151&ndash;158.</li>
+      <li>Vossen, M. (2022). MSc Thesis, Open Universiteit Nederland.</li>
+      <li>Rother, M. &amp; Shook, J. (2003). <em>Learning to See.</em> Lean Enterprise Institute.</li>
+    </ol>
+  </div>
+  <div class="article-footer">
+    <div class="article-tags"><span class="atag">Transporeon</span><span class="atag">Time Slot Management</span><span class="atag">Supply Chain</span><span class="atag">Warehouse</span><span class="atag">Transport</span><span class="atag">WMS</span></div>
+    <div class="author-card">
+      <div class="author-av">MV</div>
+      <div>
+        <div class="author-name">Maurice Vossen MSc</div>
+        <div class="author-role">Lean Black Belt &middot; Operations &amp; Supply Chain Executive</div>
+      </div>
+    </div>
+  </div>
+  <div class="next-article">
+    <div>
+      <div class="na-label">Volgend artikel</div>
+      <div class="na-title">TMS implementeren: begin bij mensen, dan processen, dan technologie</div>
+    </div>
+    <a href="artikel-tms.html" class="na-link">Lees verder &rarr;</a>
+  </div>
+</div>
+</body>
+</html>

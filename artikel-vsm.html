@@ -107,25 +107,6 @@ h1.article-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28
   </div>
 </header>
 
-  <!-- AUDIO INTRO -->
-  <div style="background:var(--navy);border-radius:12px;padding:20px 24px;margin:32px 0 0;display:flex;align-items:flex-start;gap:16px;">
-    <div style="flex-shrink:0;margin-top:2px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:var(--cobalt);display:flex;align-items:center;justify-content:center;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-      </div>
-    </div>
-    <div style="flex:1;min-width:0;">
-      <div style="font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;">Audio-intro &middot; computerstem</div>
-      <audio controls preload="metadata" style="width:100%;height:32px;border-radius:8px;accent-color:#E85D3A;">
-        <source src="audio-vsm.mp3" type="audio/mpeg">
-      </audio>
-      <details style="margin-top:10px;">
-        <summary style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;user-select:none;">Tekst weergeven</summary>
-        <p style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.65;margin-top:8px;">Welkom. Value Stream Mapping is het krachtigste instrument in het Lean-arsenaal — mits je het goed gebruikt. De meeste VSM-sessies mislukken niet door een verkeerde techniek. Ze mislukken omdat het resultaat een poster aan de muur wordt in plaats van een gedeeld inzicht dat gedrag verandert. In dit artikel leg ik uit wat VSM wél is, wat het niet is, en hoe je het praktisch aanpakt. Leestijd: ongeveer veertien minuten.</p>
-      </details>
-    </div>
-  </div>
-
 <div class="article-hero-wrap" style="max-width:100%;margin:0">
   <img class="article-hero" src="foto-whiteboard.jpeg" alt="Strategiesessie en procesanalyse" loading="eager">
   <div class="hero-overlay"></div>
@@ -201,21 +182,5 @@ h1.article-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28
     <a href="artikel-lean-mislukt.html" class="na-link">Lees verder →</a>
   </div>
 </div>
-<script>
-  // Zolang het audiobestand ontbreekt: toon de tekst in plaats van een speler die niets doet.
-  document.querySelectorAll('audio').forEach(a=>{
-    const k=a.previousElementSibling,i=a.parentElement.previousElementSibling,d=a.nextElementSibling,s=d.querySelector('summary'),t=k.textContent;
-    const f=()=>{
-      a.style.display='none';k.textContent='Introductie · Maurice Vossen';i.style.display='none';d.open=true;s.style.display='none';
-    };
-    // Laadt het bestand later alsnog, dan komt de speler terug.
-    a.addEventListener('loadedmetadata',()=>{
-      if(a.style.display!=='none')return;
-      a.style.display='';k.textContent=t;i.style.display='';d.open=false;s.style.display='';
-    });
-    a.querySelector('source').addEventListener('error',f);
-    if(a.networkState===3)f();
-  });
-</script>
 </body>
 </html>

@@ -31,6 +31,7 @@ De inhoud is gebaseerd op twintig jaar operationele praktijkervaring en wetensch
 | `oe-implementatieplan-artikel.html` | Operational Excellence implementatieplan |
 | `vossen-2022-academic-article.html` | Artikelvoorstel op basis van de MSc-thesis (niet gepubliceerd) |
 | `vossen-2022-scm-article.pdf` | PDF-versie van het artikelvoorstel |
+| `sitemap.xml`, `robots.txt` | Voor zoekmachines; zet een nieuwe pagina ook in de sitemap |
 | `foto-*.jpeg` | Professionele fotografie |
 
 ---

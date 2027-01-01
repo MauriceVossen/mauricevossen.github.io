@@ -133,6 +133,14 @@ img{display:block;max-width:100%}
 .filter:hover{border-color:var(--coral);color:var(--coral)}
 .filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 
+/* ---------- BLOG ---------- */
+.blog-card{display:grid;grid-template-columns:180px 1fr;gap:10px 36px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:36px 40px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.blog-card:hover{transform:translateY(-3px);box-shadow:0 26px 50px -32px rgba(35,31,24,.4)}
+.blog-card time{font-size:14px;font-weight:600;color:#B23E22;padding-top:5px}
+.blog-card h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin-bottom:10px}
+.blog-card p{font-size:16px;color:var(--ink2);margin-bottom:16px}
+.blog-card .more{font-weight:600;color:#B23E22}
+
 /* ---------- RESEARCH ---------- */
 .research{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
 .research-photo{position:relative}
@@ -210,12 +218,14 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 .sc-share:hover{color:#fff}
 
 /* ---------- RESPONSIVE ---------- */
+@media(max-width:1060px){.nav-links{gap:18px}}
 @media(max-width:920px){
   .nav-links{display:none}
   .hero-grid{grid-template-columns:1fr;gap:44px}
   .hero-photo{max-width:420px;margin:0 auto}
   .belief{padding:48px 30px}
   .disc{grid-template-columns:1fr}
+  .blog-card{grid-template-columns:1fr;padding:30px 26px}
   .feat{grid-template-columns:1fr}
   .feat-img{min-height:260px}
   .art-grid{grid-template-columns:1fr 1fr}
@@ -246,6 +256,7 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
     <div class="nav-links">
       <a href="#werk">Wat ik doe</a>
       <a href="#artikelen">Artikelen</a>
+      <a href="#blog">Blog</a>
       <a href="#onderzoek">Onderzoek</a>
       <a href="#kennis">Kennis delen</a>
       <a href="#over">Over mij</a>
@@ -344,6 +355,23 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
         <p>Een volledig implementatieplan: 14 principes, vier focusgebieden en een gefaseerde 18-maands roadmap — van governance en cultuurverandering tot TPM en performance management. Gebaseerd op twintig jaar praktijk.</p>
         <div class="feat-meta"><span>Maurice Vossen</span><span class="d"></span><span>18 min lezen</span><span class="d"></span><span>Mei 2025</span></div>
         <span class="feat-link btn-arrow">Lees het artikel </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- BLOG: toont het nieuwste bericht uit blog.html -->
+  <section class="sec wrap" id="blog" style="padding-top:0">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Blog</span>
+      <h2>Waar ik mee bezig ben.</h2>
+      <p>Korte berichten over mijn werk en onderzoek, ook als iets nog niet af is.</p>
+    </div>
+    <a href="blog.html" class="blog-card reveal">
+      <time datetime="2027-01-01">1 januari 2027</time>
+      <div>
+        <h3>Vrije dagen, en iets geleerd over AI</h3>
+        <p>Ik geniet van de vrije dagen en verken tussendoor AI verder. Wat ik meeneem uit de cursus Claude 101: een goed antwoord begint met een duidelijke opdracht.</p>
+        <span class="more btn-arrow">Lees de blog </span>
       </div>
     </a>
   </section>
@@ -562,6 +590,7 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
       <div class="foot-col">
         <h4>Meer</h4>
         <a href="#over">Over mij</a>
+        <a href="blog.html">Blog</a>
         <a href="vossen-2022-academic-article.html">MSc Thesis 2022</a>
         <a href="nieuw-onderzoek.html">Nieuw onderzoek: AI en leiderschap</a>
         <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>

@@ -24,6 +24,7 @@ De inhoud is gebaseerd op twintig jaar operationele praktijkervaring en wetensch
 | Bestand | Beschrijving |
 |---|---|
 | `index.html` | Hoofdpagina — overzicht van alle artikelen |
+| `blog.html` | Blog — korte berichten, nieuwste bovenaan |
 | `contact.html` | Contactpagina — Gesprek beginnen |
 | `nieuw-onderzoek.html` | Nieuw onderzoeksvoorstel — de rol van de leider als AI meestuurt |
 | `artikel-*.html` | Individuele artikelpagina's |

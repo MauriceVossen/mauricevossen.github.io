@@ -23,7 +23,7 @@
   --teal:#1F7A6B;         /* tiny secondary accent */
   --radius:22px;
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.02em}
 a{color:inherit}
@@ -46,7 +46,12 @@ img{display:block;max-width:100%}
 .btn-ghost:hover{color:var(--coral);border-color:var(--coral)}
 .btn-arrow::after{content:'→';transition:transform .2s}
 .btn-arrow:hover::after{transform:translateX(4px)}
-.nav-toggle{display:none}
+.brand{white-space:nowrap}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.nav-toggle svg{width:22px;height:22px;stroke:currentColor}
+.nav-toggle .x,.nav-toggle[aria-expanded="true"] .bars{display:none}
+.nav-toggle[aria-expanded="true"] .x{display:block}
+.nav-links .menu-cta{display:none}
 
 /* ---------- HERO ---------- */
 .hero{padding-top:78px;padding-bottom:70px;position:relative}
@@ -216,7 +221,12 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:1060px){.nav-links{gap:18px}}
 @media(max-width:920px){
-  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .nav-inner{padding:12px 28px;gap:14px}
+  .nav-inner>.btn{margin-left:auto;white-space:nowrap}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:6px 28px 20px;box-shadow:0 24px 40px -28px rgba(35,31,24,.45);max-height:calc(100vh - 70px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
   .hero-grid{grid-template-columns:1fr;gap:44px}
   .hero-photo{max-width:420px;margin:0 auto}
   .belief{padding:48px 30px}
@@ -234,6 +244,11 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 }
 @media(max-width:600px){
   .wrap{padding:0 20px}
+  .hero{padding-top:36px;padding-bottom:48px}
+  .nav-inner{padding:10px 20px}
+  .nav-inner>.btn{display:none}
+  .nav-links{padding:6px 20px 20px}
+  .nav-links .menu-cta{display:block;border-bottom:0;color:#B23E22;font-weight:600}
   .sec{padding-top:62px;padding-bottom:62px}
   .art-grid{grid-template-columns:1fr}
   .belief,.cta{padding:40px 24px}
@@ -249,15 +264,20 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
 <nav class="nav">
   <div class="nav-inner">
     <a href="#top" class="brand">Maurice Vossen<span class="dot">.</span></a>
-    <div class="nav-links">
+    <div class="nav-links" id="menu">
       <a href="#werk">Wat ik doe</a>
       <a href="#artikelen">Artikelen</a>
       <a href="#blog">Blog</a>
       <a href="#onderzoek">Onderzoek</a>
       <a href="#kennis">Kennis delen</a>
       <a href="#over">Over mij</a>
+      <a href="contact.html" class="menu-cta">Gesprek beginnen</a>
     </div>
     <a href="contact.html" class="btn btn-primary btn-arrow">Gesprek beginnen</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -338,7 +358,6 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
     </div>
     <a href="oe-implementatieplan-artikel.html" class="feat reveal">
       <div class="feat-img">
-        <span class="feat-flag">★ Nieuw</span>
         <img src="foto-magazijn.jpeg" alt="Operationele excellentie op de werkvloer">
       </div>
       <div class="feat-body">
@@ -388,7 +407,7 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
         <div class="art-img"><img src="foto-whiteboard.jpeg" alt="Lean strategiesessie"></div>
         <div class="art-b">
           <div class="art-cat">Lean Management</div>
-          <h3>Waarom 80% van Lean-trajecten mislukt — en wat wél werkt</h3>
+          <h3>Waarom Lean-trajecten zo vaak mislukken — en wat wél werkt</h3>
           <p>Lean faalt niet door slechte tools. Het faalt doordat mensen processen moeten volgen die niet bij ze passen, en die ze zelf nooit mochten ontwerpen.</p>
           <div class="art-f"><span>8 min · Apr 2025</span><span class="ar">→</span></div>
         </div>
@@ -513,7 +532,7 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
         <span class="sec-eyebrow">Over mij</span>
         <h2>Maurice Vossen</h2>
         <p><b>Senior operations &amp; supply chain executive.</b> Lean Black Belt en IIBLC Champion, met meer dan twintig jaar ervaring in industriële omgevingen, supply chain en operationele excellentie.</p>
-        <p>Mijn MSc-onderzoek aan de Open Universiteit bevestigde wat ik jarenlang in de praktijk leerde: het zijn altijd de mensen — hun kennis, waarden en veerkracht — die bepalen of processen werken. Op deze site deel ik inzichten, projecten en nieuwe ideeën vanuit die overtuiging. Vrij te gebruiken — kennis wordt meer als je 'm deelt.</p>
+        <p>Jarenlang zag ik in de praktijk dat mensen bepalen of processen werken. Mijn MSc-onderzoek aan de Open Universiteit bevestigde daar een deel van: basiskennis over duurzaamheid heeft een positief effect op duurzaam werken in de keten. Op deze site deel ik inzichten, projecten en nieuwe ideeën vanuit die overtuiging. Vrij te gebruiken — kennis wordt meer als je 'm deelt.</p>
         <div class="certs">
           <span class="cert"><span class="cd"></span>Lean Black Belt · IIBLC</span>
           <span class="cert"><span class="cd"></span>MSc Supply Chain · OU</span>
@@ -530,15 +549,15 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
       <div class="share-copy">
         <span class="sec-eyebrow">Waarom ik alles deel</span>
         <h2>Kennis delen is <span class="u-coral">vermenigvuldigen</span>.</h2>
-        <p>Alles wat ik in twintig jaar op de werkvloer leerde staat hier — artikelen, frameworks, mijn volledige MSc-thesis. Vrij te lezen, vrij te downloaden, vrij te gebruiken. Kennis die je voor jezelf houdt wordt minder waard; kennis die je deelt vermenigvuldigt zich.</p>
+        <p>Alles wat ik in twintig jaar op de werkvloer leerde staat hier — artikelen, frameworks en het artikel over mijn MSc-thesis. Vrij te lezen, vrij te downloaden, vrij te gebruiken. Kennis die je voor jezelf houdt wordt minder waard; kennis die je deelt vermenigvuldigt zich.</p>
         <p class="share-ask"><b>Eén ding vraag ik terug:</b> gebruik je iets — een idee, een aanpak, een framework — vertel me dan hoe het uitpakte. Jouw verhaal maakt het volgende stuk beter. Zo blijft het rondgaan.</p>
       </div>
       <div class="share-card">
         <span class="sc-flag">Gratis download</span>
         <div class="sc-doc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path><path d="M12 11v6"></path><path d="m9 14 3 3 3-3"></path></svg></div>
-        <h3>MSc-thesis: duurzame competenties in supply chain management</h3>
-        <p>Het volledige onderzoek (2022, Open Universiteit) — de wetenschappelijke basis onder alles op deze site.</p>
-        <a href="vossen-2022-scm-article.pdf" class="btn btn-primary btn-arrow" download>Download de thesis</a>
+        <h3>Artikel over mijn MSc-thesis: duurzame competenties in supply chain management</h3>
+        <p>De kern van mijn onderzoek (2022, Open Universiteit) in één artikel, met de aanpak, de resultaten en de beperkingen.</p>
+        <a href="vossen-2022-scm-article.pdf" class="btn btn-primary btn-arrow" download>Download het artikel (pdf)</a>
         <a href="contact.html" class="sc-share">…en deel jouw verhaal →</a>
       </div>
     </div>
@@ -595,13 +614,20 @@ footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2025 Maurice Vossen — Kennis van de werkvloer</span>
+      <span>© 2027 Maurice Vossen — Kennis van de werkvloer</span>
       <span>Gebouwd rond één idee: mensen eerst.</span>
     </div>
   </div>
 </footer>
 
 <script>
+  // Menu op telefoon en tablet
+  const navBtn=document.querySelector('.nav-toggle'),navMenu=document.getElementById('menu');
+  const setMenu=o=>{navMenu.classList.toggle('open',o);navBtn.setAttribute('aria-expanded',o);};
+  navBtn.addEventListener('click',()=>setMenu(!navMenu.classList.contains('open')));
+  navMenu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.contains('open')){setMenu(false);navBtn.focus();}});
+
   // Article filter
   document.querySelectorAll('.filter').forEach(b=>{
     b.addEventListener('click',()=>{

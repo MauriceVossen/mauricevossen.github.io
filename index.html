@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maurice Vossen — Processen volgen mensen, niet andersom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FBF5EA;        /* page background */
+  --paper:#FFFFFF;        /* cards */
+  --sand:#F2E9D8;         /* soft tint panels */
+  --ink:#231F18;          /* warm near-black text */
+  --ink2:#5C544A;         /* muted body */
+  --line:#E6DCC8;         /* hairlines */
+  --espresso:#221C14;     /* dark sections */
+  --coral:#E85D3A;        /* primary accent */
+  --coral-d:#CB492A;      /* accent hover */
+  --coral-soft:#FBE2D7;   /* accent wash */
+  --teal:#1F7A6B;         /* tiny secondary accent */
+  --radius:22px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.02em}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.accent{color:var(--coral)}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,245,234,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:2px}
+.brand .dot{color:var(--coral)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink2);transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.btn{font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:9px;transition:transform .15s,background .15s,box-shadow .15s}
+.btn-primary{background:var(--coral);color:#fff;padding:12px 22px;border-radius:100px;box-shadow:0 8px 22px -10px var(--coral)}
+.btn-primary:hover{background:var(--coral-d);transform:translateY(-2px)}
+.btn-ghost{color:var(--ink);padding:12px 4px;border-bottom:2px solid var(--ink)}
+.btn-ghost:hover{color:var(--coral);border-color:var(--coral)}
+.btn-arrow::after{content:'→';transition:transform .2s}
+.btn-arrow:hover::after{transform:translateX(4px)}
+.nav-toggle{display:none}
+
+/* ---------- HERO ---------- */
+.hero{padding-top:78px;padding-bottom:70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:22px}
+.kicker::before{content:'';width:26px;height:2px;background:var(--coral)}
+.hero h1{font-size:clamp(44px,6.4vw,80px);font-weight:800;margin-bottom:26px}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:'';position:absolute;left:0;right:0;bottom:.06em;height:.13em;background:var(--coral);opacity:.9;border-radius:2px}
+.hero-lead{font-size:19px;color:var(--ink2);max-width:520px;margin-bottom:30px}
+.hero-lead b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.trust{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:13px;font-weight:600;color:var(--ink2);background:var(--paper);border:1px solid var(--line);padding:7px 14px;border-radius:100px}
+.chip b{color:var(--ink)}
+
+.hero-photo{position:relative}
+.hero-photo .blob{position:absolute;inset:14px -10px -16px 24px;background:var(--coral);border-radius:46% 54% 52% 48%/54% 46% 54% 46%;z-index:0}
+.hero-photo .ph{position:relative;z-index:1;width:100%;aspect-ratio:928/1040;object-fit:cover;object-position:50% 18%;border-radius:30px;border:7px solid var(--cream);box-shadow:0 30px 60px -28px rgba(35,31,24,.5)}
+.hero-badge{position:absolute;z-index:2;right:-6px;bottom:30px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -20px rgba(35,31,24,.45);max-width:210px}
+.hero-badge .hb-stat{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;color:var(--ink);line-height:1}
+.hero-badge .hb-stat span{color:var(--coral)}
+.hero-badge .hb-lbl{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.35}
+
+/* ---------- BELIEF BAND ---------- */
+.belief{background:var(--espresso);color:#fff;border-radius:var(--radius);padding:64px 60px;position:relative;overflow:hidden}
+.belief::before{content:'“';position:absolute;font-family:'Bricolage Grotesque',serif;font-size:340px;line-height:1;color:rgba(232,93,58,.16);top:-70px;left:24px}
+.belief-inner{position:relative;max-width:880px}
+.belief .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:20px}
+.belief p{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.18;letter-spacing:-.02em;margin-bottom:30px}
+.belief p em{font-style:normal;color:var(--coral)}
+.belief-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:rgba(255,255,255,.55);font-size:14px}
+.belief-foot .src strong{color:#fff;font-weight:600}
+
+/* ---------- SECTION HEAD ---------- */
+.sec{padding-top:90px;padding-bottom:90px}
+.sec-head{margin-bottom:46px;max-width:680px}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:16px}
+.sec-eyebrow::before{content:'';width:22px;height:2px;background:var(--coral)}
+.sec-head h2{font-size:clamp(32px,4.2vw,50px);font-weight:800;margin-bottom:16px}
+.sec-head p{font-size:18px;color:var(--ink2)}
+
+/* ---------- DISCIPLINES ---------- */
+.disc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.disc-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px 30px;transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column}
+.disc-card:hover{transform:translateY(-5px);box-shadow:0 26px 50px -30px rgba(35,31,24,.4);border-color:var(--coral)}
+.disc-num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:var(--coral);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.disc-num::after{content:'';flex:1;height:1px;background:var(--line)}
+.disc-card h3{font-size:24px;margin-bottom:12px}
+.disc-card p{font-size:15.5px;color:var(--ink2);margin-bottom:22px;flex:1}
+.disc-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--sand);padding:5px 11px;border-radius:100px}
+
+/* ---------- FEATURED ---------- */
+.feat{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
+.feat:hover{box-shadow:0 30px 60px -34px rgba(35,31,24,.45);transform:translateY(-3px)}
+.feat-img{position:relative;min-height:380px;overflow:hidden}
+.feat-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.feat:hover .feat-img img{transform:scale(1.04)}
+.feat-flag{position:absolute;z-index:1;top:20px;left:20px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:7px 14px;border-radius:100px}
+.feat-body{padding:46px 44px;display:flex;flex-direction:column;justify-content:center}
+.feat-cat{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--coral);margin-bottom:14px}
+.feat-body h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:16px}
+.feat-body p{font-size:16px;color:var(--ink2);margin-bottom:24px}
+.feat-meta{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2);margin-bottom:22px}
+.feat-meta .d{width:4px;height:4px;border-radius:50%;background:var(--coral)}
+.feat-link{font-weight:600;color:var(--coral)}
+
+/* ---------- ARTICLES ---------- */
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.art{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.art:hover{transform:translateY(-5px);box-shadow:0 26px 50px -32px rgba(35,31,24,.4)}
+.art-img{aspect-ratio:16/10;overflow:hidden;background:var(--sand)}
+.art-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.art:hover .art-img img{transform:scale(1.05)}
+.art-b{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.art-cat{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--coral);margin-bottom:11px}
+.art-b h3{font-size:20px;margin-bottom:10px}
+.art-b p{font-size:14.5px;color:var(--ink2);margin-bottom:18px;flex:1}
+.art-f{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink2);font-weight:500}
+.art-f .ar{color:var(--coral);font-weight:700;font-size:16px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:34px}
+.filter{font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--ink2);background:transparent;border:1px solid var(--line);padding:9px 18px;border-radius:100px;cursor:pointer;transition:all .15s}
+.filter:hover{border-color:var(--coral);color:var(--coral)}
+.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- RESEARCH ---------- */
+.research{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+.research-photo{position:relative}
+.research-photo img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 22%;border-radius:var(--radius)}
+.research-photo .tab{position:absolute;left:-14px;bottom:34px;background:var(--coral);color:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px -20px rgba(232,93,58,.7)}
+.research-photo .tab .t1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1}
+.research-photo .tab .t2{font-size:12.5px;opacity:.92;margin-top:4px}
+.research h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;margin-bottom:20px}
+.research .rlead{font-size:18px;color:var(--ink2);margin-bottom:26px}
+.findings{display:flex;flex-direction:column;gap:14px;margin-bottom:30px}
+.finding{display:flex;gap:16px;align-items:flex-start}
+.finding .fn{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:14px;color:var(--coral);background:var(--coral-soft);min-width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.finding p{font-size:15.5px;color:var(--ink2)}
+.finding p b{color:var(--ink);font-weight:600}
+
+/* ---------- ABOUT ---------- */
+.about{background:var(--sand);border-radius:var(--radius);display:grid;grid-template-columns:.78fr 1.22fr;overflow:hidden}
+.about-photo{min-height:100%;overflow:hidden}
+.about-photo img{width:100%;height:100%;min-height:440px;object-fit:cover;object-position:50% 20%}
+.about-body{padding:54px 50px}
+.about-body .sec-eyebrow{margin-bottom:18px}
+.about-body h2{font-size:clamp(28px,3vw,40px);font-weight:800;margin-bottom:18px}
+.about-body p{font-size:16px;color:var(--ink2);margin-bottom:18px}
+.about-body p b{color:var(--ink);font-weight:600}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cert{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:9px 15px;border-radius:100px}
+.cert .cd{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+/* ---------- CONTACT CTA ---------- */
+.cta{background:var(--espresso);color:#fff;border-radius:var(--radius);padding:70px 60px;text-align:center;position:relative;overflow:hidden}
+.cta::after{content:'';position:absolute;width:420px;height:420px;background:radial-gradient(circle,rgba(232,93,58,.32),transparent 70%);top:-160px;right:-120px}
+.cta-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.cta h2{font-size:clamp(32px,4.4vw,56px);font-weight:800;margin-bottom:18px}
+.cta h2 em{font-style:normal;color:var(--coral)}
+.cta p{font-size:18px;color:rgba(255,255,255,.7);margin-bottom:34px}
+.cta-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.btn-light{background:#fff;color:var(--ink);padding:14px 26px;border-radius:100px;font-size:16px}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:14px 26px;border-radius:100px;font-size:16px}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+/* ---------- FOOTER ---------- */
+footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:46px}
+.foot-brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;margin-bottom:10px}
+.foot-brand .dot{color:var(--coral)}
+.foot-tag{font-size:15px;color:var(--ink2);max-width:300px;margin-bottom:18px}
+.foot-contact a{display:block;font-size:14.5px;font-weight:600;color:var(--coral);text-decoration:none;margin-bottom:6px}
+.foot-col h4{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+.foot-col a{display:block;font-size:14.5px;color:var(--ink2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.foot-col a:hover{color:var(--coral)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ---------- SHARE / KENNIS DELEN ---------- */
+.share{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;background:var(--sand);border-radius:var(--radius);padding:54px 50px}
+.share-copy .sec-eyebrow{margin-bottom:16px}
+.share-copy h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;margin-bottom:18px}
+.u-coral{position:relative;white-space:nowrap}
+.u-coral::after{content:'';position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--coral);opacity:.9;border-radius:2px}
+.share-copy p{font-size:16.5px;color:var(--ink2);margin-bottom:16px}
+.share-ask{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:14px;padding:16px 18px;margin-bottom:0}
+.share-ask b{color:var(--ink);font-weight:700}
+.share-card{background:var(--espresso);color:#fff;border-radius:20px;padding:34px 30px;box-shadow:0 26px 50px -28px rgba(35,31,24,.6)}
+.sc-flag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--coral);background:var(--coral-soft);padding:5px 12px;border-radius:100px;margin-bottom:20px}
+.sc-doc{width:46px;height:46px;border-radius:12px;background:rgba(232,93,58,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.sc-doc svg{width:24px;height:24px;stroke:var(--coral)}
+.share-card h3{font-size:21px;color:#fff;margin-bottom:12px;line-height:1.22}
+.share-card p{font-size:14.5px;color:rgba(255,255,255,.62);margin-bottom:24px}
+.share-card .btn-primary{width:100%;justify-content:center;margin-bottom:14px}
+.sc-share{display:block;text-align:center;font-size:14px;font-weight:600;color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s}
+.sc-share:hover{color:#fff}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:920px){
+  .nav-links{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-photo{max-width:420px;margin:0 auto}
+  .belief{padding:48px 30px}
+  .disc{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr}
+  .feat-img{min-height:260px}
+  .art-grid{grid-template-columns:1fr 1fr}
+  .research{grid-template-columns:1fr;gap:34px}
+  .research-photo{max-width:440px}
+  .share{grid-template-columns:1fr;gap:34px;padding:40px 30px}
+  .about{grid-template-columns:1fr}
+  .about-photo img{min-height:320px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 20px}
+  .sec{padding-top:62px;padding-bottom:62px}
+  .art-grid{grid-template-columns:1fr}
+  .belief,.cta{padding:40px 24px}
+  .feat-body,.about-body{padding:32px 24px}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">Maurice Vossen<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="#werk">Wat ik doe</a>
+      <a href="#artikelen">Artikelen</a>
+      <a href="#onderzoek">Onderzoek</a>
+      <a href="#kennis">Kennis delen</a>
+      <a href="#over">Over mij</a>
+    </div>
+    <a href="contact.html" class="btn btn-primary btn-arrow">Gesprek beginnen</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <span class="kicker">Operations · Lean · Supply Chain — Maastricht</span>
+        <h1>Processen volgen <span class="u">mensen</span>. Niet andersom.</h1>
+        <p class="hero-lead">Hoi, ik ben Maurice. Twintig jaar lang zag ik op werkvloeren, in magazijnen en in directiekamers hetzelfde: de beste systemen ter wereld falen zonder eigenaarschap. <b>Het zijn mensen — hun kennis, waarden en veerkracht — die ketens laten kloppen.</b> Alles wat ik daarover leerde, deel ik hier. Vrij te lezen.</p>
+        <div class="hero-cta">
+          <a href="#artikelen" class="btn btn-primary btn-arrow">Lees mijn artikelen</a>
+          <a href="#kennis" class="btn btn-ghost">Waarom ik alles deel</a>
+        </div>
+        <div class="trust">
+          <span class="chip"><b>20+ jaar</b> praktijk</span>
+          <span class="chip"><b>MSc</b> Supply Chain</span>
+          <span class="chip"><b>Lean</b> Black Belt</span>
+          <span class="chip"><b>IIBLC</b> Champion</span>
+        </div>
+      </div>
+      <div class="hero-photo reveal">
+        <div class="blob"></div>
+        <img class="ph" src="foto-portret-wit.jpeg" alt="Maurice Vossen">
+        <div class="hero-badge">
+          <div class="hb-stat">β=0.399 <span>·</span> p=0.005</div>
+          <div class="hb-lbl">Basiskennis heeft een significant positief effect op duurzame SCM-praktijken — Vossen (2022)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BELIEF BAND -->
+  <section class="wrap" style="padding:20px 28px 30px">
+    <div class="belief reveal">
+      <div class="belief-inner">
+        <div class="eyebrow">Waar ik in geloof</div>
+        <p>Organisaties die eerst technologie kiezen, vóór ze de competenties van hun mensen begrijpen, bouwen op een fundament van <em>zand</em>. Begin bij mensen. Dan processen. Dan pas systemen.</p>
+        <div class="belief-foot">
+          <span class="src">Uit mijn MSc-thesis · <strong>Open Universiteit Nederland, 2022</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCIPLINES -->
+  <section class="sec wrap" id="werk">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Wat ik doe</span>
+      <h2>Ik werk op drie niveaus die op elkaar voortbouwen.</h2>
+      <p>Geen losse trucs uit een toolbox. Mensen leggen het fundament, processen geven het vorm, technologie maakt het schaalbaar — in die volgorde.</p>
+    </div>
+    <div class="disc">
+      <div class="disc-card reveal">
+        <div class="disc-num">01</div>
+        <h3>Operational Excellence &amp; Lean</h3>
+        <p>Verspilling zien en flow bouwen — niet met een stapel tools, maar met teams die snappen wáárom ze doen wat ze doen. The Toyota Way, vertaald naar de Nederlandse werkvloer.</p>
+        <div class="disc-tags"><span class="tag">Lean</span><span class="tag">VSM</span><span class="tag">TPM</span><span class="tag">KPI-sturing</span></div>
+      </div>
+      <div class="disc-card reveal">
+        <div class="disc-num">02</div>
+        <h3>Supply Chain &amp; Customs</h3>
+        <p>Ketens die kloppen en compliance die overeind blijft bij de eerste audit. Van HS-classificatie en AEO-certificering tot time-slot management en transportoptimalisatie.</p>
+        <div class="disc-tags"><span class="tag">Customs</span><span class="tag">AEO</span><span class="tag">TMS</span><span class="tag">Power BI</span></div>
+      </div>
+      <div class="disc-card reveal">
+        <div class="disc-num">03</div>
+        <h3>Mensen &amp; Leiderschap</h3>
+        <p>Kennis, eigenaarschap en veerkracht — de zachte kant die alles hard maakt. Coaching, betrokkenheid en de cultuur waarin verbetering blijft hangen in plaats van wegebt.</p>
+        <div class="disc-tags"><span class="tag">Coaching</span><span class="tag">Betrokkenheid</span><span class="tag">Three Lines</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="sec wrap" style="padding-top:0">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Uitgelicht</span>
+      <h2>Het verhaal waar ik nu het meest trots op ben.</h2>
+    </div>
+    <a href="oe-implementatieplan-artikel.html" class="feat reveal">
+      <div class="feat-img">
+        <span class="feat-flag">★ Nieuw</span>
+        <img src="foto-magazijn.jpeg" alt="Operationele excellentie op de werkvloer">
+      </div>
+      <div class="feat-body">
+        <div class="feat-cat">Lean Management · The Toyota Way</div>
+        <h3>Operational Excellence van visie naar werkvloer</h3>
+        <p>Een volledig implementatieplan: 14 principes, vier focusgebieden en een gefaseerde 18-maands roadmap — van governance en cultuurverandering tot TPM en performance management. Gebaseerd op twintig jaar praktijk.</p>
+        <div class="feat-meta"><span>Maurice Vossen</span><span class="d"></span><span>18 min lezen</span><span class="d"></span><span>Mei 2025</span></div>
+        <span class="feat-link btn-arrow">Lees het artikel </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ARTICLES -->
+  <section class="sec wrap" id="artikelen" style="padding-top:0">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Artikelen &amp; inzichten</span>
+      <h2>Wat ik leerde — vrij om te delen.</h2>
+      <p>Korte, eerlijke stukken vanuit de praktijk. Over wat werkt, wat niet, en waarom dat bijna altijd met mensen te maken heeft. Lees, gebruik, geef door.</p>
+    </div>
+    <div class="filters reveal">
+      <button class="filter active" data-cat="all">Alles</button>
+      <button class="filter" data-cat="lean">Lean Management</button>
+      <button class="filter" data-cat="customs">Customs Compliance</button>
+      <button class="filter" data-cat="supply">Supply Chain</button>
+      <button class="filter" data-cat="team">Team &amp; Coaching</button>
+    </div>
+    <div class="art-grid" id="grid">
+
+      <a href="artikel-lean-mislukt.html" class="art reveal" data-cat="lean">
+        <div class="art-img"><img src="foto-whiteboard.jpeg" alt="Lean strategiesessie"></div>
+        <div class="art-b">
+          <div class="art-cat">Lean Management</div>
+          <h3>Waarom 80% van Lean-trajecten mislukt — en wat wél werkt</h3>
+          <p>Lean faalt niet door slechte tools. Het faalt doordat mensen processen moeten volgen die niet bij ze passen, en die ze zelf nooit mochten ontwerpen.</p>
+          <div class="art-f"><span>8 min · Apr 2025</span><span class="ar">→</span></div>
+        </div>
+      </a>
+
+      <a href="artikel-hs-classificatie.html" class="art reveal" data-cat="customs">
+        <div class="art-img"><img src="foto-magazijn.jpeg" alt="Customs en magazijn"></div>
+        <div class="art-b">
+          <div class="art-cat">Customs Compliance</div>
+          <h3>HS-classificatie: de stille kostenpost die niemand ziet</h3>
+          <p>Zonder correcte HS-code zijn declaraties juridisch incorrect. De oorzaak ligt zelden in slechte systemen — bijna altijd in kennis en eigenaarschap.</p>
+          <div class="art-f"><span>10 min · Mrt 2025</span><span class="ar">→</span></div>
+        </div>
+      </a>
+
+      <a href="artikel-ns-doorlooptijd.html" class="art reveal" data-cat="supply">
+        <div class="art-img"><img src="foto-denkend.jpeg" alt="Doorlooptijd verkorten"></div>
+        <div class="art-b">
+          <div class="art-cat">Supply Chain</div>
+          <h3>Van 36 naar 12 uur onderhoudsdoorlooptijd bij de NS</h3>
+          <p>Geen grote investering nodig. Alleen gestructureerde planning en een team dat begrijpt wáárom het doet wat het doet. Kennis maakt het verschil.</p>
+          <div class="art-f"><span>12 min · Jan 2025</span><span class="ar">→</span></div>
+        </div>
+      </a>
+
+      <a href="artikel-team-betrokkenheid.html" class="art reveal" data-cat="team">
+        <div class="art-img"><img src="foto-halflichaam.jpeg" alt="Team en betrokkenheid"></div>
+        <div class="art-b">
+          <div class="art-cat">Team &amp; Coaching</div>
+          <h3>Medewerkersbetrokkenheid +35% — zonder gimmicks</h3>
+          <p>Niet met incentives of extra's, maar met structuur, duidelijkheid en echte betrokkenheid. Mijn thesis bevestigt het: sociale waarden wegen het zwaarst.</p>
+          <div class="art-f"><span>7 min · Feb 2025</span><span class="ar">→</span></div>
+        </div>
+      </a>
+
+      <a href="artikel-powerbi.html" class="art reveal" data-cat="supply">
+        <div class="art-img"><img src="foto-whiteboard.jpeg" alt="Power BI dashboards"></div>
+        <div class="art-b">
+          <div class="art-cat">Supply Chain · Power BI</div>
+          <h3>Power BI in operations: van spreadsheet naar stuurinformatie</h3>
+          <p>Drie praktijktoepassingen en de vier principes die bepalen of een dashboard écht gebruikt wordt — of stof verzamelt in een verlaten tabblad.</p>
+          <div class="art-f"><span>13 min · Mei 2025</span><span class="ar">→</span></div>
+        </div>
+      </a>
+
+      <a href="artikel-transporeon.html" class="art reveal" data-cat="supply">
+        <div class="art-img"><img src="foto-magazijn.jpeg" alt="Maurice Vossen in een magazijn"></div>
+        <div class="art-b">
+          <div class="art-cat">Supply Chain · Transporeon</div>
+          <h3>Transporeon Time Slot Management: van chaos naar flow</h3>
+          <p>Chauffeurs die twee uur wachten en planners die elke ochtend brand blussen. Zo breng je rust op het laaddock, in vier implementatiefasen.</p>
+          <div class="art-f"><span>14 min · Mei 2025</span><span class="ar">→</span></div>
+        </div>
+      </a>
+
+      <a href="artikel-three-lines.html" class="art reveal" data-cat="customs">
+        <div class="art-img"><img src="foto-denkend.jpeg" alt="Three Lines Model"></div>
+        <div class="art-b">
+          <div class="art-cat">Customs Compliance</div>
+          <h3>Three Lines Model: compliance zonder bureaucratie</h3>
+          <p>Het model werkt — maar alleen als de eerste lijn begrijpt wat ze doet en waarom. Compliance zonder begrip is een papieren tijger die bij de eerste audit omvalt.</p>
+          <div class="art-f"><span>9 min · Nov 2024</span><span class="ar">→</span></div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="sec wrap" id="onderzoek" style="padding-top:0">
+    <div class="research">
+      <div class="research-photo reveal">
+        <img src="foto-denkend.jpeg" alt="Maurice Vossen, onderzoek">
+        <div class="tab">
+          <div class="t1">2022</div>
+          <div class="t2">MSc Thesis<br>Open Universiteit NL</div>
+        </div>
+      </div>
+      <div class="research-copy reveal">
+        <span class="sec-eyebrow">Het onderzoek</span>
+        <h2>Ik heb mijn onderbuikgevoel wetenschappelijk getoetst.</h2>
+        <p class="rlead">Na twintig jaar praktijk wilde ik weten of mijn overtuiging klopte. Mijn MSc-onderzoek naar duurzame competenties in supply chain management gaf een helder antwoord: ja — het draait om mensen.</p>
+        <div class="findings">
+          <div class="finding"><span class="fn">01</span><p><b>Basiskennis</b> heeft een significant positief effect op duurzame SCM-praktijken (β=0.399, p=0.005). Mensen sturen processen, niet andersom.</p></div>
+          <div class="finding"><span class="fn">02</span><p><b>Sociale waarden &amp; ethiek</b> correleren het sterkst van alle variabelen — de menselijke dimensie is de kern van elke keten.</p></div>
+          <div class="finding"><span class="fn">03</span><p><b>Ecologische veerkracht</b> — kunnen transformeren in plaats van terugkeren naar de status quo — versterkte dat effect niet aantoonbaar. De gebruikte vragenlijst bleek ook niet betrouwbaar genoeg. Daarom onderzoek ik veerkracht nu op het niveau van het team.</p></div>
+        </div>
+        <a href="vossen-2022-academic-article.html" class="btn btn-primary btn-arrow">Lees het academisch artikel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW RESEARCH -->
+  <section class="sec wrap" id="nieuw-onderzoek" style="padding-top:0">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Nieuw onderzoek</span>
+      <h2>Wie houdt de regie als AI meestuurt?</h2>
+      <p>Mijn thesis eindigde met een open vraag: horen competenties bij het individu, of bij het team? Die vraag neem ik mee naar een nieuw onderzoeksvoorstel, over leiders en teams die met AI werken.</p>
+    </div>
+    <a href="nieuw-onderzoek.html" class="feat reveal">
+      <div class="feat-img">
+        <span class="feat-flag">In voorbereiding</span>
+        <img src="foto-whiteboard.jpeg" alt="Maurice Vossen in gesprek met een team bij een whiteboard">
+      </div>
+      <div class="feat-body">
+        <div class="feat-cat">Leiderschap · AI · Teams</div>
+        <h3>De rol van de leider als AI meestuurt</h3>
+        <p>AI voorspelt, plant en verdeelt steeds vaker het werk in logistiek en supply chain. Wat betekent dat voor de leider? En hoe houdt het team als geheel de regie wanneer de situatie plotseling verandert?</p>
+        <div class="feat-meta"><span>Onderzoeksvoorstel</span><span class="d"></span><span>6 min lezen</span><span class="d"></span><span>December 2026</span></div>
+        <span class="feat-link btn-arrow">Lees over het onderzoek </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec wrap" id="over" style="padding-top:0">
+    <div class="about reveal">
+      <div class="about-photo">
+        <img src="foto-halflichaam.jpeg" alt="Maurice Vossen">
+      </div>
+      <div class="about-body">
+        <span class="sec-eyebrow">Over mij</span>
+        <h2>Maurice Vossen</h2>
+        <p><b>Senior operations &amp; supply chain executive.</b> Lean Black Belt en IIBLC Champion, met meer dan twintig jaar ervaring in industriële omgevingen, supply chain en operationele excellentie.</p>
+        <p>Mijn MSc-onderzoek aan de Open Universiteit bevestigde wat ik jarenlang in de praktijk leerde: het zijn altijd de mensen — hun kennis, waarden en veerkracht — die bepalen of processen werken. Op deze site deel ik inzichten, projecten en nieuwe ideeën vanuit die overtuiging. Vrij te gebruiken — kennis wordt meer als je 'm deelt.</p>
+        <div class="certs">
+          <span class="cert"><span class="cd"></span>Lean Black Belt · IIBLC</span>
+          <span class="cert"><span class="cd"></span>MSc Supply Chain · OU</span>
+          <span class="cert"><span class="cd"></span>VCA · TRA/SIO</span>
+          <span class="cert"><span class="cd"></span>Kepner-Tregoe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KENNIS DELEN -->
+  <section class="sec wrap" id="kennis" style="padding-top:0">
+    <div class="share reveal">
+      <div class="share-copy">
+        <span class="sec-eyebrow">Waarom ik alles deel</span>
+        <h2>Kennis delen is <span class="u-coral">vermenigvuldigen</span>.</h2>
+        <p>Alles wat ik in twintig jaar op de werkvloer leerde staat hier — artikelen, frameworks, mijn volledige MSc-thesis. Vrij te lezen, vrij te downloaden, vrij te gebruiken. Kennis die je voor jezelf houdt wordt minder waard; kennis die je deelt vermenigvuldigt zich.</p>
+        <p class="share-ask"><b>Eén ding vraag ik terug:</b> gebruik je iets — een idee, een aanpak, een framework — vertel me dan hoe het uitpakte. Jouw verhaal maakt het volgende stuk beter. Zo blijft het rondgaan.</p>
+      </div>
+      <div class="share-card">
+        <span class="sc-flag">Gratis download</span>
+        <div class="sc-doc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path><path d="M12 11v6"></path><path d="m9 14 3 3 3-3"></path></svg></div>
+        <h3>MSc-thesis: duurzame competenties in supply chain management</h3>
+        <p>Het volledige onderzoek (2022, Open Universiteit) — de wetenschappelijke basis onder alles op deze site.</p>
+        <a href="vossen-2022-scm-article.pdf" class="btn btn-primary btn-arrow" download>Download de thesis</a>
+        <a href="contact.html" class="sc-share">…en deel jouw verhaal →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="wrap">
+    <div class="cta reveal">
+      <div class="cta-inner">
+        <h2>Zullen we kennis <em>uitwisselen?</em></h2>
+        <p>Geen verplichtingen — gewoon een goed gesprek. Vertel me wat er speelt op jouw werkvloer, en ik deel wat ik erover leerde. Kennis wordt meer als je 'm deelt.</p>
+        <div class="cta-row">
+          <a href="contact.html" class="btn btn-light btn-arrow">Gesprek beginnen</a>
+          <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank" class="btn btn-outline">Verbind op LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Maurice Vossen<span class="dot">.</span></div>
+        <p class="foot-tag">Processen volgen mensen — niet andersom. Operations · Lean · Supply Chain · Customs Compliance.</p>
+        <div class="foot-contact">
+          <a href="mailto:m.vossen@home.nl">m.vossen@home.nl</a>
+          <a href="tel:+31631146193">+31 6 311 46 193</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Thema's</h4>
+        <a href="artikel-lean-mislukt.html">Lean Management</a>
+        <a href="artikel-customs-compliance.html">Customs Compliance</a>
+        <a href="artikel-powerbi.html">Supply Chain</a>
+        <a href="artikel-team-betrokkenheid.html">Team &amp; Coaching</a>
+      </div>
+      <div class="foot-col">
+        <h4>Meer</h4>
+        <a href="#over">Over mij</a>
+        <a href="vossen-2022-academic-article.html">MSc Thesis 2022</a>
+        <a href="nieuw-onderzoek.html">Nieuw onderzoek: AI en leiderschap</a>
+        <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+        <a href="contact.html">Gesprek beginnen</a>
+      </div>
+      <div class="foot-col">
+        <h4>Maastricht, NL</h4>
+        <a href="contact.html">Plan een kennismaking</a>
+        <a href="mailto:m.vossen@home.nl">Stuur een e-mail</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Maurice Vossen — Kennis van de werkvloer</span>
+      <span>Gebouwd rond één idee: mensen eerst.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Article filter
+  document.querySelectorAll('.filter').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const c=b.dataset.cat;
+      document.querySelectorAll('#grid .art').forEach(card=>{
+        card.style.display=(c==='all'||card.dataset.cat===c)?'':'none';
+      });
+    });
+  });
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach((e,i)=>{
+      if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),Math.min(i*40,160));io.unobserve(e.target);}
+    });
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>

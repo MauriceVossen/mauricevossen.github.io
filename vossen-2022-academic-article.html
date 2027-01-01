@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vossen (2022) — Individual Sustainable Competencies and SCM Practices</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
+
+:root {
+  --orange: #E87722;
+  --navy:   #1A3052;
+  --blue:   #2B5FAC;
+  --gray:   #6B7280;
+  --light:  #F8F9FA;
+  --border: #D1D5DB;
+  --text:   #1F2937;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 9.5pt;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.5;
+}
+
+/* ── SCREEN CHROME ── */
+.screen-header {
+  background: var(--navy);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  print-color-adjust: exact;
+}
+.sh-journal {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: .5px;
+}
+.sh-meta {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  color: rgba(255,255,255,.65);
+}
+.btn-download {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 7px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity .2s;
+}
+.btn-download:hover { opacity: .88; }
+.btn-download svg { width:14px;height:14px;fill:white; }
+
+/* ── ARTICLE WRAPPER ── */
+.article-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 40px 64px;
+}
+
+/* ── JOURNAL HEADER ── */
+.journal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--orange);
+  margin-bottom: 24px;
+}
+.journal-name {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: .3px;
+}
+.journal-vol {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 9pt;
+  color: var(--gray);
+}
+
+/* ── ARTICLE HEADER ── */
+.article-title {
+  font-family: 'Source Serif 4', serif;
+  font-size: 17pt;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.article-authors {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10pt;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+.article-affil {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8.5pt;
+  color: var(--gray);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.article-dates {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8pt;
+  color: var(--gray);
+  margin-bottom: 20px;
+}
+.article-dates span { margin-right: 18px; }
+.article-dates strong { color: var(--text); font-weight: 600; }
+.doi {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8pt;
+  color: var(--blue);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-bottom: 24px;
+}
+
+/* ── HIGHLIGHTS ── */
+.highlights-box {
+  border: 1.5px solid var(--orange);
+  border-radius: 3px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  background: #FFFBF7;
+}
+.box-title {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.highlights-box ul {
+  list-style: none;
+  padding: 0;
+}
+.highlights-box li {
+  font-size: 9pt;
+  line-height: 1.5;
+  padding: 3px 0 3px 14px;
+  position: relative;
+  color: var(--text);
+}
+.highlights-box li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* ── ABSTRACT ── */
+.abstract-box {
+  background: var(--light);
+  border-left: 3px solid var(--navy);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.abstract-box .box-title { color: var(--navy); }
+.abstract-text {
+  font-size: 9pt;
+  line-height: 1.6;
+  color: var(--text);
+  font-style: italic;
+}
+
+.keywords {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8.5pt;
+  color: var(--gray);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+.keywords strong { color: var(--text); font-style: normal; }
+
+/* ── TWO-COLUMN BODY ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  column-gap: 32px;
+}
+.two-col.span-full {
+  grid-template-columns: 1fr;
+}
+
+/* Allow sections to span full width */
+.full-width {
+  grid-column: span 2;
+}
+
+/* ── SECTION HEADINGS ── */
+h2.section {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin: 18px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+h3.subsection {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 14px 0 6px;
+  font-style: italic;
+}
+
+p { margin-bottom: 8px; text-align: justify; hyphens: auto; }
+
+/* ── FIGURES & TABLES ── */
+.figure {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 14px;
+  margin: 16px 0;
+  background: var(--light);
+}
+.figure-body {
+  text-align: center;
+  padding: 10px 0;
+}
+.figure-caption {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8pt;
+  color: var(--gray);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+.figure-caption strong { color: var(--text); }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8pt;
+  margin: 14px 0;
+}
+.data-table th {
+  background: var(--navy);
+  color: #fff;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 7.5pt;
+}
+.data-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.4;
+}
+.data-table tr:nth-child(even) td { background: var(--light); }
+.table-caption {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8pt;
+  color: var(--gray);
+  margin-bottom: 4px;
+}
+.table-caption strong { color: var(--text); }
+
+/* Hypothesis box */
+.hyp-box {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  background: #F0F5FF;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+.hyp-box strong { color: var(--blue); }
+
+/* Path model diagram */
+.path-model {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+.path-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 8pt;
+}
+.path-node {
+  background: var(--navy);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 7.5pt;
+  text-align: center;
+  min-width: 90px;
+  line-height: 1.3;
+}
+.path-node.outcome { background: var(--orange); }
+.path-node.mediator { background: var(--blue); }
+.path-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 60px;
+}
+.arrow-line {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 7pt;
+  color: var(--gray);
+}
+.arrow-sig { color: var(--orange); font-weight: 700; }
+.arrow-ns  { color: var(--gray); }
+
+/* ── REFERENCES ── */
+.references {
+  border-top: 2px solid var(--border);
+  padding-top: 20px;
+  margin-top: 28px;
+}
+.references h2 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 14px;
+}
+.ref-list { list-style: none; padding: 0; }
+.ref-list li {
+  font-size: 8pt;
+  line-height: 1.55;
+  margin-bottom: 6px;
+  padding-left: 18px;
+  text-indent: -18px;
+  color: var(--text);
+}
+.ref-list a { color: var(--blue); text-decoration: none; }
+
+/* ── PRINT RULES ── */
+@media print {
+  .screen-header { display: none; }
+  .article-page { padding: 0; max-width: 100%; }
+  body { font-size: 9pt; }
+  @page { margin: 20mm 18mm; size: A4; }
+  .two-col { display: block; }
+  .two-col > * { margin-bottom: 0; }
+  h2.section, h3.subsection { page-break-after: avoid; }
+  .figure, .data-table, .hyp-box { page-break-inside: avoid; }
+  .references { page-break-before: auto; }
+}
+
+@media screen and (max-width: 700px) {
+  .two-col { grid-template-columns: 1fr; }
+  .full-width { grid-column: span 1; }
+  .article-page { padding: 16px 20px 48px; }
+}
+@media screen and (max-width:760px){.two-col{grid-template-columns:minmax(0,1fr)}.two-col>*{min-width:0}.data-table{display:block;overflow-x:auto}.figure-body{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<!-- SCREEN CHROME -->
+<div class="screen-header">
+  <div>
+    <div class="sh-journal">Article proposal based on MSc thesis</div>
+    <div class="sh-meta">Not published in a journal · Not peer-reviewed · January 2022</div>
+    <a class="sh-meta" href="index.html">← Terug naar overzicht</a>
+  </div>
+  <a class="btn-download" href="#" onclick="window.print(); return false;">
+    <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-6 2h12v2H6v-2z"/></svg>
+    Download / Print PDF
+  </a>
+</div>
+
+<div class="article-page">
+
+  <!-- JOURNAL BAR -->
+  <div class="journal-bar">
+    <div class="journal-name">Article proposal based on MSc thesis</div>
+    <div class="journal-vol">Unpublished · January 2022</div>
+  </div>
+
+  <!-- ARTICLE HEADER -->
+  <div style="background:#0A2647;border-radius:4px;padding:20px 24px;margin:32px 0;display:flex;align-items:flex-start;gap:16px;">
+    <div style="flex-shrink:0;margin-top:2px;"><div style="width:36px;height:36px;border-radius:50%;background:#1565C0;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+    <div style="flex:1;min-width:0;"><div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;">Audio-intro &middot; computerstem</div>
+    <audio controls preload="metadata" style="width:100%;height:32px;border-radius:2px;accent-color:#1565C0;"><source src="audio-onderzoek.mp3" type="audio/mpeg"></audio>
+    <details style="margin-top:10px;"><summary style="font-family:'Outfit',sans-serif;font-size:11px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;">Tekst weergeven</summary>
+    <p style="font-family:'Outfit',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.65;margin-top:8px;">Welkom. Dit is de academische versie van mijn MSc-onderzoek aan de Open Universiteit Nederland. De centrale vraag: hoe beïnvloeden individuele duurzame competenties de supply chain praktijken van een organisatie? Het antwoord verraste mij. Niet competenties sturen praktijken — praktijken sturen competenties. Basiskennis bleek de enige significant positieve voorspeller, met een bètawaarde van 0,399 en een p-waarde van 0,005. Dit artikel beschrijft de volledige studie: methode, resultaten en implicaties voor de praktijk.</p></details></div></div>
+<h1 class="article-title">
+    How do individual sustainable competencies affect sustainable supply chain management practices?
+    The role of ecological resilience
+  </h1>
+
+  <div class="article-authors">Maurice Vossen <sup>a</sup></div>
+
+  <div class="article-affil">
+    <sup>a</sup> Faculty of Management, Science &amp; Technology, Marketing &amp; Supply Chain Management,
+    Open University of the Netherlands, Heerlen, The Netherlands<br>
+    Correspondence: <a href="mailto:m.vossen@home.nl" style="color:#2B5FAC;">m.vossen@home.nl</a>
+  </div>
+
+  <div class="article-dates">
+    <span><strong>MSc thesis:</strong> January 2022</span>
+    <span><strong>Status:</strong> article proposal, not published or peer-reviewed</span>
+  </div>
+
+  <div class="doi">
+    <strong>Programme:</strong> Master Management, Marketing &amp; Supply Chain Management &nbsp;|&nbsp;
+    <strong>Institution:</strong> Open University of the Netherlands
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div class="highlights-box">
+    <div class="box-title">Highlights</div>
+    <ul>
+      <li>Basic sustainable knowledge has a significant positive effect on sustainable SCM practices (β = 0.399, p = 0.005).</li>
+      <li>Individual sustainable competencies alone do not drive supply chain practices — practices shape competencies.</li>
+      <li>Social values and ethics correlate most strongly across all constructs (r = 1.000 with strategic action competence).</li>
+      <li>Ecological resilience shows significant direct effect on sustainable development competencies (β = 0.331, p = 0.001) in the alternative model.</li>
+      <li>The ER89 scale is unsuitable for measuring ecological resilience in a business context; a new instrument is required.</li>
+      <li>Processes follow people — organizational competencies shape individual competencies, not vice versa.</li>
+    </ul>
+  </div>
+
+  <!-- ABSTRACT -->
+  <div class="abstract-box">
+    <div class="box-title">Abstract</div>
+    <p class="abstract-text">
+      This study examines how individual sustainable competencies affect sustainable supply chain management (SCM) practices among logistics and supply chain managers, and investigates the moderating role of ecological resilience. Using a survey-based approach with logistics and supply chain managers drawn primarily from the Netherlands, Belgium, and Germany, the study applied SPSS and SmartPLS to test four hypotheses derived from a conceptual model integrating constructs from Schulze (2019), Ploum et al. (2018), Agyabeng-Mensah et al. (2020), and Maltby et al. (2015).
+    </p>
+    <p class="abstract-text" style="margin-top:6px;">
+      Results confirm only Hypothesis 1: basic sustainable knowledge exerts a significant positive effect on sustainable SCM practices (β = 0.399, p = 0.005). Individual sustainable development competencies (foresighted thinking, normative, and strategic action competencies) did not reach significance in the primary model. The ER89 ecological resilience scale demonstrated poor fit in this business context (CR = 0.523). An alternative model — reversing the causal direction — reveals that sustainable SCM practices strongly predict sustainable development competencies, both directly and mediated through basic sustainable knowledge (T = 3.820, p = 0.000). Ecological resilience also directly influences sustainable development competencies (β = 0.331, p = 0.001). These findings suggest that, contrary to initial assumptions, organisational practices shape individual competencies rather than the reverse. The study concludes that people — their knowledge, values, and adaptive capacity — are the primary driver of supply chain processes, not the other way around.
+    </p>
+  </div>
+
+  <div class="keywords">
+    <strong>Keywords:</strong> Sustainable supply chain management · Individual competencies · Ecological resilience · Logistics management · Basic sustainable knowledge · SmartPLS · Wicked problems
+  </div>
+
+  <!-- ── BODY: TWO COLUMNS ── -->
+  <div class="two-col">
+
+    <!-- LEFT COLUMN -->
+    <div>
+
+      <h2 class="section">1. Introduction</h2>
+      <p>Little is known about the individual competencies needed to successfully manage sustainability aspects in supply chains. Recent research emphasises that sustainability competencies remain an under-researched area (Bals et al., 2019; Schulze et al., 2019). Existing work focuses predominantly on purchasing and procurement, leaving logistics and supply chain managers underexplored.</p>
+      <p>Sustainability within supply chain management has been characterised as a <em>wicked problem</em> — complex, ambiguous, and resistant to traditional solution methods (Blok et al., 2016; Pederneiras et al., 2021). Traditional competence frameworks may therefore be insufficient. Before deploying technological solutions, organisations must first understand the individual competencies of their supply chain workforce and the limits of their capabilities (Hoberg et al., 2020).</p>
+      <p>A supply chain can be conceptualised as a complex adaptive system (CAS), characterised by dynamic interactions, non-linearity, and continuous evolution (Francis, 2013; Novak et al., 2021). Against this backdrop, ecological resilience — the capacity of a system to transform and adapt across multiple equilibria rather than merely returning to a prior state — emerges as a theoretically relevant moderator (Holling, 1996).</p>
+      <p>The central research question is: <em>How do individual sustainable competencies affect sustainable supply chain management practices, and what is the role of ecological resilience?</em></p>
+
+      <h2 class="section">2. Literature Review</h2>
+      <h3 class="subsection">2.1 Individual Sustainable Competencies</h3>
+      <p>Ploum et al. (2018) identified six core competencies for sustainable entrepreneurship: systems thinking, diversity &amp; interdisciplinarity, foresighted thinking, normative competence, strategic action, and interpersonal competence. Of these, foresighted thinking, normative, and strategic action competencies were selected for this study as the most debated and empirically validated (Rieckmann, 2012; Osagie et al., 2016).</p>
+      <p>Schulze (2019) operationalised basic sustainable knowledge for supply chain professionals, covering awareness of sustainability trends, compliance processes, regulatory thresholds, and eco-balance understanding. Bals et al. (2019) identify sustainability and digitalisation as the two fastest-growing competency requirements in the field.</p>
+      <p>Laasch and Moosmayer (2015) classified responsible management competencies into four dimensions: <em>to know</em>, <em>to do</em>, <em>to interact</em>, and <em>to be</em>. Dzhengiz and Niesten (2020) demonstrated that absorptive capacity plays a pivotal role in the development of environmental competencies at the individual level.</p>
+
+      <h3 class="subsection">2.2 Ecological Resilience</h3>
+      <p>Holling (1996) drew a fundamental distinction between engineering resilience — the speed of return to a single equilibrium — and ecological resilience — the magnitude of disturbance a system can absorb before shifting to an alternative equilibrium. Supply chains, as CAS, better correspond to ecological and CAS resilience frameworks (Novak et al., 2021).</p>
+      <p>Ecological resilience is evaluated by three characteristics: the amount of change a system can undergo while retaining control over its structures and processes; the degree of self-organisation; and the capacity for learning and adaptation (Brand &amp; Jax, 2007; Francis, 2013). Wieland (2021) argues that supply chains must embrace change, unpredictability, and transformality rather than optimising for constancy and efficiency alone.</p>
+
+      <h3 class="subsection">2.3 Sustainable SCM Practices</h3>
+      <p>Following Agyabeng-Mensah et al. (2020) and Stekelorum et al. (2021), this study operationalises sustainable SCM practices through: green supply (supplier environmental auditing, ISO14001 certification), logistics optimisation (reverse logistics, remanufacturing), social values and ethics (green training, environmental safety policies), and environmental performance (emission reduction, water recycling, accident frequency).</p>
+      <p>Agyabeng-Mensah et al. (2020) found that green warehousing, logistics optimisation, and social values and ethics significantly improve supply chain sustainability. The human resource dimension is identified as a key driver: <em>employees are the primary enablers of sustainable practice implementation</em> throughout the supply chain.</p>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+
+      <h2 class="section">3. Conceptual Framework &amp; Hypotheses</h2>
+      <p>The conceptual model posits that individual sustainable competencies (basic sustainable knowledge and sustainable development competencies) influence sustainable SCM practices, moderated by ecological resilience.</p>
+
+      <div class="figure">
+        <div class="box-title" style="color:#1A3052;">Fig. 1 — Conceptual Model</div>
+        <div class="figure-body">
+          <div class="path-model">
+            <div class="path-row">
+              <div class="path-node">Basic Sustainable<br>Knowledge<br>(Schulze, 2019)</div>
+              <div class="path-arrow"><div class="arrow-line"><span class="arrow-sig">→ β=.399*</span></div><div style="font-size:6.5pt;color:#6B7280;">H1 ✓</div></div>
+              <div class="path-node outcome">Sustainable<br>SCM Practices</div>
+            </div>
+            <div class="path-row" style="margin-left:8px;">
+              <div class="path-node">Sustainable Dev.<br>Competencies<br>(Ploum, 2018)</div>
+              <div class="path-arrow"><div class="arrow-line"><span class="arrow-ns">→ n.s.</span></div><div style="font-size:6.5pt;color:#6B7280;">H2 ✗</div></div>
+              <div class="path-node outcome" style="visibility:hidden;">placeholder</div>
+            </div>
+            <div class="path-row" style="margin-left:16px;">
+              <div class="path-node mediator">Ecological<br>Resilience<br>(ER89)</div>
+              <div class="path-arrow"><div class="arrow-line"><span class="arrow-ns">mod n.s.</span></div><div style="font-size:6.5pt;color:#6B7280;">H3 ✗</div></div>
+              <div class="path-node outcome" style="visibility:hidden;">placeholder</div>
+            </div>
+          </div>
+        </div>
+        <div class="figure-caption"><strong>Figure 1.</strong> Path coefficients, conceptual model. * p &lt; .01. n.s. = not significant. R² = 0.407.</div>
+      </div>
+
+      <div class="hyp-box"><strong>H1:</strong> Sustainable knowledge has a positive effect on sustainable SCM practices. <strong>(Supported, β = 0.399, p = 0.005)</strong></div>
+      <div class="hyp-box"><strong>H2:</strong> Individual sustainable competencies have a positive effect on sustainable SCM practices. <strong>(Not supported, p = 0.339)</strong></div>
+      <div class="hyp-box"><strong>H3:</strong> Ecological resilience positively moderates H1 and H2. <strong>(Not supported in primary model)</strong></div>
+      <div class="hyp-box"><strong>H4:</strong> The combination of individual sustainable competencies and SCM practices leads to future sustainable competencies. <strong>(Confirmed in alternative model)</strong></div>
+
+      <h2 class="section">4. Methodology</h2>
+      <h3 class="subsection">4.1 Research Design</h3>
+      <p>A quantitative survey design was employed. Constructs were measured using validated multi-item Likert scales drawn from prior literature. Data were collected via SurveyMonkey and analysed in SPSS (descriptive statistics, Pearson correlation, T-tests) and SmartPLS (PLS-SEM, bootstrapping with n = 5,000 subsamples).</p>
+
+      <h3 class="subsection">4.2 Sample</h3>
+      <p>Usable responses were obtained from logistics and supply chain managers, predominantly in the Netherlands (85.1%), Belgium (9.0%), and Germany (3.0%). Respondents held roles including logistics/supply chain manager (74.6%), purchase manager (6.0%), and sustainability manager (4.5%). Organisational size: 55.2% employed in large organisations (&gt;250 FTE); 35.8% in medium-sized organisations (50–250 FTE). Primary sectors: industry/manufacturing (47.8%) and trade/transport/logistics (29.9%).</p>
+
+      <h3 class="subsection">4.3 Measures</h3>
+      <p><strong>Individual competencies:</strong> Basic sustainable knowledge (10 items; Schulze, 2019; α = .908); Foresighted thinking (4 items; α = .870); Normative competence (4 items; α = .883); Strategic action (8 items; α = .931). Combined ISusComp α = .960.</p>
+      <p><strong>Sustainable SCM practices:</strong> Green supply (6 items), logistics optimisation (2 items), social values and ethics (2 items), environmental performance (3 items). SSCMP α = .865.</p>
+      <p><strong>Ecological resilience:</strong> ER89 scale (Maltby et al., 2015), 10 items retained after item deletion (α = .739). CR = 0.523 — below recommended threshold.</p>
+
+    </div>
+
+    <!-- FULL WIDTH: RESULTS -->
+    <div class="full-width">
+
+      <h2 class="section">5. Results</h2>
+
+      <p style="margin-bottom:12px;">The measurement model demonstrated adequate construct validity for basic sustainable knowledge (AVE = 0.548, CR = 0.923) and sustainable development competencies (AVE = 0.619, CR = 0.963). Ecological resilience showed poor composite reliability (CR = 0.523), limiting its interpretability as a construct in this context.</p>
+
+      <div class="table-caption"><strong>Table 1.</strong> Structural model — primary conceptual model (SmartPLS bootstrapping)</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Hypothesis</th>
+            <th>Relationship</th>
+            <th>β (Original)</th>
+            <th>Mean (M)</th>
+            <th>STDEV</th>
+            <th>T-statistic</th>
+            <th>P-value</th>
+            <th>Supported</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>H1</td><td>Basic Sustainable Knowledge → SCM Practices</td><td>0.399</td><td>0.347</td><td>0.142</td><td>2.806</td><td><strong>0.005</strong></td><td>✓ Yes</td></tr>
+          <tr><td>H2</td><td>Sustainable Development → SCM Practices</td><td>0.162</td><td>0.243</td><td>0.169</td><td>0.957</td><td>0.339</td><td>✗ No</td></tr>
+          <tr><td>H3a</td><td>Ecological Resilience → SCM Practices</td><td>0.296</td><td>0.069</td><td>0.348</td><td>0.849</td><td>0.396</td><td>✗ No</td></tr>
+          <tr><td>H3b</td><td>Mod: Eco Res × Sust. Dev → SCM Practices</td><td>0.068</td><td>−0.054</td><td>0.241</td><td>0.283</td><td>0.778</td><td>✗ No</td></tr>
+          <tr><td>H3c</td><td>Mod: Eco Res × BSusK → SCM Practices</td><td>0.125</td><td>0.105</td><td>0.278</td><td>0.449</td><td>0.654</td><td>✗ No</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin:16px 0 8px;"><strong>Alternative model.</strong> Given the unexpected null results for H2 and H3, a post-hoc alternative model was constructed reversing the causal direction: sustainable SCM practices and ecological resilience as independent variables; sustainable development competencies as the dependent variable; basic sustainable knowledge as mediator.</p>
+
+      <div class="table-caption"><strong>Table 2.</strong> Structural model — alternative model (SCM practices predicting sustainable development competencies)</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Relationship</th>
+            <th>β (Original)</th>
+            <th>Mean (M)</th>
+            <th>STDEV</th>
+            <th>T-statistic</th>
+            <th>P-value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Basic Sustainable Knowledge → Sustainable Development</td><td>0.596</td><td>0.561</td><td>0.119</td><td>5.010</td><td><strong>0.000</strong></td></tr>
+          <tr><td>Ecological Resilience → Sustainable Development</td><td>0.331</td><td>0.363</td><td>0.102</td><td>3.250</td><td><strong>0.001</strong></td></tr>
+          <tr><td>SCM Practices → Sustainable Development</td><td>0.498</td><td>0.495</td><td>0.067</td><td>7.451</td><td><strong>0.000</strong></td></tr>
+          <tr><td>SCM Practices → Basic Sustainable Knowledge</td><td>0.520</td><td>0.537</td><td>0.062</td><td>8.358</td><td><strong>0.000</strong></td></tr>
+          <tr><td>Ecological Resilience → Basic Sustainable Knowledge</td><td>0.082</td><td>0.152</td><td>0.118</td><td>0.696</td><td>0.487</td></tr>
+          <tr><td><em>Mediation: SCM Prac → BSusK → Sust Dev</em></td><td>—</td><td>—</td><td>—</td><td>3.820</td><td><strong>0.000</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="figure">
+        <div class="box-title" style="color:#1A3052;">Fig. 2 — Alternative Model: Processes follow People</div>
+        <div class="figure-body">
+          <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;padding:10px 0;font-family:'Source Sans 3',sans-serif;font-size:8pt;">
+            <div class="path-node outcome" style="background:#E87722;">Sustainable<br>SCM Practices<br><small style="font-size:6.5pt;opacity:.85;">(independent)</small></div>
+            <div style="text-align:center;color:#E87722;font-weight:700;font-size:9pt;">→<br><small style="color:#6B7280;font-size:7pt;">β=.520***<br>β=.498***</small></div>
+            <div class="path-node mediator">Basic Sustainable<br>Knowledge<br><small style="font-size:6.5pt;opacity:.85;">(mediator)</small></div>
+            <div style="text-align:center;color:#2B5FAC;font-weight:700;font-size:9pt;">→<br><small style="color:#6B7280;font-size:7pt;">β=.596***</small></div>
+            <div class="path-node">Sustainable<br>Development<br>Competencies</div>
+          </div>
+          <div style="margin-top:8px;font-family:'Source Sans 3',sans-serif;font-size:7.5pt;color:#6B7280;">Ecological Resilience → Sustainable Development: β = 0.331 (p = 0.001)</div>
+        </div>
+        <div class="figure-caption"><strong>Figure 2.</strong> Alternative model path coefficients. *** p &lt; .001. Organisational practices drive individual competencies — not vice versa.</div>
+      </div>
+
+      <p><strong>Pearson's correlations</strong> revealed particularly strong associations between social values &amp; ethics and strategic action competence (r = 1.000), basic sustainable knowledge and sustainable development competencies (r = .663–.693), and ecological resilience with foresighted thinking (r = .246), normative (r = .342), and strategic action (r = .316) competencies.</p>
+
+    </div>
+
+    <!-- LEFT COLUMN: DISCUSSION -->
+    <div>
+
+      <h2 class="section">6. Discussion</h2>
+      <p>The primary model confirmed only H1. The finding that basic sustainable knowledge — rather than higher-order sustainable development competencies — is the significant predictor aligns with Hoberg et al. (2020), who argue that foundational knowledge is the prerequisite before advanced competence frameworks can take effect.</p>
+
+      <p>The null result for H2 led to a theoretically important reframing. When the causal direction is reversed, the alternative model achieves substantially better fit and reveals highly significant paths. This inversion is consistent with Thomas, Sanchez &amp; Heene (1996) and Blok et al. (2016): <em>organisational competencies are derived from practice, not the other way around.</em></p>
+
+      <p>This finding has a direct managerial implication. The prevailing assumption — that individual competencies drive practice — may be incorrect. Instead, exposure to sustainable SCM practices appears to build and reinforce individual competencies, mediated through basic sustainable knowledge. Competencies, in this reading, are cultivated through doing, not merely through training.</p>
+
+      <p>The ER89 scale demonstrated poor construct reliability (CR = 0.523) and multiple negative inter-item correlations. The instrument was designed for a psychological clinical context (Block &amp; Kremen, 1996) and does not adequately capture the adaptive, multi-equilibrium character of ecological resilience in an organisational setting. This represents a significant gap: a validated business-context instrument for individual ecological resilience is needed.</p>
+
+      <p>The very high correlation between social values &amp; ethics and strategic action competence (r = 1.000) suggests that these constructs may be measuring the same latent variable, or that ethical orientation is a fundamental prerequisite for strategic sustainability action — itself a finding worthy of further investigation.</p>
+
+    </div>
+
+    <!-- RIGHT COLUMN: CONCLUSIONS -->
+    <div>
+
+      <h2 class="section">7. Conclusions &amp; Recommendations</h2>
+
+      <h3 class="subsection">7.1 Theoretical Contributions</h3>
+      <p>This study makes three contributions: (1) it confirms that basic sustainable knowledge is a significant predictor of sustainable SCM practices (β = 0.399, p = 0.005); (2) it provides empirical evidence — through the alternative model — that organisational practices shape individual competencies rather than vice versa; and (3) it identifies the ER89 scale as unsuitable for ecological resilience measurement in business contexts.</p>
+
+      <h3 class="subsection">7.2 Managerial Implications</h3>
+      <p>Managers should prioritise investing in foundational sustainability knowledge before attempting to implement higher-order competency frameworks. Green training programmes and environmental safety policies (social values and ethics constructs) appear particularly impactful. Supply chain strategy and vision must be defined at the organisational level before individual competence development can be effectively structured — strategy first, then competencies, then processes.</p>
+      <p>Supply chain managers cannot be expected to embody all required competencies individually. Sustainable competencies should be conceived at the group and process level, not solely at the individual level.</p>
+
+      <h3 class="subsection">7.3 Limitations and Future Research</h3>
+      <p>This study is limited by: (a) sample size; (b) the poor-fitting ecological resilience measure; (c) self-reported competency data; and (d) cross-sectional design precluding causal inference. Future research should: develop a validated ecological resilience scale for business contexts; explore CAS resilience in supply chain networks; investigate the role of social values and ethics as a foundational competence; and examine whether competency development should be treated as group-level rather than individual-level phenomenon.</p>
+      <p>The wicked character of sustainability (Blok et al., 2016) suggests that a holistic, triple bottom line perspective — integrating environmental, social, and economic dimensions — should frame future competency research.</p>
+
+    </div>
+
+    <!-- REFERENCES (full width) -->
+    <div class="full-width references">
+      <h2>References</h2>
+      <ul class="ref-list">
+        <li>Agyabeng-Mensah, Y., Ahenkorah, E., Afum, E., Dacosta, E., &amp; Tian, Z. (2020). Green warehousing, logistics optimization, social values and ethics and economic performance: the role of supply chain sustainability. <em>International Journal of Logistics Management, 31</em>(3), 549–574. <a href="https://doi.org/10.1108/IJLM-10-2019-0275" target="_blank" rel="noopener">doi:10.1108/IJLM-10-2019-0275</a></li>
+        <li>Bals, L., Schulze, H., Kelly, S., &amp; Stek, K. (2019). Purchasing and supply management (PSM) competencies: Current and future requirements. <em>Journal of Purchasing and Supply Management, 25</em>(5), 100572. <a href="https://doi.org/10.1016/j.pursup.2019.100572" target="_blank" rel="noopener">doi:10.1016/j.pursup.2019.100572</a></li>
+        <li>Blok, V., Gremmen, B., &amp; Wesselink, R. (2016). Dealing with the wicked problem of sustainability: the role of individual virtuous competence. <em>Business and Professional Ethics Journal, 35</em>(2), 297–327.</li>
+        <li>Brand, F. S., &amp; Jax, K. (2007). Focusing the meaning(s) of resilience: resilience as a descriptive concept and a boundary object. <em>Ecology and Society, 12</em>(1), 23.</li>
+        <li>Dzhengiz, T., &amp; Niesten, E. (2020). Competences for environmental sustainability: a systematic review on the impact of absorptive capacity and capabilities. <em>Journal of Business Ethics, 162</em>(4), 881–906.</li>
+        <li>Francis, R. (2013). Analysis of resilience in manmade and natural systems. <em>Deliverable D1.1</em>, ENSURE Project.</li>
+        <li>Hoberg, K., Thornton, L., &amp; Wieland, A. (2020). How to deal with the human factor in supply chain management? <em>International Journal of Physical Distribution &amp; Logistics Management, 50</em>(2), 151–158.</li>
+        <li>Holling, C. S. (1996). Engineering resilience versus ecological resilience. In P. Schulze (Ed.), <em>Engineering within Ecological Constraints</em> (pp. 31–44). National Academy Press.</li>
+        <li>Laasch, O., &amp; Moosmayer, D. C. (2015). Responsible management learning: Reflecting on the role and use of paradigms in sustainability, responsibility, ethics research. <em>CRME Working Papers, 1</em>(1), 1–35.</li>
+        <li>Maltby, J., Day, L., &amp; Hall, S. (2015). Refining trait resilience: identifying engineering, ecological, and adaptive facets from extant measures of resilience. <em>PLoS ONE, 10</em>(7), e0131826.</li>
+        <li>Novak, D. C., Wu, Z., &amp; Dooley, K. J. (2021). Whose resilience matters? Addressing issues of scale in supply chain resilience. <em>Journal of Business Logistics</em>. <a href="https://doi.org/10.1111/jbl.12271" target="_blank" rel="noopener">doi:10.1111/jbl.12271</a></li>
+        <li>Osagie, E. R., Wesselink, R., Blok, V., Lans, T., &amp; Mulder, M. (2016). Individual competencies for corporate social responsibility: a literature and practice perspective. <em>Journal of Business Ethics, 135</em>(2), 233–252.</li>
+        <li>Pederneiras, Y. M., Meckenstock, J., Carvalho, A. I. C., &amp; Barbosa-Póvoa, A. P. (2021). The wicked problem of sustainable development in supply chains. <em>Business Strategy and the Environment, 30</em>(8), 4082–4101.</li>
+        <li>Ploum, L., Blok, V., Lans, T., &amp; Omta, O. (2018). Toward a validated competence framework for sustainable entrepreneurship. <em>Organization &amp; Environment, 31</em>(2), 113–132.</li>
+        <li>Rieckmann, M. (2012). Future-oriented higher education: which key competencies should be fostered through university teaching and learning? <em>Futures, 44</em>(2), 127–135.</li>
+        <li>Schulze, H. (2019). <em>Ensuring sustainability in supply chains: a competence model for purchasing professionals</em> (Doctoral thesis). London South Bank University / Mainz University of Applied Sciences.</li>
+        <li>Schulze, H., Bals, L., &amp; Johnsen, T. E. (2019). Individual competences for sustainable purchasing and supply management (SPSM). <em>International Journal of Physical Distribution &amp; Logistics Management, 49</em>(3), 287–304.</li>
+        <li>Stekelorum, R., Laguir, I., Gupta, S., &amp; Kumar, S. (2021). Green supply chain management practices and third-party logistics providers' performances: a fuzzy-set approach. <em>International Journal of Production Economics, 235</em>, 108093.</li>
+        <li>Thomas, H., Sanchez, R., &amp; Heene, A. (1996). Towards the theory and practice of competence-based competition. In R. Sanchez &amp; A. Heene (Eds.), <em>Dynamics of Competence-based Competition</em>. Elsevier.</li>
+        <li>Wieland, A. (2021). Dancing the supply chain: toward transformative supply chain management. <em>Journal of Supply Chain Management, 57</em>(1), 58–73.</li>
+      </ul>
+    </div>
+
+  </div><!-- /two-col -->
+
+  <!-- FOOTER NOTE -->
+  <div style="margin-top:32px;padding-top:16px;border-top:1px solid #D1D5DB;font-family:'Source Sans 3',sans-serif;font-size:7.5pt;color:#9CA3AF;text-align:center;">
+    This article is based on the MSc Thesis submitted to the Faculty of Management, Science &amp; Technology, Open University of the Netherlands, January 2022. All research was conducted and analysed independently by the author. Data available on request.
+  </div>
+
+</div><!-- /article-page -->
+
+<script>
+  // Zolang het audiobestand ontbreekt: toon de tekst in plaats van een speler die niets doet.
+  document.querySelectorAll('audio').forEach(a=>{
+    const k=a.previousElementSibling,i=a.parentElement.previousElementSibling,d=a.nextElementSibling,s=d.querySelector('summary'),t=k.textContent;
+    const f=()=>{
+      a.style.display='none';k.textContent='Introductie · Maurice Vossen';i.style.display='none';d.open=true;s.style.display='none';
+    };
+    // Laadt het bestand later alsnog, dan komt de speler terug.
+    a.addEventListener('loadedmetadata',()=>{
+      if(a.style.display!=='none')return;
+      a.style.display='';k.textContent=t;i.style.display='';d.open=false;s.style.display='';
+    });
+    a.querySelector('source').addEventListener('error',f);
+    if(a.networkState===3)f();
+  });
+</script>
+</body>
+</html>

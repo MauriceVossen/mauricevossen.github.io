@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operational Excellence Implementatieplan — Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#221C14;--cobalt:#E85D3A;--ice:#F2B8A6;--frost:#E9D8BE;
+  --mist:#FBE2D7;--cyan:#1F7A6B;--white:#FFFFFF;--off:#F2E9D8;
+  --ink:#231F18;--slate:#5C544A;--rule:#E6DCC8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:#FBF5EA;color:var(--ink);overflow-x:hidden}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300;transition:color .2s}
+.topbar-right a:hover{color:var(--ice)}
+
+/* ── MASTHEAD ── */
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);letter-spacing:0;line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}
+.site-desc{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none;display:flex;align-items:center;gap:6px}
+.back-link:hover{color:var(--navy)}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.5px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}
+.breadcrumb span{color:var(--rule)}
+
+/* ── ARTICLE ── */
+.page{max-width:860px;margin:0 auto;padding:0 5vw 80px}
+
+/* Hero image */
+.article-hero{
+  width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 40%;
+  display:block;margin-bottom:0;
+}
+.article-hero-wrap{
+  margin:0 -5vw;overflow:hidden;
+  max-height:420px;position:relative;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(34,28,20,0) 40%,rgba(34,28,20,.55));
+}
+
+/* Kicker + title */
+.article-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--cobalt);
+  margin-top:32px;margin-bottom:14px;
+}
+.article-kicker::before{content:'';width:20px;height:2px;background:var(--cobalt)}
+
+h1.article-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(28px,5vw,48px);
+  font-weight:700;color:var(--navy);
+  letter-spacing:.2px;line-height:1.1;
+  margin-bottom:18px;
+}
+.article-intro{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:18px;font-weight:300;font-style:italic;
+  color:var(--slate);line-height:1.75;
+  margin-bottom:28px;border-left:3px solid var(--cobalt);
+  padding-left:20px;
+}
+.article-meta{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  font-size:12px;color:var(--slate);
+  padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  margin-bottom:40px;
+}
+.article-meta .tag{background:var(--mist);color:var(--cobalt);padding:4px 14px;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.5px}
+.article-meta .dot{color:var(--rule)}
+
+/* Body copy */
+.article-body h2{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);
+  margin:52px 0 16px;letter-spacing:.1px;line-height:1.2;
+}
+.article-body h3{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-size:15px;font-weight:700;color:var(--navy);
+  text-transform:uppercase;letter-spacing:1.5px;
+  margin:36px 0 12px;
+}
+.article-body p{
+  font-size:16px;font-weight:300;color:#3A342B;
+  line-height:1.85;margin-bottom:18px;
+}
+.article-body strong{font-weight:600;color:var(--ink)}
+.article-body em{font-style:italic;color:var(--slate)}
+
+/* Inline photo */
+.inline-photo{
+  width:100%;aspect-ratio:16/7;object-fit:cover;
+  border-radius:12px;display:block;
+  margin:36px 0;
+}
+
+/* Callout / pull quote */
+.pullquote{
+  border-left:4px solid var(--cyan);
+  padding:20px 28px;background:var(--off);
+  border-radius:0 14px 14px 0;
+  margin:36px 0;
+}
+.pullquote p{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:19px;font-weight:600;color:var(--navy);
+  line-height:1.45;font-style:italic;margin:0;
+}
+
+/* Grid cards */
+.cards-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:16px;margin:28px 0;
+}
+.card{
+  border:1px solid var(--rule);border-radius:12px;
+  padding:22px;background:var(--white);
+  border-top:3px solid var(--cobalt);
+}
+.card.cyan{border-top-color:var(--cyan)}
+.card.navy{border-top-color:var(--navy);background:var(--navy)}
+.card h4{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-size:13px;font-weight:700;color:var(--navy);
+  text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:10px;
+}
+.card.navy h4{color:var(--ice)}
+.card p{
+  font-size:13px;font-weight:300;color:var(--slate);
+  line-height:1.6;margin:0;
+}
+.card.navy p{color:rgba(255,255,255,.65)}
+.card ul{list-style:none;padding:0;margin:0}
+.card ul li{
+  font-size:13px;font-weight:300;color:var(--slate);
+  padding:5px 0 5px 14px;position:relative;line-height:1.4;
+  border-bottom:1px solid var(--rule);
+}
+.card ul li:last-child{border-bottom:none}
+.card ul li::before{content:'→';position:absolute;left:0;color:var(--cobalt);font-size:10px;top:6px}
+.card.navy ul li{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}
+.card.navy ul li::before{color:var(--cyan)}
+
+/* Phase timeline */
+.phases{display:flex;flex-direction:column;gap:0;margin:28px 0;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.phase{
+  display:grid;grid-template-columns:160px 1fr;
+  border-bottom:1px solid var(--rule);
+}
+.phase:last-child{border-bottom:none}
+.phase-label{
+  background:var(--navy);
+  padding:20px 20px;display:flex;flex-direction:column;justify-content:center;
+}
+.phase-num{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--ice);margin-bottom:6px;
+}
+.phase-period{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:13px;font-weight:600;color:#fff;line-height:1.3;
+}
+.phase-body{padding:20px 24px}
+.phase-body h4{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-size:13px;font-weight:700;color:var(--navy);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;
+}
+.phase-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.phase-body ul li{
+  font-size:13px;font-weight:300;color:var(--slate);
+  padding-left:14px;position:relative;line-height:1.5;
+}
+.phase-body ul li::before{content:'·';position:absolute;left:0;color:var(--cobalt);font-weight:700}
+
+/* Toyota principles grid */
+.toyota-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:16px;margin:28px 0;
+}
+.tp-card{
+  background:var(--off);border-radius:12px;
+  border:1px solid var(--rule);padding:20px;
+}
+.tp-card h4{
+  font-family:'Hanken Grotesk',sans-serif;
+  font-size:12px;font-weight:700;color:var(--cobalt);
+  text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:2px solid var(--mist);
+}
+.tp-card ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.tp-card ul li{
+  font-size:12px;font-weight:300;color:var(--slate);
+  padding-left:14px;position:relative;line-height:1.5;
+}
+.tp-card ul li::before{content:'▸';position:absolute;left:0;color:var(--cobalt);font-size:9px;top:2px}
+
+/* Comparison table */
+.compare-table{width:100%;border-collapse:collapse;margin:28px 0;font-size:13px}
+.compare-table th{
+  background:var(--navy);color:#fff;
+  padding:12px 16px;text-align:left;
+  font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:11px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.compare-table td{
+  padding:11px 16px;border-bottom:1px solid var(--rule);
+  vertical-align:top;line-height:1.5;
+  font-weight:300;color:var(--slate);
+}
+.compare-table tr:nth-child(even) td{background:var(--off)}
+.compare-table td:first-child{color:var(--navy);font-weight:500}
+.compare-table .positive{color:#2E7D32;font-weight:500}
+
+/* KPI strip */
+.kpi-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+  margin:28px 0;
+}
+.kpi-cell{background:var(--white);padding:18px 14px;text-align:center}
+.kpi-cell-icon{font-size:22px;margin-bottom:8px}
+.kpi-cell-title{
+  font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;
+  color:var(--navy);text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:6px;
+}
+.kpi-cell-desc{font-size:11px;font-weight:300;color:var(--slate);line-height:1.4}
+
+/* Tags + author footer */
+.article-footer{
+  margin-top:56px;padding-top:28px;
+  border-top:2px solid var(--navy);
+  display:flex;align-items:flex-start;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;
+}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atag{
+  font-size:11px;font-weight:500;letter-spacing:.5px;
+  background:var(--mist);color:var(--cobalt);
+  padding:5px 14px;border-radius:8px;
+}
+.author-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--off);border:1px solid var(--rule);
+  border-radius:12px;padding:16px 20px;
+  min-width:280px;
+}
+.author-av{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cobalt),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;
+  color:#fff;flex-shrink:0;
+}
+.author-name{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--navy)}
+.author-role{font-size:11px;font-weight:300;color:var(--slate);margin-top:2px}
+
+/* Next article */
+.next-article{
+  margin-top:48px;background:var(--navy);border-radius:12px;
+  padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.na-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.na-title{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.na-link{
+  font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;
+  color:#fff;background:var(--cobalt);text-decoration:none;
+  padding:10px 20px;border-radius:10px;white-space:nowrap;
+  transition:background .2s;
+}
+.na-link:hover{background:var(--cyan)}
+
+@media(max-width:640px){
+  .cards-grid,.toyota-grid{grid-template-columns:1fr}
+  .phase{grid-template-columns:1fr}
+  .kpi-strip{grid-template-columns:1fr 1fr}
+  .next-article{flex-direction:column}
+  .article-footer{flex-direction:column}
+}
+
+.breadcrumb span:last-child{color:var(--slate)}
+@media(max-width:640px){.matrix-table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer — Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw;padding-top:28px;padding-bottom:0">
+  <div class="masthead-inner">
+    <div>
+      <a href="index.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen — niet andersom</div>
+    </div>
+    <a href="index.html" class="back-link">← Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <a href="index.html#artikelen">Lean Management</a>
+    <span>/</span>
+    <span>Operational Excellence Implementatieplan</span>
+  </div>
+</header>
+
+<!-- HERO IMAGE -->
+<div class="article-hero-wrap" style="max-width:100%;margin:0">
+  <img class="article-hero"
+    src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1400&q=88&auto=format&fit=crop&crop=center" onerror="this.onerror=null;this.src='foto-magazijn.jpeg';this.alt='Maurice Vossen in een magazijn';this.style.objectPosition='50% 40%'"
+    alt="Operationele excellentie op de werkvloer"
+    loading="eager">
+  <div class="hero-overlay"></div>
+</div>
+
+<div class="page">
+
+  <div style="background:#221C14;border-radius:12px;padding:20px 24px;margin:32px 0;display:flex;align-items:flex-start;gap:16px;">
+    <div style="flex-shrink:0;margin-top:2px;"><div style="width:36px;height:36px;border-radius:50%;background:#E85D3A;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+    <div style="flex:1;min-width:0;"><div style="font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;">Audio-intro &middot; computerstem</div>
+    <audio controls preload="metadata" style="width:100%;height:32px;border-radius:8px;accent-color:#E85D3A;"><source src="audio-oe-implementatieplan.mp3" type="audio/mpeg"></audio>
+    <details style="margin-top:10px;"><summary style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;">Tekst weergeven</summary>
+    <p style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.65;margin-top:8px;">Welkom. Operational Excellence is geen project — het is een mentaliteit. In dit artikel deel ik een volledig implementatieplan gebaseerd op The Toyota Way: vier focusgebieden, vier implementatiefasen over achttien maanden, en het financiële model dat ervoor zorgt dat het programma na jaar twee zichzelf terugverdient. De centrale overtuiging die alles verbindt: processen volgen mensen, niet andersom. Leestijd: ongeveer achttien minuten.</p></details></div></div>
+<div class="article-kicker">Lean Management · The Toyota Way</div>
+
+  <h1 class="article-title">
+    Operational Excellence van visie naar werkvloer: een implementatieplan
+  </h1>
+
+  <p class="article-intro">
+    Operational Excellence is geen project — het is een mentaliteit. Gebaseerd op The Toyota Way en meer dan twintig jaar praktijkervaring deel ik hier een volledig implementatieplan: van governance en cultuur tot performance management en onderhoud, gefaseerd over 18 maanden.
+  </p>
+
+  <div class="article-meta">
+    <span class="tag">Lean Management</span>
+    <span class="tag">Toyota Way</span>
+    <span>Maurice Vossen</span>
+    <span class="dot">·</span>
+    <span>18 min lezen</span>
+    <span class="dot">·</span>
+    <span>Mei 2025</span>
+  </div>
+
+  <div class="article-body">
+
+    <!-- INTRO -->
+    <p>Veel organisaties <em>willen</em> Lean zijn. Ze hangen een A3 op de muur, organiseren een Kaizen-dag en hopen dat de cultuur vanzelf kantelt. Dat werkt niet. Operational Excellence vraagt om een samenhangende aanpak die begint bij leiderschap en eindigt bij het dagelijkse gedrag van iedereen op de werkvloer.</p>
+
+    <p>Dit plan is gebaseerd op <strong>The Toyota Way</strong> — het meest bewezen management-framework voor operationele excellentie — en op de inzichten die ik opdeed in meer dan twee decennia als operations leader. Het bestaat uit vier focusgebieden, vier implementatiefasen en één centrale overtuiging: <strong>processen volgen mensen, niet andersom.</strong></p>
+
+    <!-- TOYOTA WAY -->
+    <h2>De 14 principes van The Toyota Way</h2>
+
+    <p>Toyota's succes is geen toeval. Het is het resultaat van decennia consequent toepassen van veertien management-principes, georganiseerd in vier categorieën. Niet als regels — maar als filosofie die dagelijks wordt geleefd, van de CEO tot de medewerker aan de lijn. <sup style="font-size:10px;color:var(--cobalt);">[Liker, 2004]</sup></p>
+
+    <div class="toyota-grid">
+      <div class="tp-card">
+        <h4>1. Lange-termijn filosofie</h4>
+        <ul>
+          <li>Beslissingen gebaseerd op lange-termijn denken, ook als dit ten koste gaat van korte-termijn resultaten</li>
+          <li>Strategische plannen van 5–10 jaar die aansluiten bij de missie</li>
+        </ul>
+      </div>
+      <div class="tp-card">
+        <h4>2. Procesoptimalisatie</h4>
+        <ul>
+          <li>Continue flow om problemen zichtbaar te maken</li>
+          <li>Pull-systemen om overproductie te vermijden (kanban, JIT)</li>
+          <li>Heijunka — gelijkmatige werklastverspreiding over shifts</li>
+          <li>Kwaliteit inbouwen in het proces (andon)</li>
+          <li>Standaardwerk als basis voor verbetering</li>
+        </ul>
+      </div>
+      <div class="tp-card">
+        <h4>3. Mensen ontwikkelen</h4>
+        <ul>
+          <li>Uitzonderlijke mensen die de filosofie doorgeven aan anderen</li>
+          <li>Leiders die het werk van binnen kennen</li>
+          <li>Cross-functionele teams met A3-denken</li>
+          <li>Leveranciers betrekken en helpen groeien</li>
+        </ul>
+      </div>
+      <div class="tp-card">
+        <h4>4. Problemen oplossen</h4>
+        <ul>
+          <li>Visueel management — geen probleem mag verborgen blijven</li>
+          <li>Genchi genbutsu — ga zelf kijken (Gemba)</li>
+          <li>Nemawashi — traag beslissen, snel implementeren</li>
+          <li>Hansei &amp; yokoten — reflecteren en kennis delen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      <p>"Traditional management prioritizes processes over people. Toyota invests in developing exceptional people who follow the philosophy and teach others. That is the key difference."</p>
+      <cite style="display:block;margin-top:10px;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:400;color:var(--slate);font-style:normal;">Liker, J.K. (2004). <em>The Toyota Way: 14 Management Principles from the World's Greatest Manufacturer.</em> McGraw-Hill — vrij vertaald en toegepast in Vossen, M. (2025). Operational Excellence Implementation Plan.</cite>
+    </div>
+
+    <p>De vergelijking met traditioneel management maakt het verschil scherp. Waar traditioneel management naar rapporten kijkt, gaat Toyota-leiderschap naar de werkvloer. Waar traditioneel management top-down beslist, bouwt Toyota aan consensus. Waar problemen in traditionele organisaties worden verstopt, worden ze bij Toyota zichtbaar gemaakt — want een zichtbaar probleem is een verbeterkans.</p>
+
+    <img class="inline-photo"
+      src="foto-whiteboard.jpeg"
+      alt="Lean management sessie — Toyota Way principes in de praktijk"
+      loading="lazy">
+
+    <!-- VERGELIJKING -->
+    <h2>Toyota leiderschap versus traditioneel management</h2>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Dimensie</th>
+          <th>Toyota Way</th>
+          <th>Traditioneel management</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tijdshorizon</td>
+          <td class="positive">Lange-termijn denken, ook bij kortetermijn-druk</td>
+          <td>Kwartaalcijfers als primaire sturing</td>
+        </tr>
+        <tr>
+          <td>Rol van de leider</td>
+          <td class="positive">Coach en leraar die het werk kent</td>
+          <td>Beslisser en controller op afstand</td>
+        </tr>
+        <tr>
+          <td>Informatiebron</td>
+          <td class="positive">Genchi genbutsu — ga zelf kijken</td>
+          <td>Rapporten en dashboards</td>
+        </tr>
+        <tr>
+          <td>Problemen</td>
+          <td class="positive">Verbeterkansen, zichtbaar gemaakt</td>
+          <td>Fouten die opgelost en verstopt moeten worden</td>
+        </tr>
+        <tr>
+          <td>Besluitvorming</td>
+          <td class="positive">Consensus (nemawashi), snelle uitvoering</td>
+          <td>Top-down, traag in uitvoering</td>
+        </tr>
+        <tr>
+          <td>Mensen</td>
+          <td class="positive">Investering in uitzonderlijke mensen</td>
+          <td>Processen boven mensen-ontwikkeling</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- FOCUS AREAS -->
+    <h2>Vier focusgebieden voor implementatie</h2>
+
+    <p>Een OE-implementatie staat of valt met de juiste focus. Op basis van praktijkervaring onderscheid ik vier gebieden die parallel moeten lopen — ze versterken elkaar en zijn niet sequentieel.</p>
+
+    <div class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kpi-cell-icon">🎯</div>
+        <div class="kpi-cell-title">Management Commitment</div>
+        <div class="kpi-cell-desc">Leiderschap dat Toyota Way principes actief uitdraagt</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-cell-icon">🔄</div>
+        <div class="kpi-cell-title">Cultuurverandering</div>
+        <div class="kpi-cell-desc">Continue verbetermentaliteit op alle niveaus</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-cell-icon">📊</div>
+        <div class="kpi-cell-title">Performance Management</div>
+        <div class="kpi-cell-desc">KPI's en visueel management die écht sturen</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-cell-icon">⚙️</div>
+        <div class="kpi-cell-title">Onderhoud (TPM)</div>
+        <div class="kpi-cell-desc">Proactieve strategieën die downtime voorkomen</div>
+      </div>
+    </div>
+
+    <!-- MANAGEMENT COMMITMENT -->
+    <h3>1. Management Commitment</h3>
+
+    <p>Operational Excellence begint niet op de werkvloer — het begint in de boardroom. Zonder oprechte, zichtbare betrokkenheid van het management gaat iedere OE-inspanning vroeg of laat ten onder aan de waan van de dag.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Heldere visie</h4>
+        <p>Een visie die verder gaat dan kwartaalcijfers. Medewerkers moeten begrijpen <em>waarom</em> de organisatie excellence nastreeft — niet als bezuinigingsmaatregel, maar als fundament voor duurzame groei.</p>
+      </div>
+      <div class="card cyan">
+        <h4>Management als coach</h4>
+        <p>Leiders lopen Gemba Walks — niet om te controleren, maar om te leren. Ze begeleiden medewerkers door probleemoplossingsprocessen in plaats van de oplossing zelf te dicteren.</p>
+      </div>
+      <div class="card">
+        <h4>Actieve participatie</h4>
+        <p>Toewijzing van middelen én persoonlijke tijd. Een OE-programma dat door het management wordt gedelegeerd naar een stafafdeling is gedoemd te mislukken.</p>
+      </div>
+      <div class="card cyan">
+        <h4>Leiderschap ontwikkelen</h4>
+        <p>Lean Black Belt op strategisch niveau. Green Belt voor alle operationeel leidinggevenden. A3-denken als standaard taal voor probleemoplossing in de hele organisatie.</p>
+      </div>
+    </div>
+
+    <!-- CULTUUR -->
+    <h3>2. Cultuurverandering: de moeilijkste stap</h3>
+
+    <img class="inline-photo"
+      src="foto-whiteboard.jpeg"
+      alt="Kaizen sessie — werkvloer verbetering"
+      loading="lazy">
+
+    <p>Cultuur verandert niet door een workshop. Het verandert door dagelijks gedrag — van leidinggevenden die laten zien dat het menen, en van medewerkers die ruimte krijgen om problemen aan te kaarten zonder angst voor de consequenties.</p>
+
+    <p>Vier principes staan centraal in het bouwen van een Lean-cultuur:</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Lean mindset</h4>
+        <ul>
+          <li>Lean-principes in dagelijkse activiteiten verwerkt</li>
+          <li>Verspilling herkennen als collectieve vaardigheid</li>
+          <li>Standaardwerk als vertrekpunt voor verbetering</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Management engagement</h4>
+        <ul>
+          <li>Wekelijkse Gemba Walks door leidinggevenden</li>
+          <li>Vragen stellen, niet antwoorden geven</li>
+          <li>Problemen zichtbaar maken, niet wegmanagen</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Open communicatie</h4>
+        <ul>
+          <li>Visuele boards op alle niveaus</li>
+          <li>Dagelijkse stand-ups bij de werkplek</li>
+          <li>Problemen melden = succes, niet falen</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Respect voor mensen</h4>
+        <ul>
+          <li>Medewerkers mogen productiestops aanvragen (andon)</li>
+          <li>Probleemoplossing op het laagst mogelijke niveau</li>
+          <li>Eigenaarschap over het eigen werkproces</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE MANAGEMENT -->
+    <h3>3. Performance Management System</h3>
+
+    <p>Meten is weten — maar alleen als de mensen die met de data werken, begrijpen wat ze meten en waarom. De meeste KPI-systemen mislukken niet door slechte data, maar omdat de verbinding tussen meting en gedrag ontbreekt.</p>
+
+    <div class="cards-grid">
+      <div class="card navy">
+        <h4>Heldere KPI's</h4>
+        <ul>
+          <li>OEE (Overall Equipment Effectiveness)</li>
+          <li>Downtime per oorzaakcategorie</li>
+          <li>Throughput per shift en per lijn</li>
+          <li>First-Time-Right percentage</li>
+          <li>Veiligheidsindicatoren (leading)</li>
+        </ul>
+      </div>
+      <div class="card navy">
+        <h4>Real-time monitoring</h4>
+        <ul>
+          <li>Visuele dashboards op de werkplek</li>
+          <li>Andon-systemen voor directe escalatie</li>
+          <li>Dagelijkse productietargets zichtbaar per uur</li>
+          <li>PowerBI voor management-niveau</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>Standaard werk is de basis. Elke verbetering begint bij een gestandaardiseerde werkwijze — pas daarna is vergelijking mogelijk, pas daarna kun je afwijkingen zien en aanpakken. De PDCA-cyclus (Plan-Do-Check-Act) borgt continue monitoring van resultaten en voorkomt dat verbeteringen weer wegzakken.</p>
+
+    <!-- ONDERHOUD -->
+    <h3>4. Onderhoudsstrategie: van reactief naar proactief</h3>
+
+    <img class="inline-photo"
+      src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1100&q=85&auto=format&fit=crop" onerror="this.onerror=null;this.src='foto-denkend.jpeg';this.alt='Maurice Vossen, portret';this.style.objectPosition='50% 30%'"
+      alt="Predictief onderhoud in industriële omgeving"
+      loading="lazy">
+
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Total Productive Maintenance</h4>
+        <p>TPM betrekt alle medewerkers bij onderhoud — niet alleen de technische dienst. Operators voeren basiscontroles uit, herkennen afwijkingen en rapporteren proactief. Resultaat: minder storingen, meer eigenaarschap.</p>
+      </div>
+      <div class="card">
+        <h4>Jidoka-systemen</h4>
+        <p>Automatische probleemdetectie die productie stopt zodra een afwijking optreedt. Kwaliteit wordt ingebouwd in het proces, niet achteraf gecontroleerd. Een fout wordt nooit doorgegeven aan de volgende stap.</p>
+      </div>
+      <div class="card cyan">
+        <h4>Predictief onderhoud</h4>
+        <p>IoT-sensoren en data-analyse voorspellen storingen voordat ze optreden. Onderhoud wordt gepland op basis van werkelijke conditie, niet op basis van kalender — waardoor downtime structureel daalt.</p>
+      </div>
+      <div class="card cyan">
+        <h4>Visueel management</h4>
+        <p>Onderhoudsborden per machine maken de status direct zichtbaar voor iedereen. Geplande, lopende en afgeronde taken zijn transparant. Geen verrassingen, geen discussie over prioriteiten.</p>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <h2>Implementatieroadmap: 18 maanden, 4 fasen</h2>
+
+    <p>Een OE-transformatie vraagt geduld en discipline. Te snel opschalen is een van de meest gemaakte fouten — organisaties die zonder goede basis meteen naar full-scale uitrol springen, zien hun verbeteringen binnen een jaar wegzakken. Hieronder de fasering die ik hanteer.</p>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-label">
+          <div class="phase-num">Fase 0</div>
+          <div class="phase-period">Maanden 0–3<br>Organisatiemodel</div>
+        </div>
+        <div class="phase-body">
+          <h4>Governance opzetten</h4>
+          <ul>
+            <li>Stuurgroep samenstellen: (Master) Black Belt, Operations Director, Quality Manager, Global OE Leader</li>
+            <li>Strategische richting bepalen en KPI-kader vastleggen</li>
+            <li>Communicatiestructuur voor de transformatie inrichten</li>
+            <li>Departementale coördinatoren aanwijzen voor lokale implementatie</li>
+            <li>Cross-functionele werkgroepen per verbeterthema opstarten</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">
+          <div class="phase-num">Fase 1</div>
+          <div class="phase-period">Maanden 3–6<br>Leiderschap</div>
+        </div>
+        <div class="phase-body">
+          <h4>Leiderschapsalignment</h4>
+          <ul>
+            <li>Toyota Way workshops voor alle leidinggevenden</li>
+            <li>Gemba Walks als wekelijkse routine inbedden</li>
+            <li>Green Belt Lean certificering starten voor operationeel management</li>
+            <li>Site tour bij een OE-referentiefabriek (inspiratiesessie)</li>
+            <li>A3-probleemoplossing als standaard werkwijze introduceren</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">
+          <div class="phase-num">Fase 2</div>
+          <div class="phase-period">Maanden 6–12<br>Pilotimplementatie</div>
+        </div>
+        <div class="phase-body">
+          <h4>Gecontroleerd testen</h4>
+          <ul>
+            <li>2–3 pilotgebieden selecteren: hoge zichtbaarheid, hoog verbeterpotentieel</li>
+            <li>5S, standaard werk en visuele managementborden implementeren</li>
+            <li>3–5 daagse Kaizen-events per pilotgebied uitvoeren</li>
+            <li>Digitaal Shopfloor Management piloten</li>
+            <li>Resultaten documenteren: productiviteit, kwaliteit, medewerkersbetrokkenheid</li>
+            <li>Methodiek aanscherpen op basis van geleerde lessen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">
+          <div class="phase-num">Fase 3</div>
+          <div class="phase-period">Maanden 12–18<br>Full-scale uitrol</div>
+        </div>
+        <div class="phase-body">
+          <h4>Organisatiebrede verankering</h4>
+          <ul>
+            <li>Lean tools en methodieken uitrollen naar alle afdelingen</li>
+            <li>Change management: vroegtijdige winsten vieren en zichtbaar maken</li>
+            <li>Departementale verbeteringen verbinden tot cross-functionele value streams</li>
+            <li>Intern Yellow Belt en Green Belt certificeringsprogramma opzetten</li>
+            <li>Zelfsturend vermogen bouwen — de organisatie leert zichzelf verbeteren</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTINU VERBETEREN -->
+    <h2>Continue verbetering verankeren</h2>
+
+    <p>De roadmap eindigt bij maand 18 — maar de OE-reis eindigt nooit. Vier mechanismen borgen dat de verbeterenergie niet wegzakt na de initiële implementatie.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Kaizen events</h4>
+        <p>Regelmatige (maandelijkse) verbeterworkshops gericht op specifieke verspillingen. Korte doorlooptijd, directe implementatie, gemeten resultaat. Geen eindeloze projectgroepen.</p>
+      </div>
+      <div class="card">
+        <h4>Gemba Walks</h4>
+        <p>Leidinggevenden op de werkvloer — dagelijks, structureel, met een helder doel. Niet om te controleren, maar om te leren en verbeterkansen te identificeren.</p>
+      </div>
+      <div class="card cyan">
+        <h4>A3 probleemoplossing</h4>
+        <p>5 Whys en A3-methodiek als standaard aanpak voor structurele problemen. Medewerkers lossen problemen op met de juiste tools — niet met symptoomoplossingen.</p>
+      </div>
+      <div class="card cyan">
+        <h4>Continu leren</h4>
+        <p>Permanente trainingsagenda. Yokoten — kennis delen tussen afdelingen. Hansei — gestructureerde reflectie na projecten. Leren is geen bijzaak, het is het werk.</p>
+      </div>
+    </div>
+
+    <!-- FINANCIEEL MODEL -->
+    <h2>Het financiële model: zichzelf terugverdienend</h2>
+
+    <p>Een van de meest voorkomende bezwaren tegen OE-investeringen: <em>"We hebben er nu geen budget voor."</em> Dat is een misverstand. Operational Excellence is geen kostenpost — het is een investering die zichzelf terugverdient, mits goed uitgevoerd.</p>
+
+    <div class="pullquote">
+      <p>Na jaar 2 wordt het programma zelffinancierend: de besparingen die worden gerealiseerd, financieren de volgende verbeteractiviteiten. Een deugdelijke cirkel die zichzelf versterkt.</p>
+      <cite style="display:block;margin-top:10px;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:400;color:var(--slate);font-style:normal;">Vossen, M. (2025). <em>Operational Excellence Implementation Plan.</em> Eigen publicatie.</cite>
+    </div>
+
+    <p>De benodigde investering in de eerste twee jaar is reëel — budget voor training, facilitatie, tooling en managementtijd. Maar elke euro die in deze fase wordt gestoken, genereert structurele besparingen in downtime, verspilling, kwaliteitskosten en doorlooptijden die jaar na jaar doorlopen.</p>
+
+    <p>Organisaties die OE behandelen als een eenmalig project, verliezen hun investering. Organisaties die het als filosofie omarmen — inclusief het benodigde geduld voor de eerste twee jaar — bouwen een duurzaam concurrentievoordeel dat moeilijk te kopiëren is.</p>
+
+    <!-- CONCLUSIE -->
+    <h2>Tot slot: mensen eerst, dan processen</h2>
+
+    <img class="inline-photo"
+      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1100&q=85&auto=format&fit=crop" onerror="this.onerror=null;this.src='foto-halflichaam.jpeg';this.alt='Maurice Vossen, portret';this.style.objectPosition='50% 30%'"
+      alt="Team dat samenwerkt aan operationele verbetering"
+      loading="lazy">
+
+    <p>Dit implementatieplan beschrijft een aanpak. Maar de aanpak is niet het punt — de mensen die hem uitvoeren, zijn het punt. Mijn wetenschappelijk onderzoek toonde het aan: <strong>competenties worden gevormd door praktijken, niet andersom</strong>. Mensen die dagelijks in een omgeving werken die continue verbetering verwacht en faciliteert, ontwikkelen vanzelf de competenties die daarvoor nodig zijn.</p>
+
+    <p>Dat is precies waarom de volgorde in dit plan zo belangrijk is. Governance en leiderschap eerst. Dan cultuur en gedrag. Dan pas tools en systemen. Wie begint met de tools, verliest. Wie begint met de mensen, bouwt iets blijvends.</p>
+
+    <p>The Toyota Way bestaat al decennia — en Toyota is nog steeds de maatstaf. Niet omdat ze de slimste tools hebben. Maar omdat ze generatie op generatie mensen opleiden die de filosofie begrijpen, uitdragen en doorgeven.</p>
+
+  </div><!-- /article-body -->
+
+
+  <!-- BRONNEN -->
+  <div style="margin-top:48px;padding-top:28px;border-top:2px solid var(--navy);">
+    <h3 style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px;">Bronnen</h3>
+    <ol style="list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:10px;">
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Liker, J.K. (2004). <em>The Toyota Way: 14 Management Principles from the World's Greatest Manufacturer.</em> New York: McGraw-Hill.
+      </li>
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Ohno, T. (1988). <em>Toyota Production System: Beyond Large-Scale Production.</em> Cambridge: Productivity Press.
+      </li>
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Shingo, S. (1989). <em>A Study of the Toyota Production System from an Industrial Engineering Viewpoint.</em> Cambridge: Productivity Press.
+      </li>
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Nakajima, S. (1988). <em>Introduction to TPM: Total Productive Maintenance.</em> Cambridge: Productivity Press.
+      </li>
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Imai, M. (1986). <em>Kaizen: The Key to Japan's Competitive Success.</em> New York: McGraw-Hill.
+      </li>
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Rother, M. &amp; Shook, J. (2003). <em>Learning to See: Value Stream Mapping to Add Value and Eliminate Muda.</em> Lean Enterprise Institute.
+      </li>
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Vossen, M. (2022). <em>How do individual sustainable competencies affect sustainable supply chain management practices? The role of ecological resilience.</em> MSc Thesis, Open Universiteit Nederland.
+      </li>
+      <li style="font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;">
+        Vossen, M. (2025). <em>Operational Excellence Implementation Plan: A comprehensive approach integrating management commitment, cultural change, performance management and maintenance aligned with The Toyota Way.</em> Eigen publicatie.
+      </li>
+    </ol>
+  </div>
+
+  <!-- ARTICLE FOOTER -->
+  <div class="article-footer">
+    <div class="article-tags">
+      <span class="atag">Lean Management</span>
+      <span class="atag">Toyota Way</span>
+      <span class="atag">Operational Excellence</span>
+      <span class="atag">Kaizen</span>
+      <span class="atag">TPM</span>
+      <span class="atag">Performance Management</span>
+      <span class="atag">Leiderschap</span>
+    </div>
+    <div class="author-card">
+      <div class="author-av" style="padding:0;overflow:hidden;"><img src="foto-portret-wit.jpeg" alt="Maurice Vossen" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:top;"></div>
+      <div>
+        <div class="author-name">Maurice Vossen MSc</div>
+        <div class="author-role">Lean Black Belt · Operations & Supply Chain Executive</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT ARTICLE -->
+  <div class="next-article">
+    <div>
+      <div class="na-label">Volgend artikel</div>
+      <div class="na-title">Waarom 80% van Lean trajecten mislukt — en wat er wél werkt</div>
+    </div>
+    <a href="artikel-lean-mislukt.html" class="na-link">Lees verder →</a>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  // Zolang het audiobestand ontbreekt: toon de tekst in plaats van een speler die niets doet.
+  document.querySelectorAll('audio').forEach(a=>{
+    const k=a.previousElementSibling,i=a.parentElement.previousElementSibling,d=a.nextElementSibling,s=d.querySelector('summary'),t=k.textContent;
+    const f=()=>{
+      a.style.display='none';k.textContent='Introductie · Maurice Vossen';i.style.display='none';d.open=true;s.style.display='none';
+    };
+    // Laadt het bestand later alsnog, dan komt de speler terug.
+    a.addEventListener('loadedmetadata',()=>{
+      if(a.style.display!=='none')return;
+      a.style.display='';k.textContent=t;i.style.display='';d.open=false;s.style.display='';
+    });
+    a.querySelector('source').addEventListener('error',f);
+    if(a.networkState===3)f();
+  });
+</script>
+</body>
+</html>

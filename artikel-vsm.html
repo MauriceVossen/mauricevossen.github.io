@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value Stream Mapping: het gaat niet om de kaart, maar om het gesprek — Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#221C14;--cobalt:#E85D3A;--ice:#F2B8A6;--frost:#E9D8BE;--mist:#FBE2D7;--cyan:#1F7A6B;--white:#FFFFFF;--off:#F2E9D8;--ink:#231F18;--slate:#5C544A;--rule:#E6DCC8}
+html{scroll-behavior:smooth}body{font-family:'Hanken Grotesk',sans-serif;background:#FBF5EA;color:var(--ink);overflow-x:hidden}
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300;transition:color .2s}
+.topbar-right a:hover{color:var(--ice)}
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);letter-spacing:0;line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}.site-desc{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}.breadcrumb span{color:var(--rule)}
+.page{max-width:860px;margin:0 auto;padding:0 5vw 80px}
+.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.article-hero-wrap{margin:0 -5vw;overflow:hidden;max-height:420px;position:relative}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(34,28,20,0) 40%,rgba(34,28,20,.55))}
+.article-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cobalt);margin-top:32px;margin-bottom:14px}
+.article-kicker::before{content:"";width:20px;height:2px;background:var(--cobalt)}
+h1.article-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--navy);letter-spacing:.2px;line-height:1.1;margin-bottom:18px}
+.article-intro{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:300;font-style:italic;color:var(--slate);line-height:1.75;margin-bottom:28px;border-left:3px solid var(--cobalt);padding-left:20px}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate);padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:40px}
+.article-meta .tag{background:var(--mist);color:var(--cobalt);padding:4px 14px;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.5px}
+.article-body h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);margin:52px 0 16px;line-height:1.2}
+.article-body h3{font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin:36px 0 12px}
+.article-body p{font-size:16px;font-weight:300;color:#3A342B;line-height:1.85;margin-bottom:18px}
+.article-body strong{font-weight:600;color:var(--ink)}.article-body em{font-style:italic;color:var(--slate)}
+.inline-photo{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px;display:block;margin:36px 0}
+.pullquote{border-left:4px solid var(--cyan);padding:20px 28px;background:var(--off);border-radius:0 14px 14px 0;margin:36px 0}
+.pullquote p{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:600;color:var(--navy);line-height:1.45;font-style:italic;margin:0}
+.pullquote cite{display:block;margin-top:10px;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:400;color:var(--slate);font-style:normal}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.card{border:1px solid var(--rule);border-radius:12px;padding:22px;background:var(--white);border-top:3px solid var(--cobalt)}
+.card.cyan{border-top-color:var(--cyan)}.card.navy{border-top-color:var(--navy);background:var(--navy)}
+.card h4{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card.navy h4{color:var(--ice)}.card p{font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;margin:0}
+.card.navy p{color:rgba(255,255,255,.65)}.card ul{list-style:none;padding:0;margin:0}
+.card ul li{font-size:13px;font-weight:300;color:var(--slate);padding:5px 0 5px 14px;position:relative;line-height:1.4;border-bottom:1px solid var(--rule)}
+.card ul li:last-child{border-bottom:none}.card ul li::before{content:"→";position:absolute;left:0;color:var(--cobalt);font-size:10px;top:6px}
+.card.navy ul li{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}.card.navy ul li::before{color:var(--cyan)}
+.phases{display:flex;flex-direction:column;margin:28px 0;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.phase{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:none}.phase-label{background:var(--navy);padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+.phase-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.phase-period{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.phase-body{padding:18px 22px}.phase-body h4{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.phase-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.phase-body ul li{font-size:13px;font-weight:300;color:var(--slate);padding-left:14px;position:relative;line-height:1.5}
+.phase-body ul li::before{content:"·";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+.matrix-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px}
+.matrix-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.matrix-table td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5;font-weight:300;color:var(--slate)}
+.matrix-table tr:nth-child(even) td{background:var(--off)}.matrix-table td:first-child{font-weight:500;color:var(--navy)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:28px 0}
+.kpi-cell{background:var(--white);padding:18px 14px;text-align:center}
+.kpi-num{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:700;color:var(--cobalt);line-height:1}
+.kpi-lbl{font-size:11px;font-weight:300;color:var(--slate);margin-top:4px;line-height:1.3}
+.article-footer{margin-top:56px;padding-top:28px;border-top:2px solid var(--navy);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atag{font-size:11px;font-weight:500;background:var(--mist);color:var(--cobalt);padding:5px 14px;border-radius:8px}
+.author-card{display:flex;align-items:center;gap:14px;background:var(--off);border:1px solid var(--rule);border-radius:12px;padding:16px 20px;min-width:280px}
+.author-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.author-name{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--navy)}
+.author-role{font-size:11px;font-weight:300;color:var(--slate);margin-top:2px}
+.next-article{margin-top:48px;background:var(--navy);border-radius:12px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.na-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.na-title{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.na-link{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--cobalt);text-decoration:none;padding:10px 20px;border-radius:10px;white-space:nowrap}
+.sources{margin-top:48px;padding-top:28px;border-top:2px solid var(--navy)}
+.sources h3{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.sources ol{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:12px;font-weight:300;color:var(--slate);line-height:1.6}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr}.next-article{flex-direction:column}.article-footer{flex-direction:column}}
+.breadcrumb span:last-child{color:var(--slate)}
+@media(max-width:640px){.matrix-table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer — Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw;padding-top:28px;padding-bottom:0">
+  <div class="masthead-inner">
+    <div>
+      <a href="index.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen — niet andersom</div>
+    </div>
+    <a href="index.html" class="back-link">← Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <a href="index.html#artikelen">Lean Management</a><span>/</span><span>Value Stream Mapping</span>
+  </div>
+</header>
+
+  <!-- AUDIO INTRO -->
+  <div style="background:var(--navy);border-radius:12px;padding:20px 24px;margin:32px 0 0;display:flex;align-items:flex-start;gap:16px;">
+    <div style="flex-shrink:0;margin-top:2px;">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--cobalt);display:flex;align-items:center;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+    <div style="flex:1;min-width:0;">
+      <div style="font-family:'Hanken Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;">Audio-intro &middot; computerstem</div>
+      <audio controls preload="metadata" style="width:100%;height:32px;border-radius:8px;accent-color:#E85D3A;">
+        <source src="audio-vsm.mp3" type="audio/mpeg">
+      </audio>
+      <details style="margin-top:10px;">
+        <summary style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;user-select:none;">Tekst weergeven</summary>
+        <p style="font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.65;margin-top:8px;">Welkom. Value Stream Mapping is het krachtigste instrument in het Lean-arsenaal — mits je het goed gebruikt. De meeste VSM-sessies mislukken niet door een verkeerde techniek. Ze mislukken omdat het resultaat een poster aan de muur wordt in plaats van een gedeeld inzicht dat gedrag verandert. In dit artikel leg ik uit wat VSM wél is, wat het niet is, en hoe je het praktisch aanpakt. Leestijd: ongeveer veertien minuten.</p>
+      </details>
+    </div>
+  </div>
+
+<div class="article-hero-wrap" style="max-width:100%;margin:0">
+  <img class="article-hero" src="foto-whiteboard.jpeg" alt="Strategiesessie en procesanalyse" loading="eager">
+  <div class="hero-overlay"></div>
+</div>
+<div class="page">
+  <div class="article-kicker">Lean Management · Value Stream Mapping · Verspilling</div>
+  <h1 class="article-title">Value Stream Mapping: het gaat niet om de kaart, maar om het gesprek</h1>
+  <p class="article-intro">Een Value Stream Map is het krachtigste instrument in het Lean-arsenaal — mits je het goed gebruikt. De meeste VSM-sessies mislukken niet door een verkeerde techniek. Ze mislukken omdat het resultaat een poster aan de muur wordt in plaats van een gedeeld inzicht dat gedrag verandert.</p>
+  <div class="article-meta">
+    <span class="tag">Lean Management</span><span class="tag">VSM</span>
+    <span>Maurice Vossen</span><span style="color:var(--rule)">·</span>
+    <span>14 min lezen · Augustus 2024</span>
+  </div>
+  <div class="article-body">
+    <p>Value Stream Mapping is ontwikkeld bij Toyota als methode om de volledige stroom van producten en informatie zichtbaar te maken — van grondstof tot klant. <sup style="font-size:10px;color:var(--cobalt)">[Rother &amp; Shook, 2003]</sup> In handen van een goed team is het een transformerende oefening. In handen van een consultant die het doet voor een management-presentatie, is het een dure tijdverspilling.</p>
+
+    <h2>Wat VSM is — en wat het niet is</h2>
+    <div class="cards-grid">
+      <div class="card"><h4>Wat VSM wél is</h4><ul><li>Een gemeenschappelijke taal voor een team om verspilling te zien</li><li>Een vertrekpunt voor gerichte verbeteractiviteiten</li><li>Een gesprek over hoe het werk werkelijk stroomt</li><li>Een manier om stille consensus over problemen te doorbreken</li></ul></div>
+      <div class="card cyan"><h4>Wat VSM niet is</h4><ul><li>Een poster die de consultant maakt</li><li>Een eenmalige oefening die het probleem oplost</li><li>Een technische tekening die alleen experts begrijpen</li><li>Een doel op zich — het is altijd een middel</li></ul></div>
+    </div>
+
+    <h2>De zeven soorten verspilling</h2>
+    <table class="matrix-table">
+      <thead><tr><th>Verspilling (Muda)</th><th>Typisch voorbeeld</th><th>VSM-indicator</th></tr></thead>
+      <tbody>
+        <tr><td>Overproductie</td><td>Meer maken dan klant vraagt</td><td>Grote voorraadbuffers</td></tr>
+        <tr><td>Wachten</td><td>Stilstand tussen processtappen</td><td>Lange wachttijden in tijdlijn</td></tr>
+        <tr><td>Transport</td><td>Onnodig verplaatsen materialen</td><td>Lange transportpijlen</td></tr>
+        <tr><td>Overbewerking</td><td>Meer doen dan klant vraagt</td><td>Hoge cycle time vs. takt time</td></tr>
+        <tr><td>Voorraad</td><td>Meer materiaal dan nodig</td><td>Voorraaddriehoeken op de kaart</td></tr>
+        <tr><td>Beweging</td><td>Onnodige beweging van mensen</td><td>Complexe informatiestroom</td></tr>
+        <tr><td>Defecten</td><td>Fouten die herwerk veroorzaken</td><td>Lage FTR, correctie-loops</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pullquote">
+      <p>"VSM levert pas waarde als de mensen aan de tekentafel de verspilling herkennen en ermee willen breken. De kaart is een middel — het inzicht van de mensen die ermee werken is het doel."</p>
+      <cite>Vossen, M. (2025). Op basis van Rother &amp; Shook (2003) en Liker (2004).</cite>
+    </div>
+
+    <h2>VSM goed doen: een praktische aanpak</h2>
+    <div class="phases">
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 1</div><div class="phase-period">Ga naar de werkplek</div></div><div class="phase-body"><h4>Genchi genbutsu — zie het zelf</h4><ul><li>Loop de waardestroom letterlijk, van begin tot einde</li><li>Meet de werkelijke tijden — niet de geplande</li><li>Praat met iedereen die de stap uitvoert</li><li>Schrijf op wat je ziet, niet wat je verwacht</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 2</div><div class="phase-period">Current state map</div></div><div class="phase-body"><h4>De huidige werkelijkheid, eerlijk</h4><ul><li>Teken de volledige stroom: materiaal én informatie</li><li>Voeg cycle times, wachttijden en voorraden toe</li><li>Identificeer verspilling gezamenlijk — geen schuld, alleen feiten</li><li>Bereken de value-added ratio: typisch minder dan 20%</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 3</div><div class="phase-period">Future state + actieplan</div></div><div class="phase-body"><h4>Haalbaar en eigenaarschap</h4><ul><li>Ontwerp de gewenste situatie samen met het team</li><li>Identificeer de drie grootste verbeterkansen</li><li>Maak concrete implementatieplannen per kans met eigenaar en deadline</li><li>Plan een review na 90 dagen</li></ul></div></div>
+    </div>
+    <p>Het gesprek dat plaatsvindt tijdens een goed gefaciliteerde VSM-sessie is waardevoller dan de kaart zelf. Teams zien voor het eerst gezamenlijk hoe hun werk werkelijk stroomt — en dat gedeelde inzicht is de brandstof voor echte verbetering.</p>
+  </div>
+  <div class="sources">
+    <h3>Bronnen</h3>
+    <ol>
+      <li>Rother, M. &amp; Shook, J. (2003). <em>Learning to See.</em> Lean Enterprise Institute.</li>
+      <li>Liker, J.K. (2004). <em>The Toyota Way.</em> McGraw-Hill.</li>
+      <li>Womack, J.P. &amp; Jones, D.T. (1996). <em>Lean Thinking.</em> Simon &amp; Schuster.</li>
+    </ol>
+  </div>
+  <div class="article-footer">
+    <div class="article-tags"><span class="atag">VSM</span><span class="atag">Lean</span><span class="atag">Verspilling</span><span class="atag">Procesanalyse</span><span class="atag">Kaizen</span></div>
+    <div class="author-card">
+      <div class="author-av" style="padding:0;overflow:hidden;"><img src="foto-portret-wit.jpeg" alt="Maurice Vossen" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:top;"></div>
+      <div>
+        <div class="author-name">Maurice Vossen MSc</div>
+        <div class="author-role">Lean Black Belt · Operations &amp; Supply Chain Executive</div>
+      </div>
+    </div>
+  </div>
+  <div class="next-article">
+    <div>
+      <div class="na-label">Volgend artikel</div>
+      <div class="na-title">Waarom 80% van Lean trajecten mislukt</div>
+    </div>
+    <a href="artikel-lean-mislukt.html" class="na-link">Lees verder →</a>
+  </div>
+</div>
+<script>
+  // Zolang het audiobestand ontbreekt: toon de tekst in plaats van een speler die niets doet.
+  document.querySelectorAll('audio').forEach(a=>{
+    const k=a.previousElementSibling,i=a.parentElement.previousElementSibling,d=a.nextElementSibling,s=d.querySelector('summary'),t=k.textContent;
+    const f=()=>{
+      a.style.display='none';k.textContent='Introductie · Maurice Vossen';i.style.display='none';d.open=true;s.style.display='none';
+    };
+    // Laadt het bestand later alsnog, dan komt de speler terug.
+    a.addEventListener('loadedmetadata',()=>{
+      if(a.style.display!=='none')return;
+      a.style.display='';k.textContent=t;i.style.display='';d.open=false;s.style.display='';
+    });
+    a.querySelector('source').addEventListener('error',f);
+    if(a.networkState===3)f();
+  });
+</script>
+</body>
+</html>

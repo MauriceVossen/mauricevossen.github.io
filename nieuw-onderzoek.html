@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wie houdt de regie als AI meestuurt? — Maurice Vossen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#221C14;--cobalt:#E85D3A;--ice:#F2B8A6;--frost:#E9D8BE;--mist:#FBE2D7;--cyan:#1F7A6B;--white:#FFFFFF;--off:#F2E9D8;--ink:#231F18;--slate:#5C544A;--rule:#E6DCC8}
+html{scroll-behavior:smooth}body{font-family:'Hanken Grotesk',sans-serif;background:#FBF5EA;color:var(--ink);overflow-x:hidden}
+.topbar{background:var(--navy);padding:9px 5vw;display:flex;align-items:center;justify-content:space-between}
+.topbar-left{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:300}
+.topbar-right{display:flex;gap:24px}
+.topbar-right a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;font-weight:300;transition:color .2s}
+.topbar-right a:hover{color:var(--ice)}
+.masthead{border-bottom:3px solid var(--navy);padding:28px 5vw 0}
+.masthead-inner{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.site-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.5vw,42px);font-weight:700;color:var(--navy);letter-spacing:0;line-height:1;text-decoration:none;display:block}
+.site-title span{color:var(--cobalt)}.site-desc{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-style:italic;font-weight:300;color:var(--slate);margin-top:6px}
+.back-link{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--cobalt);text-decoration:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:14px 0;font-family:'Hanken Grotesk',sans-serif;font-size:11px;color:var(--slate)}
+.breadcrumb a{color:var(--cobalt);text-decoration:none}.breadcrumb span{color:var(--rule)}
+.page{max-width:860px;margin:0 auto;padding:0 5vw 80px}
+.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.article-hero-wrap{margin:0 -5vw;overflow:hidden;max-height:420px;position:relative}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(34,28,20,0) 40%,rgba(34,28,20,.55))}
+.article-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cobalt);margin-top:32px;margin-bottom:14px}
+.article-kicker::before{content:"";width:20px;height:2px;background:var(--cobalt)}
+h1.article-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:var(--navy);letter-spacing:.2px;line-height:1.1;margin-bottom:18px}
+.article-intro{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:300;font-style:italic;color:var(--slate);line-height:1.75;margin-bottom:28px;border-left:3px solid var(--cobalt);padding-left:20px}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate);padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:40px}
+.article-meta .tag{background:var(--mist);color:var(--cobalt);padding:4px 14px;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.5px}
+.article-body h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--navy);margin:52px 0 16px;line-height:1.2}
+.article-body h3{font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin:36px 0 12px}
+.article-body p{font-size:16px;font-weight:300;color:#3A342B;line-height:1.85;margin-bottom:18px}
+.article-body strong{font-weight:600;color:var(--ink)}.article-body em{font-style:italic;color:var(--slate)}
+.inline-photo{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px;display:block;margin:36px 0}
+.pullquote{border-left:4px solid var(--cyan);padding:20px 28px;background:var(--off);border-radius:0 14px 14px 0;margin:36px 0}
+.pullquote p{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:600;color:var(--navy);line-height:1.45;font-style:italic;margin:0}
+.pullquote cite{display:block;margin-top:10px;font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:400;color:var(--slate);font-style:normal}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+.card{border:1px solid var(--rule);border-radius:12px;padding:22px;background:var(--white);border-top:3px solid var(--cobalt)}
+.card.cyan{border-top-color:var(--cyan)}.card.navy{border-top-color:var(--navy);background:var(--navy)}
+.card h4{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card.navy h4{color:var(--ice)}.card p{font-size:13px;font-weight:300;color:var(--slate);line-height:1.6;margin:0}
+.card.navy p{color:rgba(255,255,255,.65)}.card ul{list-style:none;padding:0;margin:0}
+.card ul li{font-size:13px;font-weight:300;color:var(--slate);padding:5px 0 5px 14px;position:relative;line-height:1.4;border-bottom:1px solid var(--rule)}
+.card ul li:last-child{border-bottom:none}.card ul li::before{content:"→";position:absolute;left:0;color:var(--cobalt);font-size:10px;top:6px}
+.card.navy ul li{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}.card.navy ul li::before{color:var(--cyan)}
+.phases{display:flex;flex-direction:column;margin:28px 0;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.phase{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:none}.phase-label{background:var(--navy);padding:18px 16px;display:flex;flex-direction:column;justify-content:center}
+.phase-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.phase-period{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.phase-body{padding:18px 22px}.phase-body h4{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.phase-body ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.phase-body ul li{font-size:13px;font-weight:300;color:var(--slate);padding-left:14px;position:relative;line-height:1.5}
+.phase-body ul li::before{content:"·";position:absolute;left:0;color:var(--cobalt);font-weight:700}
+.matrix-table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px}
+.matrix-table th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.matrix-table td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5;font-weight:300;color:var(--slate)}
+.matrix-table tr:nth-child(even) td{background:var(--off)}.matrix-table td:first-child{font-weight:500;color:var(--navy)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:28px 0}
+.kpi-cell{background:var(--white);padding:18px 14px;text-align:center}
+.kpi-num{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:700;color:var(--cobalt);line-height:1}
+.kpi-lbl{font-size:11px;font-weight:300;color:var(--slate);margin-top:4px;line-height:1.3}
+.article-footer{margin-top:56px;padding-top:28px;border-top:2px solid var(--navy);display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atag{font-size:11px;font-weight:500;background:var(--mist);color:var(--cobalt);padding:5px 14px;border-radius:8px}
+.author-card{display:flex;align-items:center;gap:14px;background:var(--off);border:1px solid var(--rule);border-radius:12px;padding:16px 20px;min-width:280px}
+.author-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.author-name{font-family:'Hanken Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--navy)}
+.author-role{font-size:11px;font-weight:300;color:var(--slate);margin-top:2px}
+.next-article{margin-top:48px;background:var(--navy);border-radius:12px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.na-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.na-title{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.na-link{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;color:#fff;background:var(--cobalt);text-decoration:none;padding:10px 20px;border-radius:10px;white-space:nowrap}
+.sources{margin-top:48px;padding-top:28px;border-top:2px solid var(--navy)}
+.sources h3{font-family:'Hanken Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.sources ol{list-style:decimal;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.sources li{font-size:12px;font-weight:300;color:var(--slate);line-height:1.6}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.phase{grid-template-columns:1fr}.next-article{flex-direction:column}.article-footer{flex-direction:column}}
+.breadcrumb span:last-child{color:var(--slate)}
+@media(max-width:640px){.matrix-table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="topbar-left">Kennis van de werkvloer — Maastricht, Nederland</span>
+  <div class="topbar-right">
+    <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+    <a href="contact.html">Gesprek beginnen</a>
+  </div>
+</div>
+<header class="masthead page" style="max-width:100%;padding-left:5vw;padding-right:5vw;padding-top:28px;padding-bottom:0">
+  <div class="masthead-inner">
+    <div>
+      <a href="index.html" class="site-title">Maurice Vossen<span>.</span></a>
+      <div class="site-desc">Processen volgen mensen — niet andersom</div>
+    </div>
+    <a href="index.html" class="back-link">← Terug naar overzicht</a>
+  </div>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    <a href="index.html#onderzoek">Onderzoek</a><span>/</span><span>De rol van de leider als AI meestuurt</span>
+  </div>
+</header>
+
+<div class="article-hero-wrap" style="max-width:100%;margin:0">
+  <img class="article-hero" src="foto-whiteboard.jpeg" alt="Maurice Vossen in gesprek met een team bij een whiteboard" loading="eager" style="object-position:50% 32%">
+  <div class="hero-overlay"></div>
+</div>
+<div class="page">
+  <div class="article-kicker">Nieuw onderzoek · In voorbereiding</div>
+  <h1 class="article-title">Wie houdt de regie als AI meestuurt?</h1>
+  <p class="article-intro">AI neemt in logistiek en supply chain taken over die eerst bij teams en hun leiders lagen: voorspellen, plannen, werk verdelen. Ik wil weten wat dat doet met de rol van de leider, en hoe een team als geheel de regie houdt.</p>
+  <div class="article-meta">
+    <span class="tag">Leiderschap</span><span class="tag">AI</span>
+    <span>Maurice Vossen</span><span style="color:var(--rule)">·</span>
+    <span>6 min lezen · December 2026</span>
+  </div>
+  <div class="article-body">
+    <p><strong>Dit is een onderzoeksvoorstel, geen afgerond onderzoek.</strong> Er zijn dus nog geen resultaten. Op deze pagina lees je welke vraag ik stel, wat eerder onderzoek al laat zien en hoe ik het wil aanpakken.</p>
+
+    <h2>Waarom dit onderzoek?</h2>
+    <p>In de praktijk zie ik dat er AI-programma's beschikbaar komen, maar dat niemand teams begeleidt om ze onderdeel te maken van het dagelijkse werk. De stap naar automatisering van handmatig werk, zoals orderpicken en het laden van vrachtauto's, is nog veel groter.</p>
+    <p>Bestaand onderzoek kijkt vooral naar de individuele medewerker, de manager, het project of de keten. Het uitvoerende team als geheel komt daarin nauwelijks voor. Voor zover bekend is nog niet onderzocht hoe operationele teams in de logistiek zich als team ontwikkelen wanneer AI hun werk verandert, en hoe de leider dat begeleidt.</p>
+
+    <div class="pullquote">
+      <p>Hoe verandert de rol van de leider van teams in logistiek en supply chain wanneer AI meestuurt, en hoe draagt die rol eraan bij dat het team als geheel de regie houdt en zich aanpast wanneer de situatie plotseling verandert?</p>
+      <cite>De hoofdvraag van het onderzoek</cite>
+    </div>
+
+    <h2>Wat AI doet in het dagelijkse werk</h2>
+    <p>Het gaat mij niet om de techniek zelf, maar om wat AI doet in een dagelijks proces. Elke toepassing legt een andere vraag bij leider en team.</p>
+    <div style="overflow-x:auto">
+    <table class="matrix-table">
+      <thead><tr><th>Wat AI doet</th><th>Voorbeelden</th><th>Vraag voor leider en team</th></tr></thead>
+      <tbody>
+        <tr><td>Voorspellen en adviseren</td><td>Verwachte vraag, benodigde bezetting, routes</td><td>Wanneer volgen wij het advies, en wanneer niet?</td></tr>
+        <tr><td>Maken en opzoeken</td><td>Teksten, verslagen, analyses en informatie</td><td>Waarvoor gebruiken wij dit, en hoe leren wij het?</td></tr>
+        <tr><td>Verdelen en aansturen</td><td>Taken toewijzen, roosters maken, voortgang volgen</td><td>Wie beslist, en hoeveel ruimte houdt het team?</td></tr>
+        <tr><td>Uitvoeren en controleren</td><td>Productie, orderpicken, laden, facturen vergelijken</td><td>Welk werk blijft over, en wie grijpt in als het misgaat?</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Wat eerder onderzoek laat zien</h2>
+    <h3>De leider krijgt mogelijk een andere rol</h3>
+    <div class="cards-grid">
+      <div class="card"><h4>Begeleider</h4><p>In een Zweeds logistiek bedrijf ervoeren medewerkers het systeem positiever wanneer managers de cijfers in gesprekken van context voorzagen (Hennum Nilsson e.a., 2025).</p></div>
+      <div class="card cyan"><h4>Regisseur</h4><p>Bij een Duitse verzekeraar verwachten betrokkenen dat de leider verandert van vakexpert in iemand die de samenwerking tussen mens en AI organiseert (Ergün e.a., 2026).</p></div>
+      <div class="card"><h4>Buffer</h4><p>Middenmanagers in Poolse Amazon-magazijnen passen uitkomsten van het systeem stilletjes aan en vangen de druk op hun team op (Miszczyński e.a., 2026).</p></div>
+      <div class="card cyan"><h4>Of niet meer nodig?</h4><p>Sommige auteurs verwachten dat er minder leiders nodig zijn, vooral op de lagere en middenniveaus (Van Quaquebeke &amp; Gerpott, 2023).</p></div>
+    </div>
+
+    <h3>De teamleider maakt verschil op de werkvloer</h3>
+    <p>In vier Nederlandse distributiecentra die samenwerkende robots invoerden, was de teamleider in alle vier doorslaggevend. Die gaf uitleg, hield het team gemotiveerd en kreeg de eerste signalen van de werkvloer (Lambrechts e.a., 2021). De teams zelf kwamen in dat onderzoek niet aan het woord. Hoeveel verschil het team maakte, bleef daardoor open.</p>
+
+    <h3>Regie over AI gaat niet vanzelf goed</h3>
+    <p>Over 106 experimenten presteerde de combinatie van mens en AI gemiddeld slechter dan de beste van de twee, vooral bij beslistaken (Vaccaro e.a., 2024). In een supply-chainbedrijf werd slechts 51,3% van de prognoses beter nadat mensen ze hadden aangepast (Fildes &amp; Goodwin, 2021). Een mens laten meekijken is dus geen garantie.</p>
+
+    <h2>De vier deelvragen</h2>
+    <div class="phases">
+      <div class="phase"><div class="phase-label"><div class="phase-num">Vraag 1</div><div class="phase-period">AI in het team</div></div><div class="phase-body"><ul><li>Waarvoor wordt AI gebruikt, en is het dan een hulpmiddel, een teamlid of een vorm van aansturing?</li><li>Hoe verschuift dat in de tijd?</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Vraag 2</div><div class="phase-period">De leider</div></div><div class="phase-body"><ul><li>Hoe maakt de leider AI onderdeel van het dagelijkse werk, en hoe veranderen daardoor rol en stijl?</li><li>In welke situaties is er nog een leider nodig?</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Vraag 3</div><div class="phase-period">Van individu naar team</div></div><div class="phase-body"><ul><li>Hoe passen teamleden zich aan, en hoe ontstaat daaruit een team dat AI zelf verder ontwikkelt?</li><li>In hoeverre maakt dat team als geheel het verschil?</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Vraag 4</div><div class="phase-period">Regie en aanpassen</div></div><div class="phase-body"><ul><li>Hoe houdt het team regie over AI?</li><li>Hoe komt het tot een besluit bij een fout advies of een plotselinge verandering?</li></ul></div></div>
+    </div>
+
+    <h2>Wat ik verwacht, en wat mij ongelijk zou geven</h2>
+    <p>Ik verwacht dat vooral het team als geheel bepaalt of werken met AI slaagt, en minder de persoon van de leider. De leider verdwijnt niet, maar krijgt een andere rol. Vooral wanneer de situatie nieuw of verstorend is, blijft die nodig.</p>
+    <p>Dat is mijn kapstok, geen uitkomst die vaststaat. Verschillen teams die even goed samenwerken toch door hun leider? Of lossen teams ook verstoringen zonder leider op? Dan klopt mijn verwachting niet. Naar dat tegenbewijs zoek ik net zo serieus.</p>
+
+    <h2>Hoe ik het wil onderzoeken</h2>
+    <div class="phases">
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 1</div><div class="phase-period">Literatuur</div></div><div class="phase-body"><ul><li>Een systematische review toetst of de vraag echt nog open is.</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 2</div><div class="phase-period">Casestudie</div></div><div class="phase-body"><ul><li>Teams in drie of vier organisaties: interviews, observaties en een reconstructie van momenten waarop een AI-advies fout bleek of de vraag plotseling veranderde.</li><li>Teamleden en leiders vertellen zelf wat er gebeurde.</li></ul></div></div>
+      <div class="phase"><div class="phase-label"><div class="phase-num">Stap 3</div><div class="phase-period">Toetsing</div></div><div class="phase-body"><ul><li>Een vragenlijst onder een grotere groep teams. Kenmerken van het team en gedrag van de leider worden naast elkaar getoetst.</li></ul></div></div>
+    </div>
+
+    <h2>Het vervolg op mijn thesis</h2>
+    <p>In mijn <a href="vossen-2022-academic-article.html" style="color:#B23E22">MSc-thesis uit 2022</a> voorspelden individuele competenties de praktijk niet. Alleen basiskennis over duurzaamheid deed dat. De conclusie was dat je competenties ook op het niveau van de groep en het proces moet bestuderen. Dat is precies waar dit onderzoek verdergaat: bij het team.</p>
+  </div>
+  <div class="sources">
+    <h3>Bronnen</h3>
+    <ol>
+      <li>Ergün, A., Baer, M., &amp; Plattfaut, R. (2026). Leading GenAI-equipped teams: Recalibrating leadership in the age of generative artificial intelligence. <em>Journal of Information Technology, 41</em>(4), 317–334.</li>
+      <li>Fildes, R., &amp; Goodwin, P. (2021). Stability in the inefficient use of forecasting systems: A case study in a supply chain company. <em>International Journal of Forecasting, 37</em>(2), 1031–1046.</li>
+      <li>Hennum Nilsson, K., Matilla Santander, N., Lee, M. K., Brulin, E., Bodin, T., &amp; Håkansta, C. (2025). Algorithmic management and occupational health: A comparative case study of organizational practices in logistics. <em>Safety Science, 187</em>, 106863.</li>
+      <li>Lambrechts, W., Klaver, J. S., Koudijzer, L., &amp; Semeijn, J. (2021). Human factors influencing the implementation of cobots in high volume distribution centres. <em>Logistics, 5</em>(2), 32.</li>
+      <li>Miszczyński, M., Pieczka, A., &amp; Klimek, J. (2026). The algorithm's middlemen: Resistance, compliance and managerial contradictions in Amazon's warehouses in Poland. <em>Critical Perspectives on International Business, 22</em>(4), 618–638.</li>
+      <li>Vaccaro, M., Almaatouq, A., &amp; Malone, T. (2024). When combinations of humans and AI are useful: A systematic review and meta-analysis. <em>Nature Human Behaviour, 8</em>(12), 2293–2303.</li>
+      <li>Van Quaquebeke, N., &amp; Gerpott, F. H. (2023). The now, new, and next of digital leadership: How artificial intelligence (AI) will take over and change leadership as we know it. <em>Journal of Leadership &amp; Organizational Studies, 30</em>(3), 265–275.</li>
+      <li>Vossen, M. (2022). How do the individual sustainable competencies affect sustainable supply chain management practices? [Masterthesis]. Open Universiteit.</li>
+    </ol>
+  </div>
+  <div class="article-footer">
+    <div class="article-tags"><span class="atag">Leiderschap</span><span class="atag">AI</span><span class="atag">Teams</span><span class="atag">Resilience</span></div>
+    <div class="author-card">
+      <div class="author-av" style="padding:0;overflow:hidden;"><img src="foto-portret-wit.jpeg" alt="Maurice Vossen" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:top;"></div>
+      <div>
+        <div class="author-name">Maurice Vossen MSc</div>
+        <div class="author-role">Lean Black Belt · Operations &amp; Supply Chain Executive</div>
+      </div>
+    </div>
+  </div>
+  <div class="next-article">
+    <div>
+      <div class="na-label">Praat mee</div>
+      <div class="na-title">Werkt jouw team al met AI? Ik hoor graag hoe dat gaat.</div>
+    </div>
+    <a href="contact.html" class="na-link">Gesprek beginnen →</a>
+  </div>
+</div>
+</body>
+</html>

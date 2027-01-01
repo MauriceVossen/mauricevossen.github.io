@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deel je idee — Mens in de keten | Maurice Vossen</title>
+<meta name="description" content="Waar maakte een mens bij jou het verschil in de keten? Deel je idee of ervaring met Maurice Vossen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FBF5EA;        /* page background */
+  --paper:#FFFFFF;        /* cards */
+  --sand:#F2E9D8;         /* soft tint panels */
+  --ink:#231F18;          /* warm near-black text */
+  --ink2:#5C544A;         /* muted body */
+  --line:#E6DCC8;         /* hairlines */
+  --espresso:#221C14;     /* dark sections */
+  --coral:#E85D3A;        /* primary accent */
+  --coral-d:#CB492A;      /* accent hover */
+  --coral-soft:#FBE2D7;   /* accent wash */
+  --teal:#1F7A6B;         /* tiny secondary accent */
+  --radius:22px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.02em}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.accent{color:var(--coral)}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,245,234,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.15;gap:3px;white-space:nowrap}
+.brand .by,.foot-brand .by{font-family:'Hanken Grotesk',sans-serif;font-weight:500;font-size:13px;letter-spacing:0;color:var(--ink2)}
+.foot-brand .by{display:block;font-size:15px;margin-top:2px}
+.brand .dot{color:var(--coral)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:15px;font-weight:500;text-decoration:none;color:var(--ink2);transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.btn{font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:9px;transition:transform .15s,background .15s,box-shadow .15s}
+.btn-primary{background:var(--coral);color:#fff;padding:12px 22px;border-radius:100px;box-shadow:0 8px 22px -10px var(--coral)}
+.btn-primary:hover{background:var(--coral-d);transform:translateY(-2px)}
+.btn-ghost{color:var(--ink);padding:12px 4px;border-bottom:2px solid var(--ink)}
+.btn-ghost:hover{color:var(--coral);border-color:var(--coral)}
+.btn-arrow::after{content:'→';transition:transform .2s}
+.btn-arrow:hover::after{transform:translateX(4px)}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.nav-toggle svg{width:22px;height:22px;stroke:currentColor}
+.nav-toggle .x,.nav-toggle[aria-expanded="true"] .bars{display:none}
+.nav-toggle[aria-expanded="true"] .x{display:block}
+.nav-links .menu-cta{display:none}
+
+.sec-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:16px}
+.sec-eyebrow::before{content:'';width:22px;height:2px;background:var(--coral)}
+
+/* ---------- DEEL JE IDEE ---------- */
+.sec-eyebrow{color:#B23E22}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;gap:38px 64px;padding-top:64px}
+.idea h1{font-size:clamp(36px,4.9vw,60px);font-weight:800;margin-bottom:22px}
+.lead{font-size:18.5px;color:var(--ink2)}
+.card{grid-column:2;grid-row:1/3;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:36px;box-shadow:0 30px 60px -44px rgba(35,31,24,.5)}
+.steps{list-style:none;border-top:1px solid var(--line);align-self:start}
+.steps li{border-bottom:1px solid var(--line);padding:18px 0}
+.steps h2{font-size:19px;line-height:1.2;margin-bottom:4px}
+.steps p{font-size:16px;color:var(--ink2)}
+.f{margin-bottom:24px}
+.f>label:not(.radio),legend{display:block;font-weight:600;font-size:16px;margin-bottom:7px;padding:0}
+.opt{font-weight:400;color:var(--ink2)}
+.hint{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-bottom:9px}
+fieldset{border:0;min-width:0}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:1px solid #91846D;border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:168px;resize:vertical;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.radio{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.radio input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#B23E22}
+.radio:has(:checked){border-color:#B23E22;background:var(--coral-soft)}
+:is(input,textarea,button,a,.done):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.radio:has(:focus-visible){outline:3px solid var(--teal);outline-offset:2px}.radio input:focus-visible{outline:0}
+.err{color:#A3320F;font-size:14.5px;font-weight:600;margin-top:7px}
+[aria-invalid=true]{border-color:#A3320F!important}
+.send{background:#B23E22;min-height:50px;padding:12px 28px;font-size:16px}
+.send:hover{background:#98341B}.send[disabled]{opacity:.6;cursor:default;transform:none}
+.small{font-size:14.5px;line-height:1.5;color:var(--ink2);margin-top:14px}
+.small a,.lead a,.priv a,.done a{color:#B23E22;font-weight:600}
+.done h2{font-size:30px;line-height:1.12;margin-bottom:14px}.done p{margin-bottom:14px;color:var(--ink2)}.done p:last-child{margin-bottom:0}.done .demo{margin-bottom:26px}
+.demo{background:var(--sand);border-radius:12px;padding:14px 16px;color:var(--ink)!important}
+[hidden]{display:none!important}
+.priv{background:var(--sand);border-radius:var(--radius);padding:48px 50px;margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px;scroll-margin-top:96px}
+.priv h2{font-size:clamp(26px,3vw,36px)}
+.priv dt{font-weight:700}.priv dd{color:#4A4338;margin-bottom:16px}.priv dd:last-child{margin-bottom:0}
+
+/* ---------- FOOTER ---------- */
+footer{padding:66px 0 40px;border-top:1px solid var(--line);margin-top:90px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:46px}
+.foot-brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;margin-bottom:10px}
+.foot-brand .dot{color:var(--coral)}
+.foot-tag{font-size:15px;color:var(--ink2);max-width:300px;margin-bottom:18px}
+.foot-contact a{display:block;font-size:14.5px;font-weight:600;color:var(--coral);text-decoration:none;margin-bottom:6px}
+.foot-col h4{font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+.foot-col a{display:block;font-size:14.5px;color:var(--ink2);text-decoration:none;margin-bottom:10px;transition:color .15s}
+.foot-col a:hover{color:var(--coral)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+
+
+@media(max-width:1180px){.nav-links{gap:18px}}
+@media(max-width:1060px){.nav-inner{gap:16px}.nav-links{gap:14px}.nav-links a{font-size:14.5px;white-space:nowrap}.nav-inner>.btn{padding:11px 16px;font-size:14px;white-space:nowrap}}
+@media(max-width:920px){
+  .nav-toggle{display:flex}
+  .nav-inner{padding:12px 28px;gap:14px}
+  .nav-inner>.btn{margin-left:auto;white-space:nowrap}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:6px 28px 20px;box-shadow:0 24px 40px -28px rgba(35,31,24,.45);max-height:calc(100vh - 70px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .idea{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:32px;padding-top:44px}
+  .card{grid-column:1;grid-row:auto}
+  .priv{grid-template-columns:minmax(0,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 20px}
+  .nav-inner{padding:10px 20px}
+  .nav-inner>.btn{display:none}
+  .nav-links{padding:6px 20px 20px}
+  .nav-links .menu-cta{display:block;border-bottom:0;color:#B23E22;font-weight:600}
+  .idea{padding-top:34px}
+  .card{padding:26px 20px}
+  .two{grid-template-columns:minmax(0,1fr);gap:0}
+  .two .f:first-child{margin-bottom:24px}
+  .send{width:100%;justify-content:center}
+  .priv{padding:34px 24px;margin-top:58px}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><span>Mens in de keten<span class="dot">.</span></span><span class="by">door Maurice Vossen</span></a>
+    <div class="nav-links" id="menu">
+      <a href="index.html#werk">Wat ik doe</a>
+      <a href="index.html#artikelen">Artikelen</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#onderzoek">Onderzoek</a>
+      <a href="index.html#kennis">Kennis delen</a>
+      <a href="deel-je-idee.html" aria-current="page" style="color:var(--ink)">Deel je idee</a>
+      <a href="index.html#over">Over mij</a>
+      <a href="contact.html" class="menu-cta">Gesprek beginnen</a>
+    </div>
+    <a href="contact.html" class="btn btn-primary btn-arrow">Gesprek beginnen</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="idea">
+    <header>
+      <span class="sec-eyebrow">Deel je idee</span>
+      <h1>Waar maakte een mens bij jou het verschil in de keten?</h1>
+      <p class="lead">Kennis wordt meer waard als je haar deelt. Daarom staat alles wat ik leerde <a href="index.html#kennis">vrij op deze site</a>. Maar de meeste kennis zit bij de mensen die het werk doen. Vertel dus hoe het bij jou ging, dan kunnen anderen er ook mee verder.</p>
+    </header>
+
+    <div class="card">
+      <form id="idee-form" novalidate>
+        <div class="f">
+          <label for="idee">Jouw idee of ervaring</label>
+          <p class="hint" id="idee-hint">Een paar zinnen is genoeg. Laat namen van collega's, klanten en bedrijven weg.</p>
+          <textarea id="idee" name="idee" maxlength="3000" required aria-describedby="idee-hint idee-err"></textarea>
+          <p class="err" id="idee-err" hidden>Vul hier eerst je idee of ervaring in.</p>
+        </div>
+        <fieldset class="f" id="plaatsen">
+          <legend>Mag het op deze site?</legend>
+          <label class="radio"><input type="radio" id="p-naam" name="plaatsen" value="Ja, met mijn naam" aria-describedby="plaatsen-err"><span>Ja, met mijn naam erbij</span></label>
+          <label class="radio"><input type="radio" id="p-anoniem" name="plaatsen" value="Ja, zonder naam"><span>Ja, maar zonder mijn naam</span></label>
+          <label class="radio"><input type="radio" id="p-nee" name="plaatsen" value="Nee, alleen voor Maurice"><span>Nee, alleen Maurice mag het lezen</span></label>
+          <p class="err" id="plaatsen-err" hidden>Kies of je idee op de site mag.</p>
+        </fieldset>
+        <div class="two">
+          <div class="f">
+            <label for="naam">Naam <span class="opt" id="naam-opt">(hoeft niet)</span></label>
+            <input type="text" id="naam" name="naam" maxlength="100" autocomplete="name" aria-describedby="naam-err">
+            <p class="err" id="naam-err" hidden>Vul je naam in, of kies "zonder mijn naam".</p>
+          </div>
+          <div class="f">
+            <label for="email">E-mail <span class="opt">(hoeft niet)</span></label>
+            <input type="email" id="email" name="email" maxlength="200" autocomplete="email" aria-describedby="email-err">
+            <p class="err" id="email-err" hidden>Dit e-mailadres klopt niet helemaal.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-arrow send" type="submit" id="verstuur">Verstuur je idee</button>
+        <p class="err" id="fout" role="alert" hidden>Versturen lukte niet. Je tekst staat er nog. Probeer het opnieuw, of mail je idee naar <a href="mailto:m.vossen@home.nl?subject=Mijn%20idee">m.vossen@home.nl</a>.</p>
+        <p class="small">Je e-mailadres komt nooit op de site. Ik gebruik het alleen als ik je iets wil vragen over je idee. <a href="#privacy">Wat ik met je gegevens doe</a></p>
+      </form>
+
+      <div class="done" id="klaar" tabindex="-1" hidden>
+        <p class="demo" id="demo" hidden><b>Dit is nog het ontwerp: er is niets verstuurd.</b> Hieronder staat wat een bezoeker straks na het versturen ziet.</p>
+        <h2>Dank je wel, je idee is binnen.</h2>
+        <p id="klaar-tekst"></p>
+        <p><a href="index.html#artikelen">Lees verder bij de artikelen</a></p>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li><h2>Jij vertelt</h2><p>Groot of klein, gelukt of juist niet. Van de werkvloer of van kantoor.</p></li>
+      <li><h2>Ik lees het zelf</h2><p>Er komt niets vanzelf online. Ik kies wat ik plaats.</p></li>
+      <li><h2>Anderen leren ervan</h2><p>Zeg je ja, dan kan je idee op deze site komen. Met of zonder je naam, dat bepaal jij.</p></li>
+    </ol>
+  </div>
+
+  <section class="priv" id="privacy">
+    <h2>Wat ik met je gegevens doe</h2>
+    <dl>
+      <dt>Wat ik ontvang</dt>
+      <dd>Je idee, je keuze over plaatsing en, als je ze invult, je naam en e-mailadres.</dd>
+      <dt>Waarvoor ik het gebruik</dt>
+      <dd>Om je idee te lezen, je er iets over te vragen en het te plaatsen als jij dat goedvindt. Ik doe dit met jouw toestemming, en die kun je altijd intrekken.</dd>
+      <dt>Wie erbij kan</dt>
+      <dd>Ik, Maurice Vossen, ben verantwoordelijk voor je gegevens. Het formulier loopt via Formcarry, dat inzendingen opslaat in de EU en naar mijn mailbox stuurt. Ik verkoop je gegevens niet.</dd>
+      <dt>Hoe lang ik het bewaar</dt>
+      <dd>Wat ik niet plaats, verwijder ik binnen een jaar. Wat op de site staat, blijft staan tot jij vraagt het weg te halen.</dd>
+      <dt>Wat jij kunt vragen</dt>
+      <dd>Wil je je gegevens inzien, verbeteren, meenemen of laten verwijderen? Mail naar <a href="mailto:m.vossen@home.nl?subject=Mijn%20gegevens">m.vossen@home.nl</a>. Kom je er met mij niet uit, dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</dd>
+    </dl>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Mens in de keten<span class="dot">.</span><span class="by">door Maurice Vossen</span></div>
+        <p class="foot-tag">Processen volgen mensen — niet andersom. Operations · Lean · Supply Chain · Customs Compliance.</p>
+        <div class="foot-contact">
+          <a href="mailto:m.vossen@home.nl">m.vossen@home.nl</a>
+          <a href="tel:+31631146193">+31 6 311 46 193</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Thema's</h4>
+        <a href="artikel-lean-mislukt.html">Lean Management</a>
+        <a href="artikel-customs-compliance.html">Customs Compliance</a>
+        <a href="artikel-powerbi.html">Supply Chain</a>
+        <a href="artikel-team-betrokkenheid.html">Team &amp; Coaching</a>
+      </div>
+      <div class="foot-col">
+        <h4>Meer</h4>
+        <a href="index.html#over">Over mij</a>
+        <a href="blog.html">Blog</a>
+        <a href="deel-je-idee.html">Deel je idee</a>
+        <a href="vossen-2022-academic-article.html">MSc Thesis 2022</a>
+        <a href="nieuw-onderzoek.html">Nieuw onderzoek: AI en leiderschap</a>
+        <a href="https://www.linkedin.com/in/mauricevossen/" target="_blank">LinkedIn</a>
+        <a href="contact.html">Gesprek beginnen</a>
+      </div>
+      <div class="foot-col">
+        <h4>Maastricht, NL</h4>
+        <a href="contact.html">Plan een kennismaking</a>
+        <a href="mailto:m.vossen@home.nl">Stuur een e-mail</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2027 Mens in de keten, door Maurice Vossen — Kennis van de werkvloer</span>
+      <span>Gebouwd rond één idee: mensen eerst.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menu op telefoon en tablet
+  const navBtn=document.querySelector('.nav-toggle'),navMenu=document.getElementById('menu');
+  const setMenu=o=>{navMenu.classList.toggle('open',o);navBtn.setAttribute('aria-expanded',o);};
+  navBtn.addEventListener('click',()=>setMenu(!navMenu.classList.contains('open')));
+  navMenu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navMenu.classList.contains('open')){setMenu(false);navBtn.focus();}});
+
+  // Formulier. Verstuurt alleen vanaf de echte website; in het ontwerp wordt niets verstuurd en zegt de pagina dat ook.
+  const FORMULIER_ADRES='https://formcarry.com/s/Ea7rvXDnbFj';
+  const ECHTE_SITE=['mauricevossen.github.io','mensindeketen.nl','www.mensindeketen.nl'].includes(location.hostname);
+  const $=id=>document.getElementById(id),form=$('idee-form');
+  const keuze=()=>form.querySelector('[name=plaatsen]:checked');
+  const toon=(id,fout,veld)=>{$(id+'-err').hidden=!fout;if(veld)veld.setAttribute('aria-invalid',fout);return fout;};
+  form.addEventListener('change',e=>{
+    if(e.target.name!=='plaatsen')return;
+    const metNaam=$('p-naam').checked;
+    $('naam-opt').hidden=metNaam;$('naam').required=metNaam;
+    toon('plaatsen',false);if(!metNaam)toon('naam',false,$('naam'));
+  });
+  form.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')toon(e.target.id,false,e.target);});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();$('fout').hidden=true;
+    const mis=[
+      toon('idee',!$('idee').value.trim(),$('idee'))&&$('idee'),
+      toon('plaatsen',!keuze())&&$('p-naam'),
+      toon('naam',$('p-naam').checked&&!$('naam').value.trim(),$('naam'))&&$('naam'),
+      toon('email',!$('email').validity.valid,$('email'))&&$('email')
+    ].filter(Boolean);
+    if(mis.length){mis[0].focus();return;}
+    const mag=!$('p-nee').checked;
+    if(ECHTE_SITE){
+      $('verstuur').disabled=true;
+      try{
+        const r=await fetch(FORMULIER_ADRES,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries([...new FormData(form)].filter(([,v])=>v.trim())))});
+        if(!r.ok)throw new Error(r.status);
+      }catch(_){$('fout').hidden=false;return;}
+      finally{$('verstuur').disabled=false;}
+    }else $('demo').hidden=false;
+    $('klaar-tekst').textContent=mag?'Ik lees het zelf en kijk of ik het op de site plaats. Is iets niet duidelijk, dan mail ik je, als je een adres hebt ingevuld.':'Ik lees het zelf. Het komt niet op de site.';
+    form.reset();$('naam-opt').hidden=false;form.hidden=true;$('klaar').hidden=false;$('klaar').focus();
+  });
+</script>
+
+</body>
+</html>
